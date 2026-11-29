@@ -128,7 +128,11 @@ public final class FeatureSettingsActivity extends Activity {
         if (target != null) { View focus = target; rows.post(focus::requestFocus); }
     }
 
-    private void heading(int label, int help) { title.setText(label); pageHelp = help; summary.setText(help); }
+    private void heading(int label, int help) {
+        title.setText(label);
+        pageHelp = help;
+        summary.setText(busy ? R.string.feature_loading : help);
+    }
     private void section(int label) {
         TextView text = new TextView(this); text.setText(label); text.setTextColor(0x80FFFFFF); text.setTextSize(11);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); text.setAllCaps(true);
@@ -289,8 +293,22 @@ public final class FeatureSettingsActivity extends Activity {
             if ((FeaturePreferences.SCENES.equals(value) || PersonalWallpapers.isCollection(value))
                     && config.wallpaperRotationMinutes == 0)
                 features.edit().putInt("wallpaper_rotation_minutes", 60).apply();
+            syncPreviewRotation(this, value);
             markChanged(); render();
         });
+    }
+
+    private static void syncPreviewRotation(Context context, String wallpaperChoice) {
+        if (context == null || wallpaperChoice == null) return;
+        if (PersonalWallpapers.isUserImported(wallpaperChoice) || PersonalWallpapers.COAST_VIDEO.equals(wallpaperChoice)) {
+            File personal = PersonalWallpapers.file(context, wallpaperChoice);
+            File resolved = personal != null && PersonalWallpapers.video(wallpaperChoice)
+                    ? PersonalWallpapers.poster(personal) : personal;
+            WallpaperPlayer.selectCurrent(context, resolved);
+        } else if (wallpaperChoice.startsWith(FeaturePreferences.SCENE_PREFIX)) {
+            File scene = SceneFiles.find(context, wallpaperChoice.substring(FeaturePreferences.SCENE_PREFIX.length()));
+            WallpaperPlayer.selectCurrent(context, scene);
+        }
     }
 
     private void deletePersonalWallpaper() {
@@ -557,13 +575,14 @@ public final class FeatureSettingsActivity extends Activity {
             for (android.net.Uri uri : uris) {
                 persistedFlags.add(PersonalWallpapers.tryPersistReadPermission(this, uri, flags));
             }
+            Context appContext = getApplicationContext();
             async(() -> {
                 List<String> imported = new ArrayList<>();
                 Exception lastError = null;
                 for (int i = 0; i < uris.size(); i++) {
                     try {
                         imported.add(PersonalWallpapers.importFile(
-                                getApplicationContext(), uris.get(i), isVideo, persistedFlags.get(i)));
+                                appContext, uris.get(i), isVideo, persistedFlags.get(i)));
                     } catch (Exception e) {
                         lastError = e;
                     }
@@ -571,20 +590,25 @@ public final class FeatureSettingsActivity extends Activity {
                 if (imported.isEmpty()) {
                     throw lastError != null ? lastError : new java.io.IOException("Import failed");
                 }
-                return imported;
-            }, imported -> {
-                String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, "");
-                boolean rotating = features.getInt("wallpaper_rotation_minutes", 0) > 0;
+                String newestChoice = imported.get(imported.size() - 1);
+                SharedPreferences appChoices = appContext.getSharedPreferences(Config.SETTINGS_NAME, 0);
+                SharedPreferences appFeatures = FeaturePreferences.prefs(appContext);
+                String current = appChoices.getString(Config.WALLPAPER_CHOICE_KEY, "");
+                boolean rotating = appFeatures.getInt("wallpaper_rotation_minutes", 0) > 0;
                 if (!isVideo && (imported.size() > 1
                         || ((PersonalWallpapers.isCollection(current) || rotating)
-                        && PersonalWallpapers.listPhotos(this).size() >= 2))) {
-                    choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, PersonalWallpapers.COLLECTION).apply();
+                        && PersonalWallpapers.listPhotos(appContext).size() >= 2))) {
+                    appChoices.edit().putString(Config.WALLPAPER_CHOICE_KEY, PersonalWallpapers.COLLECTION).apply();
                     if (imported.size() > 1 && !rotating) {
-                        features.edit().putInt("wallpaper_rotation_minutes", 60).apply();
+                        appFeatures.edit().putInt("wallpaper_rotation_minutes", 60).apply();
                     }
                 } else {
-                    choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, imported.get(imported.size() - 1)).apply();
+                    appChoices.edit().putString(Config.WALLPAPER_CHOICE_KEY, newestChoice).apply();
                 }
+                syncPreviewRotation(appContext, newestChoice);
+                Config.markSettingsChanged(appContext);
+                return imported;
+            }, imported -> {
                 markChanged(); render();
             }, R.string.personal_wallpaper_import_failed);
             return;

@@ -27,6 +27,7 @@ import java.util.concurrent.Executors;
 public final class HomePreviewView extends View {
     static final String DOCK_PACKAGE = "preview_dock_package";
     private static final ExecutorService LOADER = Executors.newSingleThreadExecutor();
+    private static final ExecutorService WALLPAPER_LOADER = Executors.newSingleThreadExecutor();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path clip = new Path();
@@ -97,16 +98,20 @@ public final class HomePreviewView extends View {
         File picture = Config.WALLPAPER_OFF.equals(current.wallpaperChoice) || !current.wallpaperEnabled
                 ? null : WallpaperPlayer.current(getContext(), current);
         boolean aurora = Config.WALLPAPER_AURORA.equals(current.wallpaperChoice);
-        String nextWallpaper = aurora ? Config.WALLPAPER_AURORA : picture == null ? "off"
-                : picture.getPath() + ':' + picture.lastModified();
+        String nextWallpaper = current.wallpaperChoice + '|'
+                + (aurora ? Config.WALLPAPER_AURORA : picture == null ? "off"
+                : picture.getPath() + ':' + picture.length() + ':' + picture.lastModified());
         nextWallpaper += ':' + String.valueOf(current.wallpaperTrueColor);
         if (!nextWallpaper.equals(wallpaperKey)) {
             wallpaperKey = nextWallpaper; int token = ++wallpaperRequest;
-            if (picture == null && !aurora) wallpaper = null;
-            else LOADER.execute(() -> {
-                Bitmap bitmap = loadWallpaper(picture, aurora, current.wallpaperTrueColor);
-                post(() -> { if (token == wallpaperRequest) { wallpaper = bitmap; invalidate(); } else if (bitmap != null) bitmap.recycle(); });
-            });
+            if (picture == null && !aurora) {
+                wallpaper = null;
+            } else {
+                WALLPAPER_LOADER.execute(() -> {
+                    Bitmap bitmap = loadWallpaper(picture, aurora, current.wallpaperTrueColor);
+                    post(() -> { if (token == wallpaperRequest) { wallpaper = bitmap; invalidate(); } else if (bitmap != null) bitmap.recycle(); });
+                });
+            }
         }
         String nextArtwork = current.appBanners + "|" + current.appLabels + "|" + current.dockApps + "|" + current.hiddenApps
                 + "|" + selectedApp + "|" + current.moduleCards + "|" + new File(getContext().getFilesDir(), "home-layout-v2.json").lastModified();
@@ -154,6 +159,21 @@ public final class HomePreviewView extends View {
     }
 
     private Bitmap loadWallpaper(File picture, boolean aurora, boolean trueColor) {
+        if (!aurora && picture != null && android.os.Build.VERSION.SDK_INT >= 28) {
+            try {
+                android.graphics.ImageDecoder.Source source = android.graphics.ImageDecoder.createSource(picture);
+                return android.graphics.ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+                    decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+                    int w = info.getSize().getWidth();
+                    int h = info.getSize().getHeight();
+                    int maxSide = Math.max(w, h);
+                    if (maxSide > 640 && w > 0 && h > 0) {
+                        float scale = 640f / maxSide;
+                        decoder.setTargetSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)));
+                    }
+                });
+            } catch (Exception | OutOfMemoryError ignored) { /* Fall back to BitmapFactory below. */ }
+        }
         try {
             BitmapFactory.Options options = new BitmapFactory.Options(); options.inJustDecodeBounds = true;
             if (aurora) try (java.io.InputStream in = getContext().getAssets().open(SceneFiles.AURORA_ASSET)) { BitmapFactory.decodeStream(in, null, options); }

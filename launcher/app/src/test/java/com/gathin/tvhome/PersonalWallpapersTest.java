@@ -117,6 +117,16 @@ public class PersonalWallpapersTest {
             // Verify WallpaperRotation rotates smoothly across the personal photo list.
             assertEquals(photoA, WallpaperRotation.next(photos, photoB.getName()));
             assertEquals(photoB, WallpaperRotation.next(photos, photoA.getName()));
+
+            // Explicit user photo choice overrides stale saved rotation image in preview.
+            assertEquals(photoA, WallpaperPlayer.resolvePreviewFile(
+                    PersonalWallpapers.PREFIX + photoA.getName(), photoA, photos, photoB.getName()));
+            // Collection falls back to the newest imported photo when rotation image isn't in the list.
+            assertEquals(photoA, WallpaperPlayer.resolvePreviewFile(
+                    PersonalWallpapers.COLLECTION, photoB, photos, "03-ventura-bloom.webp"));
+            // Collection respects a valid saved rotation image.
+            assertEquals(photoB, WallpaperPlayer.resolvePreviewFile(
+                    PersonalWallpapers.COLLECTION, photoA, photos, photoB.getName()));
         } finally {
             for (File f : new File[]{photoA, photoB, video, poster, empty, stray}) f.delete();
             dir.delete();

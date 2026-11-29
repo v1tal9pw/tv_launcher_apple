@@ -111,8 +111,14 @@ final class WallpaperPlayer {
         // Aurora and Off must not discard the rotating theme's saved position.
         if (!files.isEmpty()) {
             String collection = collectionKey(files);
-            if (!collection.equals(preferences.getString("collection", "")))
-                preferences.edit().putString("collection", collection).remove("image").remove("changed").apply();
+            if (!collection.equals(preferences.getString("collection", ""))) {
+                SharedPreferences.Editor edit = preferences.edit().putString("collection", collection);
+                String saved = preferences.getString("image", "");
+                if (WallpaperRotation.find(files, saved) == null) {
+                    edit.remove("image").remove("changed");
+                }
+                edit.apply();
+            }
         }
         DisplayMetrics metrics = resources.getDisplayMetrics();
         width = metrics.widthPixels;
@@ -141,10 +147,37 @@ final class WallpaperPlayer {
 
     /** The theme picture on screen now (the rotation's current one), for Launcher settings' preview. */
     static File current(Context context, Config config) {
-        if (config.wallpapers.isEmpty()) return null;
         String name = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString("image", "");
-        File shown = WallpaperRotation.find(config.wallpapers, name);
-        return shown != null ? shown : config.wallpapers.get(0);
+        return resolvePreviewFile(config.wallpaperChoice, config.wallpaper, config.wallpapers, name);
+    }
+
+    /** Resolves which wallpaper file the preview should show for a given choice and saved rotation state. */
+    static File resolvePreviewFile(String wallpaperChoice, File explicitWallpaper, List<File> wallpapers, String savedImageName) {
+        if (PersonalWallpapers.isUserImported(wallpaperChoice) || PersonalWallpapers.COAST_VIDEO.equals(wallpaperChoice)) {
+            if (explicitWallpaper != null && explicitWallpaper.isFile() && explicitWallpaper.length() > 0) {
+                return explicitWallpaper;
+            }
+        }
+        if (wallpapers == null || wallpapers.isEmpty()) {
+            return explicitWallpaper != null && explicitWallpaper.isFile() && explicitWallpaper.length() > 0
+                    ? explicitWallpaper : null;
+        }
+        File shown = WallpaperRotation.find(wallpapers, savedImageName);
+        if (shown != null) return shown;
+        if (PersonalWallpapers.isCollection(wallpaperChoice)) {
+            return wallpapers.get(wallpapers.size() - 1);
+        }
+        return wallpapers.get(0);
+    }
+
+    /** Records an explicitly chosen or newly imported wallpaper so both Home and settings previews show it immediately. */
+    static void selectCurrent(Context context, File file) {
+        if (context == null || file == null) return;
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+                .edit()
+                .putString("image", file.getName())
+                .putLong("changed", System.currentTimeMillis())
+                .apply();
     }
 
     /** Home is visible: the opening picture goes up (waiting for its decode), then a due rotation runs. */
