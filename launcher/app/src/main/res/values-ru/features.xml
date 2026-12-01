@@ -3,12 +3,14 @@
     <string name="personal_wallpaper_photo">Выбрать своё фото</string>
     <string name="personal_wallpaper_video">Выбрать своё видео</string>
     <string name="personal_wallpaper_limits">О видеообоях</string>
-    <string name="personal_wallpaper_coast">Вулканическое побережье — видео</string>
     <string name="personal_wallpaper_help">Выберите файл на телевизоре или флешке. Видео воспроизводится без звука только на рабочем столе. До Full HD, 30 кадров/с и 200 МБ. Рекомендуется MP4 с H.264. Если воспроизведение недоступно, показывается стоп-кадр. Импортированные файлы сохраняются на этом телевизоре.</string>
     <string name="personal_wallpaper_import_failed">Не удалось импортировать обои. Проверьте файл и свободное место. Ограничения видео — Full HD, 30 кадров/с и 200 МБ.</string>
     <string name="personal_wallpaper_video_failed">Видеообои недоступны. Показываем стоп-кадр.</string>
-    <string name="personal_wallpaper_delete">Удалить мои обои</string>
+    <string name="personal_wallpaper_delete">Удалить обои</string>
     <string name="personal_wallpaper_delete_confirm">Удалить «%1$s»? Копия, сохранённая лаунчером, будет стёрта.</string>
+    <string name="wallpaper_delete_builtin_confirm">Удалить встроенные обои «%1$s»? Файл будет удалён из списка и с диска. При желании их можно вернуть позже.</string>
+    <string name="wallpaper_restore_builtin">Восстановить встроенные обои</string>
+    <string name="wallpaper_restored">Встроенные обои восстановлены</string>
     <string name="personal_wallpaper_delete_action">Удалить</string>
     <string name="personal_wallpaper_deleted">Обои удалены</string>
     <string name="personal_wallpaper_source_gone">Обои, исходный файл которых удалён, убраны из списка</string>
@@ -63,7 +65,7 @@
     <string name="feature_glow_tile">Свечение вокруг плитки</string>
     <string name="feature_glow_tile_short">Плитка · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Интенсивность цветного ореола вокруг выбранной плитки приложения (◀ / ▶ с шагом 5%, OK — сброс к 100%). Настраивается независимо от фонового свечения.</string>
-    <string name="installed_changes" formatted="false">• Стабильный релиз 3.74 (v80) для TCL C6K.\n• Исправлено мини-превью своих обоев в настройках: выбранное или новое фото/видео отображается сразу (отдельный поток загрузки, ImageDecoder с EXIF и синхронизация с ротацией «Мои фото»).\n• Проверка обновлений через GitHub CDN (latest.json) без лимита API + ETag (304), фоновая проверка при каждом включении ТВ, мягкая стеклянная плашка на главном экране и диагностика ошибок.\n• Повышено качество иконок и баннеров (xxxhdpi / 640 dpi, мипмапы, кастомные баннеры до 1024 px).\n• 3D-наклон и диагональный блик на выбранной плитке, ночное автозатемнение обоев (+20% после заката).\n• Панель управления: виджет «Сейчас играет», живые подписи (Wi-Fi, Bluetooth, свободная RAM) и «Таймер сна» (15–90 мин).\n• «Остановить приложение» по долгому нажатию на плитку и резервная копия/восстановление настроек в JSON.</string>
+    <string name="installed_changes" formatted="false">• Версия 3.75 (v81) для TCL C6K.\n• Удалены встроенные видеообои «Вулканическое побережье — видео» (APK стал легче на ~208 КБ).\n• В разделе «Обои → Удалить обои» теперь можно удалять любые ненужные обои — и свои, и встроенные 4K-сцены (с возможностью вернуть встроенные через «Восстановить встроенные обои»).</string>
     <string name="update_check_button">Проверить обновления</string>
     <string name="weather_show_city">Показывать название города</string>
     <string name="weather_show_details">Показывать ощущаемую температуру и ветер</string>

@@ -702,7 +702,7 @@ final class Config {
                 choices.edit().remove(WALLPAPER_CHOICE_KEY).apply();
                 wallpaperChoice = WALLPAPER_THEME;
             }
-        } else if (wallpaperChoice.startsWith(PersonalWallpapers.PREFIX) || PersonalWallpapers.COAST_VIDEO.equals(wallpaperChoice)) {
+        } else if (wallpaperChoice.startsWith(PersonalWallpapers.PREFIX)) {
             File personal = PersonalWallpapers.file(ctx, wallpaperChoice);
             File resolved = personal != null && PersonalWallpapers.video(wallpaperChoice)
                     ? PersonalWallpapers.poster(personal) : personal;
@@ -724,8 +724,13 @@ final class Config {
             }
         } else if (FeaturePreferences.SCENES.equals(wallpaperChoice)) {
             wallpapers.addAll(SceneFiles.images(ctx));
-            wallpaper = wallpapers.isEmpty() ? null : wallpapers.get(0);
-            wallpaperEnabled = wallpaper != null;
+            if (!wallpapers.isEmpty()) {
+                wallpaper = wallpapers.get(0);
+                wallpaperEnabled = true;
+            } else {
+                choices.edit().remove(WALLPAPER_CHOICE_KEY).apply();
+                wallpaperChoice = WALLPAPER_THEME;
+            }
         } else if (wallpaperChoice.startsWith(FeaturePreferences.SCENE_PREFIX)) {
             wallpaper = SceneFiles.find(ctx, wallpaperChoice.substring(FeaturePreferences.SCENE_PREFIX.length()));
             if (wallpaper != null) {
@@ -737,12 +742,18 @@ final class Config {
                 }
             }
             else {
-                // A selected picture from an older bundled collection becomes the new collection.
-                wallpaperChoice = FeaturePreferences.SCENES;
-                wallpapers.addAll(SceneFiles.images(ctx));
-                wallpaper = wallpapers.isEmpty() ? null : wallpapers.get(0);
-                wallpaperEnabled = wallpaper != null;
-                choices.edit().putString(WALLPAPER_CHOICE_KEY, wallpaperChoice).apply();
+                // A deleted or retired scene falls back to remaining scenes, or to default theme.
+                List<File> remaining = SceneFiles.images(ctx);
+                if (!remaining.isEmpty()) {
+                    wallpaperChoice = FeaturePreferences.SCENES;
+                    wallpapers.addAll(remaining);
+                    wallpaper = remaining.get(0);
+                    wallpaperEnabled = true;
+                    choices.edit().putString(WALLPAPER_CHOICE_KEY, wallpaperChoice).apply();
+                } else {
+                    choices.edit().remove(WALLPAPER_CHOICE_KEY).apply();
+                    wallpaperChoice = WALLPAPER_THEME;
+                }
             }
         } else if (!WALLPAPER_THEME.equals(wallpaperChoice) && !WALLPAPER_AURORA.equals(wallpaperChoice)
                 && !WALLPAPER_OFF.equals(wallpaperChoice)) {
@@ -753,9 +764,19 @@ final class Config {
             if (!wallpaperEnabled) wallpaper = null;
             if (wallpapers.isEmpty() && wallpaperEnabled) {
                 File bundled = SceneFiles.find(ctx, SceneFiles.DEFAULT_SCENE);
+                if (bundled == null) {
+                    List<File> remaining = SceneFiles.images(ctx);
+                    if (!remaining.isEmpty()) bundled = remaining.get(0);
+                }
                 if (bundled != null) {
                     wallpaper = bundled;
                     wallpapers.add(bundled);
+                } else {
+                    List<File> photos = PersonalWallpapers.listPhotos(ctx);
+                    if (!photos.isEmpty()) {
+                        wallpaper = photos.get(0);
+                        wallpapers.add(wallpaper);
+                    }
                 }
             }
         } else if (WALLPAPER_AURORA.equals(wallpaperChoice) || WALLPAPER_OFF.equals(wallpaperChoice)) {

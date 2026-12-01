@@ -3,12 +3,14 @@
     <string name="personal_wallpaper_photo">Choose my photo</string>
     <string name="personal_wallpaper_video">Choose my video</string>
     <string name="personal_wallpaper_limits">About video wallpapers</string>
-    <string name="personal_wallpaper_coast">Volcanic coast — video</string>
     <string name="personal_wallpaper_help">Choose a file from this TV or a USB drive. Videos play silently only on Home. Up to Full HD, 30 fps and 200 MB. H.264 MP4 is recommended. A still frame appears if playback is unavailable. Imported files are stored privately on this TV.</string>
     <string name="personal_wallpaper_import_failed">Could not import wallpaper. Check the file and free storage. Video limits are Full HD, 30 fps and 200 MB.</string>
     <string name="personal_wallpaper_video_failed">Video wallpaper unavailable. Showing a still frame.</string>
-    <string name="personal_wallpaper_delete">Delete my wallpapers</string>
+    <string name="personal_wallpaper_delete">Delete wallpapers</string>
     <string name="personal_wallpaper_delete_confirm">Delete “%1$s”? The copy stored by the launcher will be erased.</string>
+    <string name="wallpaper_delete_builtin_confirm">Delete built-in wallpaper “%1$s”? It will be removed from the list and disk. You can restore it later if needed.</string>
+    <string name="wallpaper_restore_builtin">Restore built-in wallpapers</string>
+    <string name="wallpaper_restored">Built-in wallpapers restored</string>
     <string name="personal_wallpaper_delete_action">Delete</string>
     <string name="personal_wallpaper_deleted">Wallpaper deleted</string>
     <string name="personal_wallpaper_source_gone">Wallpapers whose original file was deleted have been removed</string>
@@ -63,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Stable release 3.74 (v80) for TCL C6K. Fixed personal wallpaper preview in settings (immediate display of chosen/imported photos and videos, dedicated preview decoder with EXIF/ImageDecoder support, and synced My Photos rotation), plus rate-limit-free CDN update checks (latest.json) with ETag fallback and error diagnostics, high-res icons &amp; banners, power-on update checks with Home pill banner, 3D tile tilt &amp; sheen, Night auto-dimming, Now Playing card, live Control Center subtitles, Sleep timer, Force stop in tile menu, and JSON settings backup/restore.</string>
+    <string name="installed_changes" formatted="false">Release 3.75 (v81) for TCL C6K. Removed the bundled Volcanic coast video wallpaper (~208 KB lighter APK), and updated Wallpapers → Delete wallpapers so you can delete any unwanted personal or built-in 4K wallpapers (with an option to restore built-in wallpapers anytime).</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>

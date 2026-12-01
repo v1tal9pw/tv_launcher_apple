@@ -29,7 +29,6 @@ import java.util.UUID;
 final class PersonalWallpapers {
     static final String PREFIX = "personal:";
     static final String COLLECTION = PREFIX + "collection";
-    static final String COAST_VIDEO = "coast-video";
     private static final String PRIVATE_DIR = "personal-wallpapers";
     private static final String META_PREFS = "personal_wallpapers_meta";
     private static final String KEY_URI = "uri:";
@@ -74,15 +73,6 @@ final class PersonalWallpapers {
     }
 
     static synchronized File file(Context context, String choice) {
-        if (COAST_VIDEO.equals(choice)) {
-            if (context == null) return null;
-            File video = new File(context.getFilesDir(), "coast-motion-v2.mp4");
-            try {
-                extract(context, "coast-motion.mp4", video);
-                extract(context, "coast-motion-poster.jpg", poster(video));
-                return existsOnDisk(video) ? video : null;
-            } catch (java.io.IOException unavailable) { return null; }
-        }
         String name = extractName(choice);
         if (name == null || context == null) return null;
         File stored = new File(privateDir(context), name);
@@ -94,21 +84,7 @@ final class PersonalWallpapers {
     }
 
     static boolean video(String choice) {
-        return COAST_VIDEO.equals(choice) || choice != null && choice.startsWith(PREFIX) && choice.endsWith(".mp4");
-    }
-
-    private static void extract(Context context, String asset, File output) throws java.io.IOException {
-        if (output.isFile() && output.length() > 0) return;
-        File temporary = new File(output.getPath() + ".tmp");
-        try {
-            try (InputStream in = context.getAssets().open(asset);
-                 FileOutputStream out = new FileOutputStream(temporary)) {
-                byte[] buffer = new byte[8192];
-                int n;
-                while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
-            }
-            if (!temporary.renameTo(output)) throw new java.io.IOException("Wallpaper extraction failed");
-        } finally { temporary.delete(); }
+        return choice != null && choice.startsWith(PREFIX) && choice.endsWith(".mp4");
     }
 
     static File poster(File video) { return new File(video.getPath() + ".poster.jpg"); }
@@ -127,6 +103,10 @@ final class PersonalWallpapers {
 
     static synchronized int pruneMissing(Context context) {
         if (context == null) return 0;
+        File legacyCoast = new File(context.getFilesDir(), "coast-motion-v2.mp4");
+        if (legacyCoast.exists()) legacyCoast.delete();
+        File legacyCoastPoster = poster(legacyCoast);
+        if (legacyCoastPoster.exists()) legacyCoastPoster.delete();
         int removed = 0;
         Set<String> present = new HashSet<>();
         File[] files = privateDir(context).listFiles();
@@ -246,7 +226,6 @@ final class PersonalWallpapers {
     }
 
     static String label(Context context, String choice) {
-        if (COAST_VIDEO.equals(choice)) return context.getString(R.string.personal_wallpaper_coast);
         if (isCollection(choice)) {
             int count = listPhotos(context).size();
             return count > 0

@@ -153,7 +153,7 @@ final class WallpaperPlayer {
 
     /** Resolves which wallpaper file the preview should show for a given choice and saved rotation state. */
     static File resolvePreviewFile(String wallpaperChoice, File explicitWallpaper, List<File> wallpapers, String savedImageName) {
-        if (PersonalWallpapers.isUserImported(wallpaperChoice) || PersonalWallpapers.COAST_VIDEO.equals(wallpaperChoice)) {
+        if (PersonalWallpapers.isUserImported(wallpaperChoice)) {
             if (explicitWallpaper != null && explicitWallpaper.isFile() && explicitWallpaper.length() > 0) {
                 return explicitWallpaper;
             }

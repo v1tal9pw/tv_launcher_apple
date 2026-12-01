@@ -13,11 +13,12 @@ public class PersonalWallpapersTest {
             assertFalse(PersonalWallpapers.isUserImported(value));
             assertFalse(PersonalWallpapers.delete(null, value));
         }
-        assertFalse(PersonalWallpapers.isUserImported(PersonalWallpapers.COAST_VIDEO));
-        assertFalse(PersonalWallpapers.delete(null, PersonalWallpapers.COAST_VIDEO));
+        assertFalse(PersonalWallpapers.isUserImported("coast-video"));
+        assertFalse(PersonalWallpapers.delete(null, "coast-video"));
         assertTrue(PersonalWallpapers.isUserImported("personal:123e4567-e89b-12d3-a456-426614174000.jpg"));
         assertTrue(PersonalWallpapers.isUserImported("personal:123e4567-e89b-12d3-a456-426614174000.mp4"));
-        assertTrue(PersonalWallpapers.video(PersonalWallpapers.COAST_VIDEO));
+        assertTrue(PersonalWallpapers.video("personal:123e4567-e89b-12d3-a456-426614174000.mp4"));
+        assertFalse(PersonalWallpapers.video("coast-video"));
         assertFalse(PersonalWallpapers.video("personal:image.jpg"));
     }
 
@@ -87,8 +88,18 @@ public class PersonalWallpapersTest {
 
         assertTrue(PersonalWallpapers.isUserPhoto(photo));
         assertFalse(PersonalWallpapers.isUserPhoto(video));
-        assertFalse(PersonalWallpapers.isUserPhoto(PersonalWallpapers.COAST_VIDEO));
+        assertFalse(PersonalWallpapers.isUserPhoto("coast-video"));
         assertFalse(PersonalWallpapers.isUserPhoto(null));
+    }
+
+    @Test public void sceneDeletionPrefParsesValidNamesAndIgnoresInvalid() {
+        java.util.Set<String> parsed = SceneFiles.parseDeleted("01-apple-aurora.webp, ../bad.webp, 03-ventura-bloom.webp, , foo.jpg");
+        assertEquals(2, parsed.size());
+        assertTrue(parsed.contains("01-apple-aurora.webp"));
+        assertTrue(parsed.contains("03-ventura-bloom.webp"));
+        assertEquals("01-apple-aurora.webp,03-ventura-bloom.webp", SceneFiles.formatDeleted(parsed));
+        assertTrue(SceneFiles.parseDeleted("").isEmpty());
+        assertEquals("", SceneFiles.formatDeleted(java.util.Collections.emptySet()));
     }
 
     @Test public void listPhotosInFiltersAndOrdersUserPhotosForRotation() throws Exception {

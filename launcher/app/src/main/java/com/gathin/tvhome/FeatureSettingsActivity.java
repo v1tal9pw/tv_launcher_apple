@@ -215,10 +215,22 @@ public final class FeatureSettingsActivity extends Activity {
                 () -> choosePersonalWallpaper(false));
         row("personal_video", R.string.personal_wallpaper_video, "", R.drawable.ic_quick_screensaver, 0xFF0A84FF,
                 () -> choosePersonalWallpaper(true));
+        List<File> sceneFiles = SceneFiles.images(this);
         List<File> personalFiles = PersonalWallpapers.listExisting(this);
-        if (!personalFiles.isEmpty()) {
-            row("personal_delete", R.string.personal_wallpaper_delete, String.valueOf(personalFiles.size()),
-                    R.drawable.ic_quick_close, 0xFFFF453A, this::deletePersonalWallpaper);
+        int deletableCount = sceneFiles.size() + personalFiles.size();
+        if (deletableCount > 0) {
+            row("wallpaper_delete", R.string.personal_wallpaper_delete, String.valueOf(deletableCount),
+                    R.drawable.ic_quick_close, 0xFFFF453A, this::deleteWallpaper);
+        }
+        int deletedBuiltins = SceneFiles.deletedCount(this);
+        if (deletedBuiltins > 0) {
+            row("wallpaper_restore", R.string.wallpaper_restore_builtin, String.valueOf(deletedBuiltins),
+                    R.drawable.ic_settings_update, 0xFF30D158, () -> {
+                        SceneFiles.restoreAll(this);
+                        Toast.makeText(this, R.string.wallpaper_restored, Toast.LENGTH_SHORT).show();
+                        markChanged();
+                        render();
+                    });
         }
         row("personal_help", R.string.personal_wallpaper_limits, "", R.drawable.ic_quick_picture, 0xFF0A84FF,
                 () -> message(R.string.personal_wallpaper_help));
@@ -265,7 +277,7 @@ public final class FeatureSettingsActivity extends Activity {
     }
 
     private String wallpaperLabel(String value) {
-        if (PersonalWallpapers.COAST_VIDEO.equals(value) || value.startsWith(PersonalWallpapers.PREFIX)) {
+        if (value.startsWith(PersonalWallpapers.PREFIX)) {
             return PersonalWallpapers.label(this, value);
         }
         if (FeaturePreferences.SCENES.equals(value)) return getString(R.string.feature_scenes);
@@ -277,13 +289,16 @@ public final class FeatureSettingsActivity extends Activity {
     }
 
     private void chooseWallpaper() {
-        List<String> values = new ArrayList<>(java.util.Arrays.asList(Config.WALLPAPER_THEME, Config.WALLPAPER_AURORA, Config.WALLPAPER_OFF, FeaturePreferences.SCENES));
+        List<String> values = new ArrayList<>(java.util.Arrays.asList(Config.WALLPAPER_THEME, Config.WALLPAPER_AURORA, Config.WALLPAPER_OFF));
+        List<File> sceneFiles = SceneFiles.images(this);
+        if (!sceneFiles.isEmpty()) {
+            values.add(FeaturePreferences.SCENES);
+        }
         List<File> personalFiles = PersonalWallpapers.list(this);
         if (PersonalWallpapers.listPhotos(this).size() >= 2 || PersonalWallpapers.isCollection(config.wallpaperChoice)) {
             values.add(PersonalWallpapers.COLLECTION);
         }
-        values.add(PersonalWallpapers.COAST_VIDEO);
-        for (File file : SceneFiles.images(this)) values.add(FeaturePreferences.SCENE_PREFIX + file.getName());
+        for (File file : sceneFiles) values.add(FeaturePreferences.SCENE_PREFIX + file.getName());
         for (File file : personalFiles) values.add(PersonalWallpapers.PREFIX + file.getName());
         String[] labels = new String[values.size()]; for (int i = 0; i < labels.length; i++) labels[i] = wallpaperLabel(values.get(i));
         choose(getString(R.string.feature_source), labels, values.indexOf(config.wallpaperChoice), which -> {
@@ -300,7 +315,7 @@ public final class FeatureSettingsActivity extends Activity {
 
     private static void syncPreviewRotation(Context context, String wallpaperChoice) {
         if (context == null || wallpaperChoice == null) return;
-        if (PersonalWallpapers.isUserImported(wallpaperChoice) || PersonalWallpapers.COAST_VIDEO.equals(wallpaperChoice)) {
+        if (PersonalWallpapers.isUserImported(wallpaperChoice)) {
             File personal = PersonalWallpapers.file(context, wallpaperChoice);
             File resolved = personal != null && PersonalWallpapers.video(wallpaperChoice)
                     ? PersonalWallpapers.poster(personal) : personal;
@@ -311,25 +326,46 @@ public final class FeatureSettingsActivity extends Activity {
         }
     }
 
-    private void deletePersonalWallpaper() {
-        List<File> files = PersonalWallpapers.list(this);
-        if (files.isEmpty()) { render(); return; }
-        String[] labels = new String[files.size()];
-        for (int i = 0; i < files.size(); i++) {
-            labels[i] = wallpaperLabel(PersonalWallpapers.PREFIX + files.get(i).getName());
+    private void deleteWallpaper() {
+        List<File> personalFiles = PersonalWallpapers.list(this);
+        List<File> sceneFiles = SceneFiles.images(this);
+        List<String> keys = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        for (File file : personalFiles) {
+            String key = PersonalWallpapers.PREFIX + file.getName();
+            keys.add(key);
+            labels.add(wallpaperLabel(key));
         }
-        choose(getString(R.string.personal_wallpaper_delete), labels, -1, which -> {
-            String choice = PersonalWallpapers.PREFIX + files.get(which).getName();
-            String label = labels[which];
+        for (File file : sceneFiles) {
+            String key = FeaturePreferences.SCENE_PREFIX + file.getName();
+            keys.add(key);
+            labels.add(wallpaperLabel(key));
+        }
+        if (keys.isEmpty()) { render(); return; }
+        choose(getString(R.string.personal_wallpaper_delete), labels.toArray(new String[0]), -1, which -> {
+            String choice = keys.get(which);
+            String label = labels.get(which);
+            boolean isScene = choice.startsWith(FeaturePreferences.SCENE_PREFIX);
+            int confirmMessage = isScene ? R.string.wallpaper_delete_builtin_confirm : R.string.personal_wallpaper_delete_confirm;
             AlertDialog confirm = new AlertDialog.Builder(this)
                     .setTitle(R.string.personal_wallpaper_delete)
-                    .setMessage(getString(R.string.personal_wallpaper_delete_confirm, label))
+                    .setMessage(getString(confirmMessage, label))
                     .setPositiveButton(R.string.personal_wallpaper_delete_action, (d, btn) -> {
-                        PersonalWallpapers.delete(this, choice);
-                        String active = choices.getString(Config.WALLPAPER_CHOICE_KEY, "");
-                        if (choice.equals(active)
-                                || (PersonalWallpapers.isCollection(active) && PersonalWallpapers.listPhotos(this).isEmpty())) {
-                            choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
+                        if (isScene) {
+                            String sceneName = choice.substring(FeaturePreferences.SCENE_PREFIX.length());
+                            SceneFiles.delete(this, sceneName);
+                            String active = choices.getString(Config.WALLPAPER_CHOICE_KEY, "");
+                            if (choice.equals(active)
+                                    || (FeaturePreferences.SCENES.equals(active) && SceneFiles.images(this).isEmpty())) {
+                                choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
+                            }
+                        } else {
+                            PersonalWallpapers.delete(this, choice);
+                            String active = choices.getString(Config.WALLPAPER_CHOICE_KEY, "");
+                            if (choice.equals(active)
+                                    || (PersonalWallpapers.isCollection(active) && PersonalWallpapers.listPhotos(this).isEmpty())) {
+                                choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
+                            }
                         }
                         Toast.makeText(this, R.string.personal_wallpaper_deleted, Toast.LENGTH_SHORT).show();
                         markChanged();
