@@ -18,7 +18,6 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -92,6 +91,7 @@ final class QuickSettingsPanel extends FrameLayout {
     private boolean updateBadgeVisible;
     private final SparseArray<TextView> tileSubtitles = new SparseArray<>();
     private final SparseArray<String> tileTitles = new SparseArray<>();
+    private final SparseArray<LiquidGlassIconDrawable> tileIcons = new SparseArray<>();
     private LinearLayout mediaCard;
     private ImageView mediaArt;
     private TextView mediaTitle, mediaArtist;
@@ -594,44 +594,58 @@ final class QuickSettingsPanel extends FrameLayout {
         add(header, 0);
         add(buildMediaCard(), 8);
 
-        int[][] tiles = {
-                {R.id.quickScreensaver, R.drawable.ic_quick_screensaver, R.string.quick_screensaver},
-                {R.id.quickNetwork, R.drawable.ic_wifi, R.string.wifi},
-                {R.id.quickInputs, R.drawable.ic_source_switch, R.string.inputs},
-                {R.id.quickAccessibility, R.drawable.ic_quick_accessibility, R.string.quick_accessibility},
-                {R.id.quickBluetooth, R.drawable.ic_quick_bluetooth, R.string.quick_bluetooth},
-                {R.id.quickApps, R.drawable.ic_quick_apps, R.string.quick_apps},
-                {R.id.quickPicture, R.drawable.ic_quick_picture, R.string.quick_picture},
-                {R.id.quickSound, R.drawable.ic_quick_sound, R.string.quick_sound},
-                {R.id.quickClearAll, R.drawable.ic_quick_apps, R.string.quick_clear_background},
-                {R.id.quickSleepTimer, R.drawable.ic_quick_sleep, R.string.quick_sleep_timer}
+        int[][][] groups = {
+                {
+                        {R.id.quickNetwork, R.drawable.ic_wifi, R.string.wifi, 0xFF007AFF},
+                        {R.id.quickBluetooth, R.drawable.ic_cc_bluetooth, R.string.quick_bluetooth, 0xFF007AFF}
+                },
+                {
+                        {R.id.quickInputs, R.drawable.ic_cc_inputs, R.string.inputs, 0xFF30D158},
+                        {R.id.quickScreensaver, R.drawable.ic_cc_screensaver, R.string.quick_screensaver, 0xFF32ADE6},
+                        {R.id.quickPicture, R.drawable.ic_cc_picture, R.string.quick_picture, 0xFFFF9F0A},
+                        {R.id.quickSound, R.drawable.ic_cc_sound, R.string.quick_sound, 0xFF30B0C7}
+                },
+                {
+                        {R.id.quickApps, R.drawable.ic_cc_apps, R.string.quick_apps, 0xFF5E5CE6},
+                        {R.id.quickClearAll, R.drawable.ic_cc_clean, R.string.quick_clear_background, 0xFFFF453A},
+                        {R.id.quickSleepTimer, R.drawable.ic_cc_sleep, R.string.quick_sleep_timer, 0xFF7B61FF},
+                        {R.id.quickAccessibility, R.drawable.ic_quick_accessibility, R.string.quick_accessibility, 0xFF0A84FF}
+                }
         };
-        for (int i = 0; i < tiles.length; i += 2) {
-            LinearLayout line = row();
-            boolean single = i + 1 >= tiles.length;
-            int count = single ? 1 : 2;
-            for (int column = 0; column < count; column++) {
-                int[] tile = tiles[i + column];
-                String subtitle = tile[0] == R.id.quickScreensaver ? activity.getString(R.string.quick_start_now)
-                        : tile[0] == R.id.quickBluetooth ? activity.getString(R.string.quick_accessories)
-                        : tile[0] == R.id.quickSleepTimer ? activity.getString(R.string.quick_off) : null;
-                LinearLayout.LayoutParams lp = single
-                        ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT)
-                        : (column == 0 ? half() : halfRight());
-                line.addView(pill(tile[0], tile[1], tile[2], subtitle), lp);
+        ArrayList<int[]> flatTiles = new ArrayList<>(10);
+        for (int g = 0; g < groups.length; g++) {
+            int[][] group = groups[g];
+            for (int i = 0; i < group.length; i += 2) {
+                LinearLayout line = row();
+                boolean single = i + 1 >= group.length;
+                int count = single ? 1 : 2;
+                for (int column = 0; column < count; column++) {
+                    int[] tile = group[i + column];
+                    flatTiles.add(tile);
+                    String subtitle = tile[0] == R.id.quickScreensaver ? activity.getString(R.string.quick_start_now)
+                            : tile[0] == R.id.quickBluetooth ? activity.getString(R.string.quick_accessories)
+                            : tile[0] == R.id.quickSleepTimer ? activity.getString(R.string.quick_off) : null;
+                    LinearLayout.LayoutParams lp = single
+                            ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT)
+                            : (column == 0 ? half() : halfRight());
+                    line.addView(pill(tile[0], tile[1], tile[2], subtitle, tile[3]), lp);
+                }
+                int topGap = (g == 0 && i == 0) ? 8 : (i == 0 ? 15 : 8);
+                add(line, topGap);
             }
-            add(line, i == 0 ? 8 : 10);
         }
-        for (int i = 0; i < tiles.length; i++) {
-            boolean single = (i % 2 == 0) && (i + 1 >= tiles.length);
+        int totalTiles = flatTiles.size();
+        for (int i = 0; i < totalTiles; i++) {
+            boolean single = (i % 2 == 0) && (i + 1 >= totalTiles);
             int column = single ? 0 : i % 2;
-            int left = single ? tiles[i][0] : tiles[i - column][0];
-            int right = single ? tiles[i][0] : tiles[i - column + 1][0];
-            int up = i < 2 ? (column == 0 ? R.id.quickAllSettings : R.id.quickClose) : tiles[i - 2][0];
-            int down = i + 2 < tiles.length ? tiles[i + 2][0]
-                    : (!single && column == 1 && i + 1 < tiles.length ? tiles[i + 1][0] : tiles[i][0]);
-            connect(tiles[i][0], left, right, up, down);
+            int id = flatTiles.get(i)[0];
+            int left = single ? id : flatTiles.get(i - column)[0];
+            int right = single ? id : flatTiles.get(i - column + 1)[0];
+            int up = i < 2 ? (column == 0 ? R.id.quickAllSettings : R.id.quickClose) : flatTiles.get(i - 2)[0];
+            int down = i + 2 < totalTiles ? flatTiles.get(i + 2)[0]
+                    : (!single && column == 1 && i + 1 < totalTiles ? flatTiles.get(i + 1)[0] : id);
+            connect(id, left, right, up, down);
         }
         wireTopFocus(false);
     }
@@ -713,26 +727,26 @@ final class QuickSettingsPanel extends FrameLayout {
             connect(R.id.quickClose, R.id.quickAllSettings, R.id.quickClose,
                     R.id.quickClose, R.id.quickMediaNext);
             connect(R.id.quickMediaPrev, R.id.quickMediaPrev, R.id.quickMediaPlay,
-                    R.id.quickLauncherSettings, R.id.quickScreensaver);
+                    R.id.quickLauncherSettings, R.id.quickNetwork);
             connect(R.id.quickMediaPlay, R.id.quickMediaPrev, R.id.quickMediaNext,
-                    R.id.quickAllSettings, R.id.quickScreensaver);
+                    R.id.quickAllSettings, R.id.quickNetwork);
             connect(R.id.quickMediaNext, R.id.quickMediaPlay, R.id.quickMediaNext,
-                    R.id.quickClose, R.id.quickNetwork);
-            View screensaver = content.findViewById(R.id.quickScreensaver);
-            if (screensaver != null) screensaver.setNextFocusUpId(R.id.quickMediaPrev);
-            View network = content.findViewById(R.id.quickNetwork);
-            if (network != null) network.setNextFocusUpId(R.id.quickMediaNext);
+                    R.id.quickClose, R.id.quickBluetooth);
+            View firstLeft = content.findViewById(R.id.quickNetwork);
+            if (firstLeft != null) firstLeft.setNextFocusUpId(R.id.quickMediaPrev);
+            View firstRight = content.findViewById(R.id.quickBluetooth);
+            if (firstRight != null) firstRight.setNextFocusUpId(R.id.quickMediaNext);
         } else {
             connect(R.id.quickLauncherSettings, R.id.quickLauncherSettings, R.id.quickAllSettings,
-                    R.id.quickLauncherSettings, R.id.quickScreensaver);
+                    R.id.quickLauncherSettings, R.id.quickNetwork);
             connect(R.id.quickAllSettings, R.id.quickLauncherSettings, R.id.quickClose,
-                    R.id.quickAllSettings, R.id.quickScreensaver);
+                    R.id.quickAllSettings, R.id.quickNetwork);
             connect(R.id.quickClose, R.id.quickAllSettings, R.id.quickClose,
-                    R.id.quickClose, R.id.quickNetwork);
-            View screensaver = content.findViewById(R.id.quickScreensaver);
-            if (screensaver != null) screensaver.setNextFocusUpId(R.id.quickAllSettings);
-            View network = content.findViewById(R.id.quickNetwork);
-            if (network != null) network.setNextFocusUpId(R.id.quickClose);
+                    R.id.quickClose, R.id.quickBluetooth);
+            View firstLeft = content.findViewById(R.id.quickNetwork);
+            if (firstLeft != null) firstLeft.setNextFocusUpId(R.id.quickAllSettings);
+            View firstRight = content.findViewById(R.id.quickBluetooth);
+            if (firstRight != null) firstRight.setNextFocusUpId(R.id.quickClose);
         }
     }
 
@@ -760,7 +774,7 @@ final class QuickSettingsPanel extends FrameLayout {
             int pad = px(9);
             mediaArt.setPadding(pad, pad, pad, pad);
             mediaArt.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            mediaArt.setImageResource(R.drawable.ic_quick_sound);
+            mediaArt.setImageResource(R.drawable.ic_cc_sound);
             mediaArt.setColorFilter(Color.WHITE);
         }
         mediaCard.setVisibility(View.VISIBLE);
@@ -769,13 +783,44 @@ final class QuickSettingsPanel extends FrameLayout {
     }
 
     void refreshLiveStatus() {
-        setTileSubtitle(R.id.quickNetwork, resolveNetworkSummary());
+        String networkSummary = resolveNetworkSummary();
+        boolean networkOnline = !activity.getString(R.string.quick_wifi_offline).equals(networkSummary);
+        setTileSubtitle(R.id.quickNetwork, networkSummary);
+        setTileGlassStyle(R.id.quickNetwork, networkOnline
+                ? LiquidGlassIconDrawable.Style.ACTIVE_GLASS
+                : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
+
         setTileSubtitle(R.id.quickBluetooth, resolveBluetoothSummary());
+        setTileGlassStyle(R.id.quickBluetooth, isBluetoothEnabled()
+                ? LiquidGlassIconDrawable.Style.ACTIVE_GLASS
+                : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
+
         setTileSubtitle(R.id.quickClearAll, resolveRamSummary());
+
         int sleepMins = SleepTimer.remainingMinutes();
         setTileSubtitle(R.id.quickSleepTimer, sleepMins > 0
                 ? activity.getString(R.string.quick_sleep_in, sleepMins)
                 : activity.getString(R.string.quick_off));
+        setTileGlassStyle(R.id.quickSleepTimer, sleepMins > 0
+                ? LiquidGlassIconDrawable.Style.ACTIVE_GLASS
+                : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
+    }
+
+    private void setTileGlassStyle(int id, LiquidGlassIconDrawable.Style style) {
+        LiquidGlassIconDrawable icon = tileIcons.get(id);
+        if (icon != null) icon.setStyle(style);
+    }
+
+    private boolean isBluetoothEnabled() {
+        try {
+            BluetoothManager bm = activity.getSystemService(BluetoothManager.class);
+            BluetoothAdapter adapter = bm != null ? bm.getAdapter() : BluetoothAdapter.getDefaultAdapter();
+            return adapter != null && adapter.isEnabled();
+        } catch (SecurityException ignored) {
+            return false;
+        } catch (RuntimeException ignored) {
+            return false;
+        }
     }
 
     private void setTileSubtitle(int id, String value) {
@@ -903,23 +948,25 @@ final class QuickSettingsPanel extends FrameLayout {
         return clock;
     }
 
-    private View pill(int id, int icon, int label, String summary) {
+    private View pill(int id, int icon, int label, String summary, int tintColor) {
         LinearLayout button = row();
         button.setId(id);
-        button.setMinimumHeight(px(68));
+        button.setMinimumHeight(px(66));
         button.setPadding(px(12), px(10), px(12), px(10));
         glass(button);
         FrameLayout symbol = new FrameLayout(activity);
-        GradientDrawable white = new GradientDrawable();
-        white.setShape(GradientDrawable.OVAL);
-        white.setColor(Color.WHITE);
-        symbol.setBackground(white);
+        symbol.setDuplicateParentStateEnabled(true);
+        // All tiles start as transparent Liquid Glass; live toggles turn colored only when active.
+        LiquidGlassIconDrawable orb = new LiquidGlassIconDrawable(
+                tintColor, LiquidGlassIconDrawable.Style.NEUTRAL_GLASS, unit);
+        symbol.setBackground(orb);
+        tileIcons.put(id, orb);
         ImageView image = new ImageView(activity);
         image.setImageResource(icon);
-        image.setColorFilter(0xFF007AFF);
-        int size = px(24);
+        image.setColorFilter(Color.WHITE);
+        int size = px(22);
         symbol.addView(image, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        button.addView(symbol, new LinearLayout.LayoutParams(px(38), px(38)));
+        button.addView(symbol, new LinearLayout.LayoutParams(px(40), px(40)));
         LinearLayout copy = column();
         String titleText = activity.getString(label);
         TextView title = text(titleText, 14, 600, Color.WHITE);
@@ -1081,9 +1128,9 @@ final class QuickSettingsPanel extends FrameLayout {
                 R.string.settings, R.string.quick_start_now}) {
             widest = Math.max(widest, paint.measureText(activity.getString(label)));
         }
-        // Each tile: icon 38 + padding 24 + gap 9. Panel: padding 20 + column gap 10.
-        int desired = 2 * ((int) Math.ceil(widest) + px(38) + 2 * px(12) + px(9) + px(2))
-                + 2 * px(10) + px(10);
+        // Each tile: icon 40 + padding 24 + gap 9. Panel: padding 28 + column gap 10.
+        int desired = 2 * ((int) Math.ceil(widest) + px(40) + 2 * px(12) + px(9) + px(2))
+                + 2 * px(14) + px(10);
         int result = Math.min(Math.max(px(336), desired), Math.max(1, homeW - px(52)));
         cachedPanelWidth = result;
         cachedWidthHome = homeW;

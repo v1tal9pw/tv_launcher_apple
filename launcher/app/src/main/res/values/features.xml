@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.75 (v81) for TCL C6K. Removed the bundled Volcanic coast video wallpaper (~208 KB lighter APK), and updated Wallpapers → Delete wallpapers so you can delete any unwanted personal or built-in 4K wallpapers (with an option to restore built-in wallpapers anytime).</string>
+    <string name="installed_changes" formatted="false">Release 3.76 (v82) for TCL C6K. Updated Control Center icons to iOS 26 Liquid Glass orbs with crisp white SF-style glyphs (transparent glass by default, colored glass only when active for Wi-Fi, Bluetooth, and Sleep timer) and clean logical tile grouping without section borders or labels.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>

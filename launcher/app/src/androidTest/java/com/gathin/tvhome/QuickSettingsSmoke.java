@@ -50,7 +50,7 @@ public final class QuickSettingsSmoke extends Instrumentation {
                     "Small All Settings label is visible below the focused gear");
             int firstRowTop = ((View) panel().findViewById(R.id.quickBluetooth).getParent()).getTop();
             sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_DOWN); waitForIdleSync();
-            check(currentFocus() == R.id.quickScreensaver && allLabel.getVisibility() == View.INVISIBLE,
+            check(currentFocus() == R.id.quickNetwork && allLabel.getVisibility() == View.INVISIBLE,
                     "Moving down to a tile hides All Settings");
             check(((View) panel().findViewById(R.id.quickBluetooth).getParent()).getTop() == firstRowTop,
                     "Hiding the label does not move the tiles");
@@ -84,19 +84,18 @@ public final class QuickSettingsSmoke extends Instrumentation {
                     "Close caption is below its icon");
             sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_DOWN); waitForIdleSync();
             check(closeLabel.getVisibility() == View.INVISIBLE, "Close caption hides when moving to a tile");
-            focus(R.id.quickBluetooth);
-            int[][] moves = {{KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickApps},
-                    {KeyEvent.KEYCODE_DPAD_UP, R.id.quickAccessibility},
+            focus(R.id.quickNetwork);
+            int[][] moves = {{KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickBluetooth},
+                    {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickScreensaver},
                     {KeyEvent.KEYCODE_DPAD_LEFT, R.id.quickInputs},
-                    {KeyEvent.KEYCODE_DPAD_UP, R.id.quickScreensaver},
-                    {KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickNetwork},
-                    {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickAccessibility},
-                    {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickApps},
-                    {KeyEvent.KEYCODE_DPAD_LEFT, R.id.quickBluetooth},
                     {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickPicture},
                     {KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickSound},
                     {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickClearAll},
-                    {KeyEvent.KEYCODE_DPAD_UP, R.id.quickPicture}};
+                    {KeyEvent.KEYCODE_DPAD_LEFT, R.id.quickApps},
+                    {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickSleepTimer},
+                    {KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickAccessibility},
+                    {KeyEvent.KEYCODE_DPAD_UP, R.id.quickClearAll},
+                    {KeyEvent.KEYCODE_DPAD_UP, R.id.quickSound}};
             for (int[] move : moves) {
                 sendKeyDownUpSync(move[0]); waitForIdleSync();
                 check(currentFocus() == move[1], "D-pad reaches control " + move[1]);
