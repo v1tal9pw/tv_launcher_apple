@@ -420,7 +420,7 @@ final class QuickSettingsActions {
         FeatureNetwork.WORKER.execute(() -> {
             try {
                 LocalAdbClient.run(app, "pm grant " + app.getPackageName()
-                        + " " + Manifest.permission.WRITE_SECURE_SETTINGS);
+                        + " " + Manifest.permission.WRITE_SECURE_SETTINGS, 2500, 3000);
             } catch (Exception ignored) { }
             Intent chosen = app.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS)
                     == PackageManager.PERMISSION_GRANTED
@@ -455,7 +455,7 @@ final class QuickSettingsActions {
         FeatureNetwork.WORKER.execute(() -> {
             try {
                 LocalAdbClient.run(app, "pm grant " + app.getPackageName()
-                        + " " + Manifest.permission.WRITE_SECURE_SETTINGS);
+                        + " " + Manifest.permission.WRITE_SECURE_SETTINGS, 2500, 3000);
             } catch (Exception ignored) { }
             Intent chosen = app.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS)
                     == PackageManager.PERMISSION_GRANTED

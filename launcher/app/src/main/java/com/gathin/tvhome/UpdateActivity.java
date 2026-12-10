@@ -134,14 +134,17 @@ public final class UpdateActivity extends Activity {
         if (apk == null || !apk.isFile()) { finish(); return; }
         downloaded = null;
         new Thread(() -> {
+            PackageInstaller installer = null;
+            int sessionId = -1;
+            boolean committed = false;
             try {
-                PackageInstaller installer = getPackageManager().getPackageInstaller();
+                installer = getPackageManager().getPackageInstaller();
                 PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
                         PackageInstaller.SessionParams.MODE_FULL_INSTALL);
                 params.setAppPackageName(getPackageName());
                 params.setSize(apk.length());
-                int id = installer.createSession(params);
-                try (PackageInstaller.Session session = installer.openSession(id)) {
+                sessionId = installer.createSession(params);
+                try (PackageInstaller.Session session = installer.openSession(sessionId)) {
                     try (InputStream in = new FileInputStream(apk);
                          OutputStream out = session.openWrite("base.apk", 0, apk.length())) {
                         byte[] bytes = new byte[8192]; int count;
@@ -150,10 +153,11 @@ public final class UpdateActivity extends Activity {
                     }
                     Intent callback = new Intent(this, UpdateInstallActivity.class)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    PendingIntent pending = PendingIntent.getActivity(this, id, callback,
+                    PendingIntent pending = PendingIntent.getActivity(this, sessionId, callback,
                             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
                     UpdateInstallReceiver.markPendingRelaunch(this, UpdateInstallReceiver.INSTALL_WINDOW_MS);
                     session.commit(pending.getIntentSender());
+                    committed = true;
                 }
                 runOnUiThread(() -> { if (!isFinishing() && !isDestroyed()) finish(); });
             } catch (Exception error) {
@@ -164,6 +168,9 @@ public final class UpdateActivity extends Activity {
                     finish();
                 });
             } finally {
+                if (installer != null && sessionId != -1 && !committed) {
+                    try { installer.abandonSession(sessionId); } catch (Exception ignored) { }
+                }
                 apk.delete();
             }
         }, "tvhome-install").start();

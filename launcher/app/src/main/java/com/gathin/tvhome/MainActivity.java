@@ -145,7 +145,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private Bitmap continueBackdropBlurred;
     private String continueBackdropKey;
     private int continueBackdropRequest;
-    private Map<Integer, String> mappedAppKeys = Collections.emptyMap(), mappedAppScancodes = Collections.emptyMap();
+    private Map<Integer, String> mappedAppKeys = Collections.emptyMap(), mappedHoldAppKeys = Collections.emptyMap(),
+            mappedAppScancodes = Collections.emptyMap();
     private final Runnable showIdleClock = this::openIdleClock;
     private final BroadcastReceiver timeReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
@@ -413,6 +414,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (navigationSounds) prepareSyntheticClick();
         idleClockMs = cfg.homeIdleClockMinutes * MINUTE_MS;
         mappedAppKeys = RemoteKeys.parseAppKeys(cfg.appKeys);
+        mappedHoldAppKeys = RemoteKeys.parseHoldAppKeys(cfg.appKeys);
         mappedAppScancodes = RemoteKeys.parseAppScancodes(cfg.appKeys);
         liveTvPkg = cfg.liveTvPackage;
         liveTvAction = cfg.liveTvAction;
@@ -2271,7 +2273,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             HomeLayout draft = adapter.snapshotLayout();
             String focus;
             if (folderKey == null) focus = draft.createFolder(appKey, name);
-            else { draft.folders.get(folderKey).name = name; focus = folderKey; }
+            else {
+                HomeLayout.Folder target = draft.folders.get(folderKey);
+                if (target == null) {
+                    editDialog = null;
+                    dialog.dismiss();
+                    return;
+                }
+                target.name = name;
+                focus = folderKey;
+            }
             editDialog = null;
             dialog.dismiss();
             saveFolderChange(draft, focus);
@@ -2509,8 +2520,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (RemoteButtonMapper.handle(this, event)) return true;
         if(event.getKeyCode()>=1000 && integrationConfig!=null && RemoteKeys.handle(this,event,
-                RemoteKeys.parseAppKeys(integrationConfig.appKeys).get(event.getKeyCode()),
-                RemoteKeys.parseHoldAppKeys(integrationConfig.appKeys).get(event.getKeyCode())))return true;
+                mappedAppKeys.get(event.getKeyCode()),
+                mappedHoldAppKeys.get(event.getKeyCode())))return true;
         String mapped = mappedAppScancodes.get(event.getScanCode());
         if (mapped == null) mapped = mappedAppKeys.get(event.getKeyCode());
         if (mapped != null && !RemoteLearning.reserved(event.getKeyCode())) {

@@ -234,7 +234,6 @@ final class NavSound {
             try {
                 AudioManager am = context.getSystemService(AudioManager.class);
                 if (am == null) return;
-                deviceCallbackRegistered = true;
                 deviceCallbackRegisteredAt = nowMs();
                 am.registerAudioDeviceCallback(new AudioDeviceCallback() {
                     @Override public void onAudioDevicesAdded(AudioDeviceInfo[] addedDevices) {
@@ -243,7 +242,8 @@ final class NavSound {
                     @Override public void onAudioDevicesRemoved(AudioDeviceInfo[] removedDevices) {
                         handleAudioRouteChanged(removedDevices);
                     }
-                }, null);
+                }, new android.os.Handler(android.os.Looper.getMainLooper()));
+                deviceCallbackRegistered = true;
             } catch (Throwable ignored) {
             }
         }

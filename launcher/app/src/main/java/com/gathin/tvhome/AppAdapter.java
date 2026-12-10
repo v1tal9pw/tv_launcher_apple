@@ -549,6 +549,26 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         h.card.setForeground(focused && advancedEffects ? h.sheen : null);
     }
 
+    @Override
+    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
+        if (holder instanceof Holder) {
+            Holder h = (Holder) holder;
+            h.sheen.cancel();
+            h.card.setForeground(null);
+        }
+        super.onViewRecycled(holder);
+    }
+
+    @Override
+    public void onViewDetachedFromWindow(@NonNull RecyclerView.ViewHolder holder) {
+        if (holder instanceof Holder) {
+            Holder h = (Holder) holder;
+            h.sheen.cancel();
+            h.card.setForeground(null);
+        }
+        super.onViewDetachedFromWindow(holder);
+    }
+
     List<String> keys() {
         List<String> result = new ArrayList<>();
         for (Entry entry : items) result.add(entry.key);
@@ -739,6 +759,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 right = Math.max(right, x); bottom = Math.max(bottom, y);
             }
         }
+        if (right < left || bottom < top) { bitmap.recycle(); return original; }
         bitmap.setPixels(pixels, 0, size, 0, 0, size, size);
         Bitmap glyph = Bitmap.createBitmap(bitmap, left, top, right - left + 1, bottom - top + 1);
         if (glyph != bitmap) bitmap.recycle();

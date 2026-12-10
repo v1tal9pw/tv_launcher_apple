@@ -15,6 +15,7 @@ import android.widget.TextView;
 public final class SettingsRowView extends TextView {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint valuePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final Path chevronPath = new Path();
     private final float density;
     private Drawable icon;
     private int iconColor;
@@ -95,15 +96,15 @@ public final class SettingsRowView extends TextView {
             }
             if (chevron) {
                 float x = end + dp(rtl ? 2 : -2);
-                Path path = new Path();
-                path.moveTo(x + dp(rtl ? 4 : -4), cy - dp(4));
-                path.lineTo(x, cy);
-                path.lineTo(x + dp(rtl ? 4 : -4), cy + dp(4));
+                chevronPath.rewind();
+                chevronPath.moveTo(x + dp(rtl ? 4 : -4), cy - dp(4));
+                chevronPath.lineTo(x, cy);
+                chevronPath.lineTo(x + dp(rtl ? 4 : -4), cy + dp(4));
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setStrokeWidth(dp(1.6f));
                 paint.setStrokeCap(Paint.Cap.ROUND);
                 paint.setStrokeJoin(Paint.Join.ROUND);
-                canvas.drawPath(path, paint);
+                canvas.drawPath(chevronPath, paint);
                 paint.setStyle(Paint.Style.FILL);
             }
         }

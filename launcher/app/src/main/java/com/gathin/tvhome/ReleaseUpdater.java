@@ -32,6 +32,8 @@ final class ReleaseUpdater {
     private static final String CACHED_NOTES = "release_available_notes";
     private static final String NOTIFIED_CODE = "release_notified_code";
     private static final String API_ETAG = "release_api_etag";
+    private static final Object CHECK_LOCK = new Object();
+    private static final java.util.List<BiConsumer<Release, Boolean>> pendingCallbacks = new java.util.ArrayList<>();
     private static volatile long retryAfterMs;
     private static volatile boolean checking;
     private static volatile boolean pendingPowerOnCheck;
@@ -270,20 +272,24 @@ final class ReleaseUpdater {
             if (onFinished != null) onFinished.run();
             return;
         }
-        if ((!force || powerOn) && checking) {
-            if (onFinished != null) onFinished.run();
-            return;
-        }
         if (!force && now < retryAfterMs) {
             if (onFinished != null) onFinished.run();
             return;
         }
-        checking = true;
+        synchronized (CHECK_LOCK) {
+            if (checking) {
+                if (completed != null) pendingCallbacks.add(completed);
+                if (onFinished != null) onFinished.run();
+                return;
+            }
+            checking = true;
+            if (completed != null) pendingCallbacks.add(completed);
+        }
         FeatureNetwork.WORKER.execute(() -> {
             Release release = null;
             boolean checked = false;
             try {
-                release = fetch(app);
+                release = fetch(app, powerOn ? 4000 : 8000, powerOn);
                 checked = true;
                 long doneAt = System.currentTimeMillis();
                 prefs.edit().putLong(LAST_CHECK, doneAt).apply();
@@ -306,13 +312,20 @@ final class ReleaseUpdater {
                 }
                 retryAfterMs = failedAt + FAILURE_RETRY_MS;
             } finally {
-                checking = false;
+                java.util.List<BiConsumer<Release, Boolean>> callbacks;
+                synchronized (CHECK_LOCK) {
+                    checking = false;
+                    callbacks = new java.util.ArrayList<>(pendingCallbacks);
+                    pendingCallbacks.clear();
+                }
                 if (onFinished != null) onFinished.run();
-            }
-            if (completed != null) {
-                Release result = release;
-                boolean succeeded = checked;
-                new Handler(Looper.getMainLooper()).post(() -> completed.accept(result, succeeded));
+                if (!callbacks.isEmpty()) {
+                    Release result = release;
+                    boolean succeeded = checked;
+                    new Handler(Looper.getMainLooper()).post(() -> {
+                        for (BiConsumer<Release, Boolean> cb : callbacks) cb.accept(result, succeeded);
+                    });
+                }
             }
         });
     }
@@ -342,24 +355,37 @@ final class ReleaseUpdater {
         }
     }
 
-    private static Release fetch(Context context) throws Exception {
+    private static Release fetch(Context context, int timeoutMs, boolean powerOn) throws Exception {
         int installed = installedVersionCode(context);
         try {
-            return fetchFromCdn(installed);
+            return fetchFromCdn(installed, timeoutMs);
         } catch (Exception cdnFailure) {
-            return fetchFromApi(context, installed);
+            if (cdnFailure instanceof java.net.UnknownHostException
+                    || cdnFailure instanceof java.net.ConnectException
+                    || cdnFailure instanceof java.net.NoRouteToHostException
+                    || (powerOn && cdnFailure instanceof java.net.SocketTimeoutException)) {
+                throw cdnFailure;
+            }
+            try {
+                return fetchFromApi(context, installed, timeoutMs);
+            } catch (Exception apiFailure) {
+                if (apiFailure.getMessage() != null && apiFailure.getMessage().contains("403")) {
+                    throw cdnFailure;
+                }
+                throw apiFailure;
+            }
         }
     }
 
     /** Rate-limit-free CDN manifest (releases/latest/download/latest.json). */
-    private static Release fetchFromCdn(int installed) throws Exception {
+    private static Release fetchFromCdn(int installed, int timeoutMs) throws Exception {
         String current = CDN_LATEST;
         for (int hops = 0; hops < 5; hops++) {
             if (!isAllowedCdnUrl(current)) throw new IOException("Untrusted CDN redirect");
             HttpsURLConnection connection = (HttpsURLConnection) new URL(current).openConnection();
             connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(8000);
-            connection.setReadTimeout(8000);
+            connection.setConnectTimeout(timeoutMs);
+            connection.setReadTimeout(timeoutMs);
             connection.setRequestProperty("User-Agent", "TvHome-Updater");
             connection.setRequestProperty("Cache-Control", "no-cache");
             try {
@@ -383,12 +409,12 @@ final class ReleaseUpdater {
     }
 
     /** Fallback to GitHub REST API using ETag conditional requests (304 consumes 0 rate-limit quota). */
-    private static Release fetchFromApi(Context context, int installed) throws Exception {
+    private static Release fetchFromApi(Context context, int installed, int timeoutMs) throws Exception {
         SharedPreferences prefs = FeaturePreferences.prefs(context);
         String savedEtag = prefs.getString(API_ETAG, "");
         HttpsURLConnection connection = (HttpsURLConnection) new URL(API).openConnection();
-        connection.setConnectTimeout(8000);
-        connection.setReadTimeout(8000);
+        connection.setConnectTimeout(timeoutMs);
+        connection.setReadTimeout(timeoutMs);
         connection.setRequestProperty("Accept", "application/vnd.github+json");
         connection.setRequestProperty("User-Agent", "TvHome-Updater");
         if (savedEtag != null && !savedEtag.isEmpty()) {

@@ -329,9 +329,10 @@ public final class ContinueWatchingView extends LinearLayout {
             card.setOnFocusChangeListener((v, focused) -> {
                 if (focused) {
                     int at = getBindingAdapterPosition();
-                    if (at >= 0 && at < items.size()) {
+                    if (java.util.Objects.equals(displayedPackage, focusedPackage)
+                            && at >= 0 && at < displayedItems.size()) {
                         selected = at;
-                        selectedKey = items.get(at).key;
+                        selectedKey = displayedItems.get(at).key;
                     }
                     if (host != null) {
                         host.focused();

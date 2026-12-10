@@ -2,6 +2,7 @@ package com.gathin.tvhome;
 
 import android.content.Context;
 import android.util.Base64;
+import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -86,9 +87,13 @@ final class LocalAdbClient {
     }
 
     static String run(Context context, String command) throws Exception {
+        return run(context, command, 35000, 25000);
+    }
+
+    static String run(Context context, String command, int authTimeoutMs, int readTimeoutMs) throws Exception {
         KeyPair keys = keys(context);
         try (Socket socket = connectLocal()) {
-            socket.setSoTimeout(35000); // The TV may ask to trust this app's ADB key.
+            socket.setSoTimeout(authTimeoutMs); // The TV may ask to trust this app's ADB key.
             DataInputStream input = new DataInputStream(socket.getInputStream());
             OutputStream output = socket.getOutputStream();
             send(output, CNXN, 0x01000000, 4096, "host::\0".getBytes(StandardCharsets.UTF_8));
@@ -108,19 +113,19 @@ final class LocalAdbClient {
                 } else send(output, AUTH, 3, 0, publicKey((RSAPublicKey) keys.getPublic()));
                 if (attempts == 7) throw new IllegalStateException("ADB_NOT_AUTHORIZED");
             }
-            socket.setSoTimeout(25000);
+            socket.setSoTimeout(readTimeoutMs);
             send(output, OPEN, 1, 0, ("shell:" + command + "; echo __TVHOME_EXIT__$?\0")
                     .getBytes(StandardCharsets.UTF_8));
-            StringBuilder result = new StringBuilder();
+            ByteArrayOutputStream result = new ByteArrayOutputStream();
             for (int packets = 0; packets < 4096; packets++) {
                 Packet packet = read(input);
                 if (packet.command == WRTE) {
                     send(output, OKAY, 1, packet.arg0, null);
-                    if (result.length() + packet.data.length > 256 * 1024) throw new IllegalStateException("ADB_OUTPUT_TOO_LARGE");
-                    result.append(new String(packet.data, StandardCharsets.UTF_8));
+                    if (result.size() + packet.data.length > 256 * 1024) throw new IllegalStateException("ADB_OUTPUT_TOO_LARGE");
+                    result.write(packet.data);
                 } else if (packet.command == CLSE) {
                     send(output, CLSE, 1, packet.arg0, null);
-                    return checkedOutput(result.toString());
+                    return checkedOutput(new String(result.toByteArray(), StandardCharsets.UTF_8));
                 } else if (packet.command != OKAY) throw new IllegalStateException("ADB_PROTOCOL_ERROR");
             }
             throw new IllegalStateException("ADB_OUTPUT_TOO_LARGE");

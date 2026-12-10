@@ -77,7 +77,13 @@ final class WeatherFetcher {
         boolean details = prefs.getBoolean("weather_details", true);
         view.setTextSize(Math.max(8, Math.min(24, prefs.getInt("weather_size", DEFAULT_TEXT_SIZE))));
         if (!prefs.getBoolean("weather_enabled", true) || lat.isEmpty() || lon.isEmpty()) {
-            if (!lastLocation.isEmpty()) { lastLocation = ""; cachedLine = null; generation++; fetching = false; }
+            if (!lastLocation.isEmpty() || pending != null) {
+                lastLocation = "";
+                cachedLine = null;
+                generation++;
+                fetching = false;
+                if (pending != null) { pending.cancel(true); pending = null; }
+            }
             view.setText(context.getString(R.string.weather_choose_city));
             view.setVisibility(prefs.getBoolean("weather_enabled", true)
                     ? android.view.View.VISIBLE : android.view.View.GONE);
@@ -90,12 +96,19 @@ final class WeatherFetcher {
             nextFetchMs = 0;
             generation++;
             fetching = false;
+            if (pending != null) { pending.cancel(true); pending = null; }
             view.setText(context.getString(R.string.weather_loading));
             view.setVisibility(android.view.View.VISIBLE);
         }
         long now = SystemClock.elapsedRealtime();
         if (fetching) return;
-        if (now < nextFetchMs) return;
+        if (now < nextFetchMs) {
+            if (cachedLine != null) {
+                if (!cachedLine.contentEquals(view.getText())) view.setText(cachedLine);
+                view.setVisibility(android.view.View.VISIBLE);
+            }
+            return;
+        }
         fetching = true;
         final int requestGeneration = generation;
         final String url;

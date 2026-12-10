@@ -2,7 +2,6 @@ package com.gathin.tvhome;
 
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -190,21 +189,6 @@ final class NowPlayingController {
             MediaController.TransportControls controls = snapshot.controller.getTransportControls();
             if (controls == null) return false;
             controls.skipToPrevious();
-            return true;
-        } catch (RuntimeException ignored) {
-            return false;
-        }
-    }
-
-    static boolean openPlayer(Context context, Snapshot snapshot) {
-        if (context == null || snapshot == null || TextUtils.isEmpty(snapshot.packageName)) return false;
-        try {
-            PackageManager pm = context.getPackageManager();
-            Intent launch = pm.getLeanbackLaunchIntentForPackage(snapshot.packageName);
-            if (launch == null) launch = pm.getLaunchIntentForPackage(snapshot.packageName);
-            if (launch == null) return false;
-            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(launch);
             return true;
         } catch (RuntimeException ignored) {
             return false;

@@ -53,6 +53,9 @@ public final class FeatureSettingsActivity extends Activity {
     private AlertDialog activeDialog;
     private int request;
     private int pageHelp;
+    private final Runnable delayedRemoteRefresh = () -> {
+        if (!isFinishing() && !isDestroyed() && REMOTE.equals(page)) render();
+    };
 
     static Intent intent(Context context, String page) {
         return new Intent(context, FeatureSettingsActivity.class).putExtra(PAGE, page);
@@ -68,7 +71,10 @@ public final class FeatureSettingsActivity extends Activity {
             editingPackage = state.getString("editing_package");
             imagePackage = state.getString("image_package");
             changed = state.getBoolean("changed");
-            if (changed) Config.markSettingsChanged(FeatureSettingsActivity.this); setResult(RESULT_OK);
+            if (changed) {
+                Config.markSettingsChanged(FeatureSettingsActivity.this);
+                setResult(RESULT_OK);
+            }
         }
         features = FeaturePreferences.prefs(this);
         choices = getSharedPreferences(Config.SETTINGS_NAME, 0);
@@ -78,9 +84,14 @@ public final class FeatureSettingsActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         render();
-        rows.postDelayed(() -> { if (!isFinishing() && REMOTE.equals(page)) render(); }, 600);
+        rows.removeCallbacks(delayedRemoteRefresh);
+        rows.postDelayed(delayedRemoteRefresh, 600);
     }
-    @Override protected void onPause() { RemoteLearning.stop(); request++; busy = false; confirmPressed = false; super.onPause(); }
+    @Override protected void onPause() {
+        if (rows != null) rows.removeCallbacks(delayedRemoteRefresh);
+        RemoteLearning.stop(); request++; busy = false; confirmPressed = false;
+        super.onPause();
+    }
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putString("editing_package", editingPackage); state.putString("image_package", imagePackage);
         state.putBoolean("changed", changed); super.onSaveInstanceState(state);
@@ -463,7 +474,6 @@ public final class FeatureSettingsActivity extends Activity {
             });
         });
     }
-    private void updateCalendar() { async(() -> RaceCalendarStore.refresh(getApplicationContext()), result -> { markChanged(); render(); }); }
 
     private void clock() {
         heading(R.string.feature_idle_clock, R.string.feature_idle_help); section(R.string.feature_idle_clock);
@@ -749,8 +759,16 @@ public final class FeatureSettingsActivity extends Activity {
                         message(R.string.remote_helper_required);
                 });
         for (String button : RemoteButtonMapper.buttons(this)) {
-            String name = button.startsWith("scan:") ? getString(R.string.feature_remote_button, button.substring(5))
-                    : KeyEvent.keyCodeToString(Integer.parseInt(button)).replace("KEYCODE_", "").replace('_', ' ');
+            String name;
+            if (button.startsWith("scan:")) {
+                name = getString(R.string.feature_remote_button, button.substring(5));
+            } else {
+                try {
+                    name = KeyEvent.keyCodeToString(Integer.parseInt(button)).replace("KEYCODE_", "").replace('_', ' ');
+                } catch (NumberFormatException ignored) {
+                    name = getString(R.string.feature_remote_button, button);
+                }
+            }
             StringBuilder summary = new StringBuilder();
             for (int taps = 1; taps <= 3; taps++) {
                 String target = RemoteButtonMapper.target(this, button, taps);

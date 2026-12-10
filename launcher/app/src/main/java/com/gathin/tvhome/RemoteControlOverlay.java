@@ -618,11 +618,15 @@ final class RemoteControlOverlay {
     }
 
     private static void close() {
+        QuickSettingsPanel panel = activePanel;
+        activePanel = null;
+        if (panel != null) {
+            try { panel.abort(); } catch (RuntimeException ignored) { }
+        }
         if (root != null && windows != null) {
             try { windows.removeView(root); } catch (RuntimeException ignored) { }
         }
         activeInputsOverlay = null;
-        activePanel = null;
         root = null;
         windows = null;
         owner = null;

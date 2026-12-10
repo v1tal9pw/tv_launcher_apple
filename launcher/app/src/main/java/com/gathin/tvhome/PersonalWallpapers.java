@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.UriPermission;
-import android.content.res.AssetFileDescriptor;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -14,7 +13,6 @@ import android.net.Uri;
 import android.provider.OpenableColumns;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -310,36 +308,6 @@ final class PersonalWallpapers {
             temporary.delete();
             if (!complete) { output.delete(); poster.delete(); }
         }
-    }
-
-    private static boolean sourceExists(Context context, String name) {
-        SharedPreferences prefs = meta(context);
-        String uriString = prefs.getString(KEY_URI + name, null);
-        String path = prefs.getString(KEY_PATH + name, null);
-        boolean persisted = prefs.getBoolean(KEY_PERSISTED + name, false);
-        if (uriString == null && path == null) return true;
-        if (uriString != null) {
-            Uri uri = Uri.parse(uriString);
-            String scheme = uri.getScheme();
-            if ("file".equalsIgnoreCase(scheme)) {
-                String filePath = uri.getPath();
-                return localFileExists(filePath == null ? null : new File(filePath));
-            }
-            if ("content".equalsIgnoreCase(scheme)) {
-                ContentResolver resolver = context.getContentResolver();
-                try (AssetFileDescriptor afd = resolver.openAssetFileDescriptor(uri, "r")) {
-                    return afd != null;
-                } catch (FileNotFoundException | IllegalArgumentException missing) {
-                    return false;
-                } catch (SecurityException denied) {
-                    if (persisted && !hasPersistedReadPermission(resolver, uri)) return false;
-                    return path == null || localFileExists(new File(path));
-                } catch (Exception ignored) {
-                    return true;
-                }
-            }
-        }
-        return path == null || localFileExists(new File(path));
     }
 
     private static boolean hasPersistedReadPermission(ContentResolver resolver, Uri uri) {

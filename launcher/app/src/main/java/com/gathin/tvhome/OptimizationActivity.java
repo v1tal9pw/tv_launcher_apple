@@ -29,7 +29,7 @@ public final class OptimizationActivity extends Activity {
     private boolean navigationSounds;
     private LinearLayout rows;
     private SharedPreferences journal;
-    private JSONArray packages = new JSONArray();
+    private volatile JSONArray packages = new JSONArray();
     @Override protected void attachBaseContext(android.content.Context base) { super.attachBaseContext(LauncherLocale.wrap(base)); }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -181,6 +181,7 @@ public final class OptimizationActivity extends Activity {
     }
 
     private void changePackage(String pkg, boolean restore) throws Exception {
+        if (closed) return;
         LocalOptimizationService service = remote;
         if (service == null) throw new IllegalStateException("ACCESS_LOST");
         if (restore) {
@@ -189,6 +190,7 @@ public final class OptimizationActivity extends Activity {
             return;
         }
         String backup = service.prepare(pkg);
+        if (closed) return;
         JSONObject data = new JSONObject(backup);
         File directory = new File(getFilesDir(), "optimization-backups");
         if (!directory.isDirectory() && !directory.mkdirs()) throw new IllegalStateException("BACKUP_FAILED");
@@ -196,9 +198,15 @@ public final class OptimizationActivity extends Activity {
         FileOutputStream out = file.startWrite();
         try { out.write(backup.getBytes(StandardCharsets.UTF_8)); file.finishWrite(out); }
         catch (Exception e) { file.failWrite(out); throw e; }
+        if (closed) return;
         if (!journal.edit().putInt(pkg, data.getInt("state")).commit())
             throw new IllegalStateException("BACKUP_FAILED");
-        if (!closed) service.freeze(pkg);
+        try {
+            service.freeze(pkg);
+        } catch (Exception e) {
+            journal.edit().remove(pkg).commit();
+            throw e;
+        }
     }
 
     private interface Work { void execute() throws Exception; }

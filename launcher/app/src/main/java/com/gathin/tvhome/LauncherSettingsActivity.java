@@ -714,14 +714,23 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private void exportBackupLocal() {
-        try {
-            java.io.File saved = SettingsBackup.exportToLocalFile(this);
-            Toast.makeText(this, getString(R.string.settings_backup_export_ok, saved.getName()), Toast.LENGTH_LONG).show();
-            refresh();
-        } catch (Exception e) {
-            Toast.makeText(this, getString(R.string.settings_backup_failed,
-                    e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), Toast.LENGTH_LONG).show();
-        }
+        android.content.Context app = getApplicationContext();
+        FeatureNetwork.WORKER.execute(() -> {
+            try {
+                java.io.File saved = SettingsBackup.exportToLocalFile(app);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, getString(R.string.settings_backup_export_ok, saved.getName()), Toast.LENGTH_LONG).show();
+                    refresh();
+                });
+            } catch (Exception e) {
+                String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, getString(R.string.settings_backup_failed, msg), Toast.LENGTH_LONG).show();
+                });
+            }
+        });
     }
 
     private void exportBackupPicker() {
@@ -737,16 +746,25 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private void restoreBackupLocal() {
-        try {
-            SettingsBackup.restoreFromLocalFile(this);
-            loadConfigState();
-            setResult(RESULT_OK);
-            refresh();
-            Toast.makeText(this, R.string.settings_backup_restore_ok, Toast.LENGTH_LONG).show();
-        } catch (Exception e) {
-            Toast.makeText(this, getString(R.string.settings_backup_failed,
-                    e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), Toast.LENGTH_LONG).show();
-        }
+        android.content.Context app = getApplicationContext();
+        FeatureNetwork.WORKER.execute(() -> {
+            try {
+                SettingsBackup.restoreFromLocalFile(app);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    loadConfigState();
+                    setResult(RESULT_OK);
+                    refresh();
+                    Toast.makeText(this, R.string.settings_backup_restore_ok, Toast.LENGTH_LONG).show();
+                });
+            } catch (Exception e) {
+                String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, getString(R.string.settings_backup_failed, msg), Toast.LENGTH_LONG).show();
+                });
+            }
+        });
     }
 
     private void restoreBackupPicker() {
@@ -824,12 +842,11 @@ public final class LauncherSettingsActivity extends Activity {
                     // Some TV firmware advertises a role without exposing its picker.
                 }
             }
-        } else {
-            Intent picker = new Intent(Settings.ACTION_HOME_SETTINGS);
-            if (picker.resolveActivity(getPackageManager()) != null) {
-                open(picker);
-                return;
-            }
+        }
+        Intent picker = new Intent(Settings.ACTION_HOME_SETTINGS);
+        if (picker.resolveActivity(getPackageManager()) != null) {
+            open(picker);
+            return;
         }
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.home_default_unavailable_title)
@@ -866,25 +883,42 @@ public final class LauncherSettingsActivity extends Activity {
         }
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
+        android.content.Context app = getApplicationContext();
         if (requestCode == BACKUP_EXPORT_REQUEST) {
-            try {
-                SettingsBackup.exportToUri(this, uri);
-                Toast.makeText(this, R.string.settings_backup_export_uri_ok, Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                Toast.makeText(this, getString(R.string.settings_backup_failed,
-                        e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), Toast.LENGTH_LONG).show();
-            }
+            FeatureNetwork.WORKER.execute(() -> {
+                try {
+                    SettingsBackup.exportToUri(app, uri);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        Toast.makeText(this, R.string.settings_backup_export_uri_ok, Toast.LENGTH_LONG).show();
+                    });
+                } catch (Exception e) {
+                    String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        Toast.makeText(this, getString(R.string.settings_backup_failed, msg), Toast.LENGTH_LONG).show();
+                    });
+                }
+            });
         } else if (requestCode == BACKUP_IMPORT_REQUEST) {
-            try {
-                SettingsBackup.restoreFromUri(this, uri);
-                loadConfigState();
-                setResult(RESULT_OK);
-                refresh();
-                Toast.makeText(this, R.string.settings_backup_restore_ok, Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                Toast.makeText(this, getString(R.string.settings_backup_failed,
-                        e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), Toast.LENGTH_LONG).show();
-            }
+            FeatureNetwork.WORKER.execute(() -> {
+                try {
+                    SettingsBackup.restoreFromUri(app, uri);
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        loadConfigState();
+                        setResult(RESULT_OK);
+                        refresh();
+                        Toast.makeText(this, R.string.settings_backup_restore_ok, Toast.LENGTH_LONG).show();
+                    });
+                } catch (Exception e) {
+                    String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        Toast.makeText(this, getString(R.string.settings_backup_failed, msg), Toast.LENGTH_LONG).show();
+                    });
+                }
+            });
         }
     }
 }

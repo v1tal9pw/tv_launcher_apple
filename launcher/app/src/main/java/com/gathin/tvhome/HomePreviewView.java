@@ -11,14 +11,15 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -30,11 +31,17 @@ public final class HomePreviewView extends View {
     private static final ExecutorService WALLPAPER_LOADER = Executors.newSingleThreadExecutor();
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final TextPaint ellipsizePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path clip = new Path();
     private final RectF bounds = new RectF();
+    private final RectF drawRect = new RectF();
+    private final RectF boxRect = new RectF();
+    private final Date nowDate = new Date();
     private Bitmap glowMask;
     private String glowMaskStyle;
     private int previewGlowColor = 0xFF0A84FF;
+    private int cachedGlowFilterColor;
+    private PorterDuffColorFilter cachedGlowFilter;
     private Config config;
     private Bitmap wallpaper;
     private List<Tile> tiles = Collections.emptyList();
@@ -191,7 +198,8 @@ public final class HomePreviewView extends View {
         if (config == null) return;
         canvas.drawColor(config.backgroundColor);
         if (wallpaper != null) {
-            crop(canvas, wallpaper, new RectF(0, 0, getWidth(), getHeight()));
+            drawRect.set(0, 0, getWidth(), getHeight());
+            crop(canvas, wallpaper, drawRect);
             if (!Config.WALLPAPER_AURORA.equals(config.wallpaperChoice) && config.wallpaperDim > 0)
                 canvas.drawColor((config.wallpaperDim * 255 / 100) << 24);
         }
@@ -202,19 +210,29 @@ public final class HomePreviewView extends View {
                 glowMask = AmbientGlow.createMask(config.glowStyle);
                 glowMaskStyle = config.glowStyle;
             }
-            glowPaint.setColorFilter(new PorterDuffColorFilter(0xFF000000 | previewGlowColor, PorterDuff.Mode.SRC_IN));
+            int filterColor = 0xFF000000 | previewGlowColor;
+            if (cachedGlowFilter == null || cachedGlowFilterColor != filterColor) {
+                cachedGlowFilter = new PorterDuffColorFilter(filterColor, PorterDuff.Mode.SRC_IN);
+                cachedGlowFilterColor = filterColor;
+            }
+            glowPaint.setColorFilter(cachedGlowFilter);
             glowPaint.setAlpha(Math.round(255 * config.glowIntensity / 100f));
             bounds.set(0, 0, getWidth(), getHeight());
             canvas.drawBitmap(glowMask, null, bounds, glowPaint);
         }
         canvas.save(); canvas.scale(getWidth() / 960f, getHeight() / 540f);
         if (appPackage != null) {
-            if (app != null) { tile(canvas, app, new RectF(300, 158, 660, 374)); text(canvas, app.label, 480, 420, 26, Paint.Align.CENTER, 0xFFFFFFFF); }
+            if (app != null) {
+                drawRect.set(300, 158, 660, 374);
+                tile(canvas, app, drawRect);
+                text(canvas, app.label, 480, 420, 26, Paint.Align.CENTER, 0xFFFFFFFF);
+            }
         } else {
-            text(canvas, android.text.format.DateFormat.getTimeFormat(getContext()).format(new java.util.Date()), 56, 98, 46, Paint.Align.LEFT, Color.WHITE);
+            nowDate.setTime(System.currentTimeMillis());
+            text(canvas, android.text.format.DateFormat.getTimeFormat(getContext()).format(nowDate), 56, 98, 46, Paint.Align.LEFT, Color.WHITE);
             text(canvas, getContext().getString(R.string.settings_preview_home), 58, 42, 12, Paint.Align.LEFT, 0x99FFFFFF);
-            rounded(canvas, new RectF(700, 59, 852, 97), 19, 0x33FFFFFF);
-            rounded(canvas, new RectF(868, 59, 906, 97), 19, 0x33FFFFFF);
+            drawRect.set(700, 59, 852, 97); rounded(canvas, drawRect, 19, 0x33FFFFFF);
+            drawRect.set(868, 59, 906, 97); rounded(canvas, drawRect, 19, 0x33FFFFFF);
             if (config.showStats) text(canvas, "CPU   RAM   WIFI", 56, 126, 12, Paint.Align.LEFT, 0xB3FFFFFF);
             int width = AppAdapter.tileWidthPx(912, config.columns, 1), height = AppAdapter.tileHeightPx(width);
             int itemHeight = AppAdapter.itemHeightPx(height, 1);
@@ -223,7 +241,8 @@ public final class HomePreviewView extends View {
             float top = Math.max(140, 510 - itemHeight * rowCount);
             int dockAlpha = Math.round(0x44 * config.dockOpacity / 100f);
             if (dockAlpha > 0) {
-                rounded(canvas, new RectF(12, top - 12, 948, top + height + 14), 24, (dockAlpha << 24) | 0x00FFFFFF);
+                drawRect.set(12, top - 12, 948, top + height + 14);
+                rounded(canvas, drawRect, 24, (dockAlpha << 24) | 0x00FFFFFF);
             }
             for (int row = 0; row < rowCount; row++) for (int col = 0; col < config.columns; col++) {
                 int index = row * config.columns + col; if (index >= tiles.size()) break;
@@ -231,10 +250,12 @@ public final class HomePreviewView extends View {
                 float y = top + row * itemHeight;
                 if (index == 0 && config.tileGlowIntensity > 0) {
                     int haloAlpha = Math.round(160 * config.tileGlowIntensity / 100f);
-                    rounded(canvas, new RectF(x - 6, y - 6, x + width + 6, y + height + 6), 16,
+                    drawRect.set(x - 6, y - 6, x + width + 6, y + height + 6);
+                    rounded(canvas, drawRect, 16,
                             (haloAlpha << 24) | (previewGlowColor & 0x00FFFFFF));
                 }
-                tile(canvas, tiles.get(index), new RectF(x, y, x + width, y + height));
+                drawRect.set(x, y, x + width, y + height);
+                tile(canvas, tiles.get(index), drawRect);
                 if (config.alwaysShowNames) text(canvas, tiles.get(index).label, x + width / 2f, y + height + 16, 11, Paint.Align.CENTER, 0xCCFFFFFF);
             }
             float shelfBottom = top - 30, shelfHeight = Math.min(228, shelfBottom - 130);
@@ -243,18 +264,21 @@ public final class HomePreviewView extends View {
                 text(canvas, getContext().getString(R.string.continue_watching), 56, shelfTop + 22, 22, Paint.Align.LEFT, Color.WHITE);
                 for (int i = 0; i < Math.min(5, continueItems.size()); i++) {
                     ContinueWatchingRepository.Item item = continueItems.get(i);
-                    RectF box = new RectF(56 + i * (cardWidth + 20), shelfTop + 38, 56 + i * (cardWidth + 20) + cardWidth, shelfTop + 38 + imageHeight);
-                    if (box.left > 950) break;
-                    rounded(canvas, box, 12, 0xFF202630);
+                    boxRect.set(56 + i * (cardWidth + 20), shelfTop + 38, 56 + i * (cardWidth + 20) + cardWidth, shelfTop + 38 + imageHeight);
+                    if (boxRect.left > 950) break;
+                    rounded(canvas, boxRect, 12, 0xFF202630);
                     Bitmap image = ContinueWatchingArtwork.cached(item);
-                    if (image != null) { canvas.save(); clip.reset(); clip.addRoundRect(box, 12, 12, Path.Direction.CW); canvas.clipPath(clip); crop(canvas, image, box); canvas.restore(); }
-                    paint.setColor(0xFFFFFFFF); canvas.drawRect(box.left + 11, box.bottom - 8, box.left + 11 + (box.width() - 22) * item.progress() / 1000, box.bottom - 6, paint);
+                    if (image != null) { canvas.save(); clip.reset(); clip.addRoundRect(boxRect, 12, 12, Path.Direction.CW); canvas.clipPath(clip); crop(canvas, image, boxRect); canvas.restore(); }
+                    paint.setColor(0xFFFFFFFF); canvas.drawRect(boxRect.left + 11, boxRect.bottom - 8, boxRect.left + 11 + (boxRect.width() - 22) * item.progress() / 1000, boxRect.bottom - 6, paint);
                     paint.setTextSize(16);
-                    text(canvas, TextUtils.ellipsize(item.title, new android.text.TextPaint(paint), cardWidth, TextUtils.TruncateAt.END).toString(), box.left, box.bottom + 23, 16, Paint.Align.LEFT, Color.WHITE);
-                    text(canvas, item.appName, box.left, box.bottom + 42, 12, Paint.Align.LEFT, 0xB3FFFFFF);
+                    ellipsizePaint.set(paint);
+                    text(canvas, TextUtils.ellipsize(item.title, ellipsizePaint, cardWidth, TextUtils.TruncateAt.END).toString(), boxRect.left, boxRect.bottom + 23, 16, Paint.Align.LEFT, Color.WHITE);
+                    text(canvas, item.appName, boxRect.left, boxRect.bottom + 42, 12, Paint.Align.LEFT, 0xB3FFFFFF);
                 }
-            } else if (config.appLibrary && top + itemHeight * rowCount < 522)
-                rounded(canvas, new RectF(420, 512, 540, 529), 8, 0x55FFFFFF);
+            } else if (config.appLibrary && top + itemHeight * rowCount < 522) {
+                drawRect.set(420, 512, 540, 529);
+                rounded(canvas, drawRect, 8, 0x55FFFFFF);
+            }
         }
         canvas.restore();
     }
@@ -269,7 +293,8 @@ public final class HomePreviewView extends View {
             bounds.set(rect.centerX() - size / 2, rect.top + rect.height() * .1f, rect.centerX() + size / 2, rect.top + rect.height() * .1f + size);
             paint.setColor(Color.WHITE); canvas.drawBitmap(tile.image, null, bounds, paint);
             paint.setTextSize(rect.height() * .14f); paint.setTextAlign(Paint.Align.CENTER);
-            canvas.drawText(TextUtils.ellipsize(tile.label, new android.text.TextPaint(paint), rect.width() - 12, TextUtils.TruncateAt.END).toString(), rect.centerX(), rect.bottom - rect.height() * .12f, paint);
+            ellipsizePaint.set(paint);
+            canvas.drawText(TextUtils.ellipsize(tile.label, ellipsizePaint, rect.width() - 12, TextUtils.TruncateAt.END).toString(), rect.centerX(), rect.bottom - rect.height() * .12f, paint);
         }
         canvas.restore();
     }

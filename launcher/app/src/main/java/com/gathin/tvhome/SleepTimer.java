@@ -1,7 +1,10 @@
 package com.gathin.tvhome;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -19,6 +22,8 @@ final class SleepTimer {
     private static int selectedMinutes;
     private static Runnable warningTask;
     private static Runnable sleepTask;
+    private static Context registeredApp;
+    private static BroadcastReceiver screenOffReceiver;
 
     private SleepTimer() { }
 
@@ -41,7 +46,9 @@ final class SleepTimer {
     }
 
     static synchronized int remainingMinutes() {
-        return remainingMinutes(deadlineElapsedMs, SystemClock.elapsedRealtime());
+        int remaining = remainingMinutes(deadlineElapsedMs, SystemClock.elapsedRealtime());
+        if (remaining == 0 && deadlineElapsedMs > 0L) cancel();
+        return remaining;
     }
 
     static synchronized boolean isActive() {
@@ -68,6 +75,11 @@ final class SleepTimer {
             h.removeCallbacks(sleepTask);
         }
         sleepTask = null;
+        if (registeredApp != null && screenOffReceiver != null) {
+            try { registeredApp.unregisterReceiver(screenOffReceiver); } catch (Exception ignored) { }
+        }
+        registeredApp = null;
+        screenOffReceiver = null;
     }
 
     static synchronized void schedule(Context context, int minutes) {
@@ -78,8 +90,27 @@ final class SleepTimer {
         selectedMinutes = minutes;
         long delayMs = minutes * 60_000L;
         deadlineElapsedMs = SystemClock.elapsedRealtime() + delayMs;
+        screenOffReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context ctx, Intent intent) {
+                cancel();
+            }
+        };
+        IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                app.registerReceiver(screenOffReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                app.registerReceiver(screenOffReceiver, filter);
+            }
+            registeredApp = app;
+        } catch (Exception ignored) {
+            screenOffReceiver = null;
+        }
         if (minutes > 1) {
             warningTask = () -> {
+                synchronized (SleepTimer.class) {
+                    if (deadlineElapsedMs == 0L) return;
+                }
                 Context localized = LauncherLocale.wrap(app);
                 Toast.makeText(localized, R.string.quick_sleep_warning, Toast.LENGTH_LONG).show();
             };
@@ -87,10 +118,8 @@ final class SleepTimer {
         }
         sleepTask = () -> {
             synchronized (SleepTimer.class) {
-                deadlineElapsedMs = 0L;
-                selectedMinutes = 0;
-                warningTask = null;
-                sleepTask = null;
+                if (deadlineElapsedMs == 0L) return;
+                cancel();
             }
             triggerSleep(app);
         };

@@ -219,6 +219,21 @@ final class QuickSettingsPanel extends FrameLayout {
         else if (getParent() == home) home.removeView(this);
     }
 
+    /** Cancels animations and detaches without firing {@link Listener#onClosed(boolean)}. */
+    void abort() {
+        reusable = false;
+        removeEntryListener();
+        cancelTransition();
+        showing = false;
+        closing = false;
+        afterClose = null;
+        scroll.setLayerType(View.LAYER_TYPE_NONE, null);
+        homeShortcuts.setLayerType(shortcutLayer, null);
+        for (HomeChildState child : homeChildren) child.restore();
+        homeChildren.clear();
+        if (getParent() == home) home.removeView(this);
+    }
+
     void open(int focus) {
         removeEntryListener();
         cancelTransition();
@@ -756,8 +771,10 @@ final class QuickSettingsPanel extends FrameLayout {
         currentMedia = snap;
         boolean wasVisible = mediaCard.getVisibility() == View.VISIBLE;
         if (snap == null) {
+            boolean hadMediaFocus = mediaCard.hasFocus();
             mediaCard.setVisibility(View.GONE);
             wireTopFocus(false);
+            if (hadMediaFocus) focus(R.id.quickAllSettings);
             if (wasVisible && content.getWidth() > 0) content.post(this::updateGlassRegions);
             return;
         }
@@ -1093,10 +1110,22 @@ final class QuickSettingsPanel extends FrameLayout {
         view.setNextFocusUpId(up); view.setNextFocusDownId(down);
     }
 
+    private boolean isEffectivelyVisible(View view) {
+        View cursor = view;
+        while (cursor != null) {
+            if (cursor.getVisibility() != View.VISIBLE) return false;
+            if (cursor == content) return true;
+            if (!(cursor.getParent() instanceof View)) break;
+            cursor = (View) cursor.getParent();
+        }
+        return view.getVisibility() == View.VISIBLE;
+    }
+
     private void focus(int id) {
         if (!isShowing()) return;
         View view = content.findViewById(id);
-        if (view == null) view = content.findViewById(R.id.quickAllSettings);
+        if (view == null || !view.isFocusable() || !isEffectivelyVisible(view))
+            view = content.findViewById(R.id.quickAllSettings);
         if (view != null) view.requestFocusFromTouch();
     }
 

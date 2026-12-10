@@ -578,9 +578,9 @@ final class AppLibraryDialog {
      */
     private View layered() {
         return new View(activity) {
+            private final int[] origin = new int[2], at = new int[2];
             @Override protected void onDraw(Canvas canvas) {
                 home.draw(canvas);
-                int[] origin = new int[2], at = new int[2];
                 home.getLocationOnScreen(origin);
                 panel.getLocationOnScreen(at);
                 int save = canvas.save();

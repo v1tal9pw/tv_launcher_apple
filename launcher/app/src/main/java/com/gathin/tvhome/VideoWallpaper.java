@@ -21,7 +21,7 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
     private final Context context;
     private final File file;
     private final int dim;
-    private int extraDim;
+    private int effectiveDim;
     private final Consumer<Boolean> onVisible;
     private final TextureView texture;
     private final View dimmer;
@@ -33,6 +33,7 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
         this.context = context;
         this.file = file;
         this.dim = dim;
+        this.effectiveDim = Math.max(0, Math.min(85, dim));
         this.onVisible = onVisible;
         texture = new TextureView(context);
         texture.setOpaque(true);
@@ -41,7 +42,7 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
         texture.setSurfaceTextureListener(this);
         root.addView(texture, 1, new FrameLayout.LayoutParams(-1, -1));
         dimmer = new View(context);
-        dimmer.setBackgroundColor((dim * 255 / 100) << 24);
+        dimmer.setBackgroundColor((effectiveDim * 255 / 100) << 24);
         dimmer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         root.addView(dimmer, 2, new FrameLayout.LayoutParams(-1, -1));
         dimmer.setVisibility(View.GONE);
@@ -49,8 +50,8 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
 
     void setExtraDim(int extraPercent) {
         int clamped = Math.max(0, Math.min(85, dim + Math.max(0, extraPercent)));
-        if (clamped == extraDim) return;
-        extraDim = clamped;
+        if (clamped == effectiveDim) return;
+        effectiveDim = clamped;
         dimmer.setBackgroundColor((clamped * 255 / 100) << 24);
         if (texture.getVisibility() == View.VISIBLE) {
             dimmer.setVisibility(clamped > 0 ? View.VISIBLE : View.GONE);
@@ -93,7 +94,7 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
             next.setOnInfoListener((media, what, extra) -> {
                 if (player == media && active && what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) {
                     texture.setVisibility(View.VISIBLE);
-                    if (dim > 0) dimmer.setVisibility(View.VISIBLE);
+                    if (effectiveDim > 0) dimmer.setVisibility(View.VISIBLE);
                     if (onVisible != null) onVisible.accept(true);
                 }
                 return false;
@@ -125,7 +126,15 @@ final class VideoWallpaper implements TextureView.SurfaceTextureListener {
         Surface previousSurface = surface;
         player = null;
         surface = null;
-        if (previous == null && previousSurface == null) return false;
+        if (previous == null && previousSurface == null) {
+            if (destroySurfaceTexture != null && releasing) {
+                RELEASE_WORKER.execute(() -> {
+                    try { destroySurfaceTexture.release(); } catch (Exception ignored) { }
+                });
+                return true;
+            }
+            return false;
+        }
         releasing = true;
         RELEASE_WORKER.execute(() -> {
             try { if (previous != null) previous.release(); } catch (Exception ignored) { }
