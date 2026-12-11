@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Свечение вокруг плитки</string>
     <string name="feature_glow_tile_short">Плитка · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Интенсивность цветного ореола вокруг выбранной плитки приложения (◀ / ▶ с шагом 5%, OK — сброс к 100%). Настраивается независимо от фонового свечения.</string>
-    <string name="installed_changes" formatted="false">• Версия 3.78 (v84) для TCL C6K.\n• Валидация импорта резервной копии: неверные типы, ключи и диапазоны отклоняются до сохранения.\n• В резервную копию добавлены списки добавленных и скрытых приложений главного экрана (совместимость со старыми копиями сохранена).\n• Исправлено кеширование обновлений: ETag сохраняется атомарно вместе с разобранным ответом релиза и корректно работает при ответе 304.</string>
+    <string name="installed_changes" formatted="false">• Версия 3.79 (v85) — для всех Android TV / Google TV (проверено на TCL C6K).\n• В «Очистку телевизора» добавлены все 345 моделей (93 бренда) из базы CleanYourTV с автоопределением и выбором «Бренд → Модель».\n• Добавлены универсальные защиты для всех брендов: ядро Android, Wi-Fi (setupwraith), входы HDMI/AV (TV_INPUT_HARDWARE), Настройки, Home и платы CVTE.</string>
     <string name="update_check_button">Проверить обновления</string>
     <string name="weather_show_city">Показывать название города</string>
     <string name="weather_show_details">Показывать ощущаемую температуру и ветер</string>

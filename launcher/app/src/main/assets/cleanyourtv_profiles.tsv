@@ -1,0 +1,1841 @@
+V1
+P	ag.kinom	Kinom
+P	air.ITVMobilePlayer	ITVX (UK)
+P	air.com.vudu.air.DownloaderTablet	Fandango at Home (Vudu)
+P	android.autoinstalls.config.AMLSTBAndroid.device	partner auto-install config (second unit)
+P	android.autoinstalls.config.Inspur.benq.S905Y2	silently installs partner apps
+P	android.autoinstalls.config.JVC	Play auto-installs of partner apps
+P	android.autoinstalls.config.OnePlus	Play auto-installs config
+P	android.autoinstalls.config.RTKSTBAndroid.device	
+P	android.autoinstalls.config.SW	Play Auto Installs config for preloaded apps
+P	android.autoinstalls.config.arcelik.an	Arcelik partner auto-installs config
+P	android.autoinstalls.config.arcelik.gx	Arcelik partner auto-installs config
+P	android.autoinstalls.config.askey.tvbox	Play auto-install of partner apps
+P	android.autoinstalls.config.fomovie	Play auto-install of partner apps (sic, "fomovie")
+P	android.autoinstalls.config.formovie	second auto-installer, on the Theater unit
+P	android.autoinstalls.config.google.gtvpai	Play auto-installs
+P	android.autoinstalls.config.haier.hanyang	Haier auto-install stub
+P	android.autoinstalls.config.hisense	silently installs promoted apps
+P	android.autoinstalls.config.hisense.hayward	same, device-specific config
+P	android.autoinstalls.config.hisense.huangshan	PAI: queues partner apps (Sling, FanDuel, Freevee tiles on the US set)
+P	android.autoinstalls.config.hisense.laohushan	partner silent app auto-installs
+P	android.autoinstalls.config.hisense.xiaoyushan	silent partner-app auto-installs
+P	android.autoinstalls.config.hkc	PAI partner auto-install stub
+P	android.autoinstalls.config.homwee	partner-app auto-installs
+P	android.autoinstalls.config.nvidia	Play auto-installs of partner apps
+P	android.autoinstalls.config.realtek.device	Play auto-installs of partner apps
+P	android.autoinstalls.config.rplus.device	Play auto-installs of partner apps
+P	android.autoinstalls.config.scbc.device	Play auto-installs of partner apps
+P	android.autoinstalls.config.sdmc	silently installs partner apps
+P	android.autoinstalls.config.sei	auto-installs partner apps
+P	android.autoinstalls.config.sharp	PAI partner auto-install stub
+P	android.autoinstalls.config.sharp.av	PAI partner auto-install stub
+P	android.autoinstalls.config.skyworth	Skyworth OEM partner configuration
+P	android.autoinstalls.config.soc.amlogic	Amlogic partner auto-installs
+P	android.autoinstalls.config.sony.bravia	partner app auto-installs
+P	android.autoinstalls.config.tcl.device	partner auto-installer
+P	android.autoinstalls.config.tpv.device	Play auto-install of partner apps
+P	android.autoinstalls.config.vestel.coma	Vestel auto-install stub (preloads apps at setup)
+P	android.autoinstalls.config.vestel.cosmos	partner auto-preinstall config
+P	android.autoinstalls.config.vestel.medusa	Vestel auto-install stub (preloads apps at setup)
+P	android.autoinstalls.config.xgimi.xgimigalileo	Play auto-install config for preloads
+P	android.autoinstalls.config.xiaomi	
+P	android.autoinstalls.config.xiaomi.amelie	partner app auto-install config
+P	android.autoinstalls.config.xiaomi.mibox3	Play auto-install of partner apps
+P	android.autoinstalls.config.xioami.dangal	Play auto-install of partner apps (sic, "xioami")
+P	android.autoinstalls.config.xioami.mibox3	same, misspelled duplicate (sic, "xioami")
+P	android.rockchip.update.service	Rockchip updater left in this Allwinner image
+P	ar.tvplayer.tv	TVPlayer
+P	au.com.ninenow.ctv	9Now
+P	au.com.stan.and	Stan
+P	au.net.abc.iview	user-installed on this set
+P	br.com.claro.now.smarttvclient	Claro TV+
+P	br.tv.horizonte.android.premierefc	Premiere FC
+P	ca.bellmedia.cravetv	Crave
+P	ca.cbc.mobile.android.cbcnewsandroidwebview	
+P	cm.aptoidetv.pt	Aptoide TV store
+P	cm.aptoidetv.pt.cvt_platform7	Preinstalled Aptoide TV build
+P	cn.cvte.tv.factory.autotest	
+P	cn.formovie.fengos.usermanual	
+P	cn.tcl.odm.android.vstoresubclient	Zeasn / TCL store client
+P	cn.wps.moffice_i18n_TV	WPS Office
+P	cn.zeasn.launcher.vstoresubclient.toptech	
+P	cn.zeasn.toptech.rtk2851.vstoresubclient	Zeasn app store
+P	cn.zeasn.toptech2851.rca.vstoresubclient	Zeasn app store; Google Play stays
+P	co.sensara.tv.mitv	Sensara partner TV guide (sponsored show recommendations)
+P	com.FDGEntertainment.redball4.gp	game
+P	com.Smartdevice.emanual	on-screen manual
+P	com.aajtak.firetv	
+P	com.abc.abcnews	
+P	com.abclocal.kabc.news	ABC7 Los Angeles
+P	com.accuweather.android	
+P	com.adultswim.firetv	
+P	com.aha.mitv	dormant duplicate Aha 2.0.8; ahaflix.tv 2.0.22 is kept
+P	com.aiconnx.app.stream.tv044	"Multi-Platform streamer plus" preload
+P	com.airoha.ble.ota	Airoha Bluetooth OTA updater; remote pairing still works
+P	com.alphainventor.filemanager	File Commander
+P	com.amazon.aca	Alexa hints/cues providers
+P	com.amazon.aiondec	Alexa skill connections
+P	com.amazon.aiv.us	US Prime Video stub
+P	com.amazon.alexa.datastore.app	
+P	com.amazon.alexa.externalmediaplayer.fireos	Alexa music playback
+P	com.amazon.alexadirectivebrokerservice	
+P	com.amazon.alexamediaplayer.runtime.ftv	Alexa media player
+P	com.amazon.alta.h2clientservice	
+P	com.amazon.amazonvideo.livingroom	Prime Video, not used
+P	com.amazon.aria	Alexa surfaces
+P	com.amazon.audiohome	Alexa Home Theater
+P	com.amazon.audiolatencymeasurer	
+P	com.amazon.avod	Prime Video (comment out if you watch Prime Video)
+P	com.amazon.avod.thirdpartyclient	Prime Video
+P	com.amazon.awvflingreceiver	
+P	com.amazon.bueller.music	Amazon Music
+P	com.amazon.bueller.photos	Amazon Photos
+P	com.amazon.cardinal	
+P	com.amazon.cast.sink	Miracast sink
+P	com.amazon.ceviche	data collection pipelines
+P	com.amazon.client.metrics	
+P	com.amazon.client.metrics.api	metrics client API
+P	com.amazon.cloud9	Silk browser
+P	com.amazon.communication.discovery	
+P	com.amazon.csm.htmlruntime	
+P	com.amazon.device.crashmanager	
+P	com.amazon.device.logmanager	
+P	com.amazon.device.metrics	
+P	com.amazon.device.sale.service	sale / deal campaign service
+P	com.amazon.device.software.ota	re-enable to check for firmware updates
+P	com.amazon.device.software.ota.override	re-enable to check for firmware updates
+P	com.amazon.device.sync	
+P	com.amazon.device.sync.sdk.internal	
+P	com.amazon.device.telemetry.emitter	telemetry emitter
+P	com.amazon.device_remote_config_sync_service	
+P	com.amazon.dialservice	DIAL cast receiver
+P	com.amazon.diode	
+P	com.amazon.dp.logger	device log upload
+P	com.amazon.dpcclient	device personalization, ad profiles
+P	com.amazon.dummy.alarmclock	
+P	com.amazon.dummy.calendar	
+P	com.amazon.dummy.contacts	
+P	com.amazon.dummy.gallery	
+P	com.amazon.dummy.music	
+P	com.amazon.dummy.settings	
+P	com.amazon.firebat	Prime Video
+P	com.amazon.fireos.cirruscloud	
+P	com.amazon.firetv.androidskillconnectioncapability	Alexa skill connections / Alexa+ events, new in Fire OS 8
+P	com.amazon.franktvinput	live TV input feeding the Live tab
+P	com.amazon.ftv.screensaver	Amazon Photos screensaver
+P	com.amazon.ftvads.deeplinking	Fire TV ad deep-linking
+P	com.amazon.ftvspatial	presence and indoor-location sensing (SensorDataReceiver, IlsProximityReceiver)
+P	com.amazon.gamehub	Luna / Game Hub
+P	com.amazon.hedwig	Fire TV Channels
+P	com.amazon.hybridadidservice	advertising ID
+P	com.amazon.imdb.tv.android.app	Freevee stub
+P	com.amazon.kso.blackbird	launcher ad sync / bidding
+P	com.amazon.livedeviceservice	live device reporting
+P	com.amazon.logan	
+P	com.amazon.media.recommendations	sponsored / recommendation rows
+P	com.amazon.metrics.api	
+P	com.amazon.minerva.client.api	
+P	com.amazon.minitv.android.app	Amazon MiniTV
+P	com.amazon.music.tv	
+P	com.amazon.naatyam	Naatyam
+P	com.amazon.neo.minerva	metrics pipeline
+P	com.amazon.neo.minerva.logcat	
+P	com.amazon.neodelegate	
+P	com.amazon.neopactservice	
+P	com.amazon.ods.kindleconnect	"show on Fire TV" from Echo / Fire tablet
+P	com.amazon.perfc	performance telemetry
+P	com.amazon.perfcollection	performance telemetry
+P	com.amazon.platform.fdrw	
+P	com.amazon.privacypassservice	privacy pass token service
+P	com.amazon.providers.contentsupport	content support provider
+P	com.amazon.recess	
+P	com.amazon.rialto.cordova.webapp.webapp2660c968ef8949678398aeb6fd6cb036	preloaded Amazon web app
+P	com.amazon.rialto.cordova.webapp.webapp855cc15add08457a8a1fe62312eab585	Fox News web app
+P	com.amazon.rtcsessioncontroller	Alexa calling / Drop In
+P	com.amazon.securitysyncclient	
+P	com.amazon.shoptv.client	Shop on Fire TV
+P	com.amazon.shoptv.firetv.client	Amazon Shopping on TV
+P	com.amazon.smarthomemapviewapp	Alexa Smart Home
+P	com.amazon.sneakpeek	autoplaying previews on Home
+P	com.amazon.spiderpork	Amazon Luna; tested on 65U65SFC
+P	com.amazon.spotify.mediabrowserservice	Spotify for Alexa (the Spotify app is separate)
+P	com.amazon.ssm	System Status Monitor
+P	com.amazon.storm.lightning.tutorial	remote tutorial
+P	com.amazon.sync.provider.ipc	
+P	com.amazon.sync.service	
+P	com.amazon.systemnotices	system popups
+P	com.amazon.tahoe	Amazon Kids (FreeTime)
+P	com.amazon.tcomm	
+P	com.amazon.tcomm.client	
+P	com.amazon.tcomm.jackson	Amazon's own telemetry transport (tcomm itself is protected)
+P	com.amazon.tmm.tutorial	remote tutorial
+P	com.amazon.tv.acr	Automatic Content Recognition
+P	com.amazon.tv.alexaalerts	alarms, timers, reminders
+P	com.amazon.tv.alexanotifications	Alexa notifications
+P	com.amazon.tv.csapp	
+P	com.amazon.tv.democontent.provider	retail demo content
+P	com.amazon.tv.developer.dataservice	personalization data for third-party apps
+P	com.amazon.tv.earlyaccess	Early Access system stub
+P	com.amazon.tv.easyupgrade	"upgrade your Fire TV" promos
+P	com.amazon.tv.ffsprovisioneeclient	frustration-free setup client
+P	com.amazon.tv.forcedotaupdater.v2	re-enable to check for firmware updates
+P	com.amazon.tv.ftvambient	Ambient Experience
+P	com.amazon.tv.fw.metrics	
+P	com.amazon.tv.legal.notices	
+P	com.amazon.tv.legal.notices.overlay.localisation.common	
+P	com.amazon.tv.legalresources	
+P	com.amazon.tv.livetv	Live tab and guide
+P	com.amazon.tv.localgallery	USB photo/video viewer
+P	com.amazon.tv.mattercohost	Matter smart-home controller
+P	com.amazon.tv.notificationcenter	
+P	com.amazon.tv.oobe	
+P	com.amazon.tv.ooberesource	
+P	com.amazon.tv.ottssocompanionapp	
+P	com.amazon.tv.releasenotes	"what's new"
+P	com.amazon.tv.support	
+P	com.amazon.tv.website_launcher	opens websites in Silk
+P	com.amazon.uxnotification	UX notification popups
+P	com.amazon.vizzini	Alexa voice on Fire TV
+P	com.amazon.vizzini.ftvcds	
+P	com.amazon.webapps.nbc.telemundo	
+P	com.amazon.wha.mediabrowserservice	
+P	com.amazon.whad	whole-home audio (multi-room music)
+P	com.amazon.whasettings	
+P	com.amazon.whisperjoin.middleware.np	frustration-free setup of other Amazon devices
+P	com.amazon.whisperjoin.middleware.v2.np	frustration-free setup of other Amazon devices
+P	com.amazon.whisperjoin.wss.wifiprovisioner	
+P	com.amazon.whisperlink.core.android	
+P	com.amazon.whisperplay.contracts	
+P	com.amazon.whisperplay.service.install	
+P	com.amazon.wifilocker	uploads Wi-Fi passwords to Amazon
+P	com.amazon.wirelessmetrics.service	Wi-Fi metrics upload
+P	com.aml.dial	YouTube DIAL (cast) server
+P	com.amlogic.voicesubtitle	Amlogic voice subtitle overlay
+P	com.analiti.fastest.android	analiti speed test
+P	com.android.adservices.api	Privacy Sandbox
+P	com.android.backupconfirm	
+P	com.android.bips	default print service
+P	com.android.bluetoothmidiservice	Bluetooth MIDI
+P	com.android.browser	Outdated stock browser (AOSP)
+P	com.android.calculator2	
+P	com.android.camera2	the set has no camera
+P	com.android.cameraextensions	
+P	com.android.cellbroadcastreceiver	
+P	com.android.cellbroadcastservice	
+P	com.android.chrome	
+P	com.android.cts.ctsshim	CTS test shim
+P	com.android.cts.priv.ctsshim	CTS test shim
+P	com.android.dreams.basic	"Colors" screensaver
+P	com.android.dreams.phototable	
+P	com.android.dreams.web	
+P	com.android.dynsystem	Dynamic System Updates
+P	com.android.egg	
+P	com.android.ext.adservices.api	
+P	com.android.federatedcompute.services	(third unit)
+P	com.android.gallery3d	legacy gallery app
+P	com.android.health.connect.backuprestore	(third unit)
+P	com.android.healthconnect.controller	Health Connect
+P	com.android.hotspot2.osulogin	Passpoint sign-in
+P	com.android.hotwordenrollment.okgoogle	
+P	com.android.hotwordenrollment.xgoogle	
+P	com.android.htmlviewer	local HTML viewer
+P	com.android.localtransport	local backup transport
+P	com.android.managedprovisioning	work profile and device owner setup
+P	com.android.media.tools	/system/app/clean/clean.apk
+P	com.android.mgstv	Mango TV, preinstalled as a user app (Taobao ACCS push + Firebase)
+P	com.android.music	
+P	com.android.musicfx	
+P	com.android.nearby.halfsheet	Nearby pairing pop-up
+P	com.android.nfc	
+P	com.android.nfx	vendor NfxAccessibilityService, not a typo for com.android.nfc
+P	com.android.ondevicepersonalization.services	(third unit)
+P	com.android.onetimeinitializer	
+P	com.android.pacprocessor	
+P	com.android.printservice.recommendation	
+P	com.android.printspooler	print service
+P	com.android.providers.blockednumber	
+P	com.android.providers.calendar	calendar provider
+P	com.android.providers.contacts	contacts provider
+P	com.android.providers.userdictionary	user dictionary
+P	com.android.proxyhandler	
+P	com.android.se	secure element service
+P	com.android.settings.intelligence	suggestions in Settings
+P	com.android.sharedstoragebackup	
+P	com.android.simappdialog	SIM toolkit
+P	com.android.smspush	SMS push, useless on a TV
+P	com.android.soundpicker	
+P	com.android.tcl.messagebox	image-message popup receiver
+P	com.android.tv.feedbackconsent	(third unit)
+P	com.android.wallpaper.livepicker	live wallpaper picker
+P	com.android.wallpaperbackup	wallpaper backup
+P	com.android.wallpapercropper	
+P	com.apgsolutionsllc.APGSOLUTIONSLLC0007	white-label TV browser (Play, 2022), replaced by
+P	com.apowersoft.mirror.tv	
+P	com.appgeneration.itunerfree	iTuner radio
+P	com.apple.airplay.amazon.airplay	AirPlay receiver: keep if you cast from an iPhone or Mac
+P	com.apple.atve.amazon.appletv	Apple TV app (AirPlay is separate and stays)
+P	com.apple.atve.androidtv.appletv	Apple TV, not used
+P	com.apple.atve.sony.appletv	Apple TV app
+P	com.apps.authota	companion to com.apps.ota
+P	com.apps.channels	"S-Channels" content app
+P	com.apps.clear	"TV Booster" cleaner
+P	com.apps.eshow	in-store demo / promo
+P	com.apps.esticker	store promotional sticker overlay
+P	com.apps.esticker3	store-demo sticker overlay (ShopModeReceiver, boot receiver)
+P	com.apps.factory.ui	
+P	com.apps.function.audiolink	Audio Link
+P	com.apps.function.gdpr	SCBC data-consent agent
+P	com.apps.mk.gameui	
+P	com.apps.mk.wd	boot receiver with ad-click activities
+P	com.apps.networkspeed	speed-test app
+P	com.apps.ota	SANYO firmware updates; re-enable to check for updates
+P	com.apps.puresound	
+P	com.apps.scast	SCast casting receiver
+P	com.apps.timeclock	WorldClock
+P	com.apps.tvmanager	TV manager / cleaner
+P	com.apps.usbmediaplayer	Redundant USB player
+P	com.apps.wifihotspot	MOKA hotspot app
+P	com.arcelik.arserviceapp	HotelService (hotel/B2B mode), boot receiver, INSTALL_PACKAGES
+P	com.arcelik.smartremotecompanion.grundig	Grundig Smart Remote phone-app companion
+P	com.arcelik.smartremoteservice	Arcelik mobile remote companion
+P	com.arcelik.tv.rctest	Factory RC remote testing tool
+P	com.arcelik.tvcarehub	TV Care Hub promo/help videos
+P	com.asanteegames.magicrampage	
+P	com.at.factory.androidtvaidlservice	factory test service
+P	com.at.factory.factorymanager	factory test manager
+P	com.atmaca.atmretailmode	shop demo mode
+P	com.audiocn.karaoke.micmanager	karaoke microphone manager
+P	com.baidu.oases	Baidu Oases / security scanner
+P	com.beko.tv.channel	"Beko Channel": the Beko twin of com.grundig.tv.channel (home-screen tiles and rows)
+P	com.benq.notification	BenQ push messages and promos (Tag Manager)
+P	com.blacknut.client	Blacknut cloud games
+P	com.bloomberg.btva	
+P	com.boosteroidtv.streaming	Boosteroid cloud games
+P	com.bruyere.android.solitaire	
+P	com.canal.android.canal	Canal+
+P	com.catchplay.asiaplay.common.tv	CATCHPLAY+
+P	com.cbs.ca	Paramount+ / CBS
+P	com.cbs.ott	Paramount+
+P	com.cbsnews.ott	
+P	com.cg.football	football game
+P	com.channel4.youviewandroidlauncher	
+P	com.channel5.my5	My5 (UK)
+P	com.channel5.my5sony	
+P	com.chocolabs.app.chocotv.tv	
+P	com.clearchannel.iheartradio.tv	
+P	com.cloudmosa.puffinTV	
+P	com.cltv.fast	FAST channel app
+P	com.cnn.mobile.android.tv	
+P	com.coloros.relax.tv	"Relax" ambient sounds app, with nearx tracking
+P	com.community.newroom	Community Newroom
+P	com.community.oneroom	Community OneRoom
+P	com.coocaa.NewStoreSystem	
+P	com.coocaa.activecenter	Activity / promotions center
+P	com.coocaa.app_browser	CooCaa built-in browser
+P	com.coocaa.demonow.lightining	"Demo Now" retail mode
+P	com.coocaa.educate	Coocaa Education
+P	com.coocaa.factory	Factory menu test package (do not launch)
+P	com.coocaa.guide	First-boot guide
+P	com.coocaa.lifeassistant	Life Assistant
+P	com.coocaa.mall	Shopping portal
+P	com.coocaa.messageprovider	Message provider
+P	com.coocaa.miitee.guard	Kids guard
+P	com.coocaa.mitee.tv	Kids content
+P	com.coocaa.os.customerservice	Online customer service
+P	com.coocaa.os.thememanager	Theme manager
+P	com.coocaa.os.upgrade	firmware/OTA updates
+P	com.coocaa.playtvskill	TV skill
+P	com.coocaa.screensaver	screensaver with an ad SDK (com.coocaa.adsdk)
+P	com.coocaa.sky.ccapi	Coocaa payment centre; breaks Coocaa membership purchases
+P	com.coocaa.skycast.tool	cast component updater; casting itself still works
+P	com.coocaa.sport	Coocaa Sports
+P	com.coocaa.sysreport	system telemetry reporting
+P	com.coocaa.teampresent	Team Presentation
+P	com.coocaa.theme.child	Children's mode theme
+P	com.coocaa.theme_package_ccos_nine	Theme package
+P	com.coocaa.theme_package_ccos_seven	Theme package
+P	com.coocaa.tvmanager	cleaner / "speed up", Baidu TV shield
+P	com.coocaa.tvpi	TV+ streaming (bundled UMeng push ad component)
+P	com.coocaa.tvpitv	PiTV aggregation service
+P	com.crackle.androidtv	
+P	com.creative.fastscreen.tv	Screen mirroring adware/service
+P	com.crunchyroll.crunchyroid	Crunchyroll
+P	com.ctc	"MediaProcessorDemoActivity"
+P	com.curiosity.curiositystream.androidtv	
+P	com.cvte.dssshare.dlna	DLNA renderer (Jetty on a random port); a normal app, gone for good once removed
+P	com.cvte.fac.menu	
+P	com.cvte.factory.at	
+P	com.cvte.factory.service	
+P	com.cvte.gaia.ad.service	AdService, calls the stark-cloud.cvte.com ad API
+P	com.cvte.haier.tv.appmanager	boot receiver that manages Haier apps
+P	com.cvte.industries	push messenger and ad receiver
+P	com.cvte.license.at	
+P	com.cvte.startpartnertv	preloaded partner-TV app
+P	com.cvte.startpartnertvvod	preloaded VOD partner app
+P	com.cvte.tcl.factory.at	
+P	com.cvte.tv.appstore	Proprietary app store
+P	com.cvte.tv.at	factory auto-test activity
+P	com.cvte.tv.audiotest	
+P	com.cvte.tv.fac.aging	factory aging test
+P	com.cvte.tv.fac.menu	factory menu
+P	com.cvte.tv.launcher	
+P	com.cvte.tv.launcher.highend	
+P	com.cvte.tv.launcher.highend.skin	
+P	com.cvte.tv.launcher.space	ads, SensorsData, Sentry, Firebase; also a live-TV preview
+P	com.cvte.tv.launcher.space.skin	
+P	com.cvte.tv.media	Stock media center
+P	com.cvte.tv.pictorial	ad screensaver
+P	com.cvte.tv.player	Stock media player
+P	com.cvte.tv.steward	"TV assistant" cleaner
+P	com.cvte.tv.systemupgrade	firmware updates; off by choice, re-enable to update
+P	com.cvte.tv.ucservice	CVTE UserCenter service
+P	com.cvte.tv.weather	the stock launcher's weather; keep it if you keep the stock launcher
+P	com.cvte.tvclean	Background memory cleaner
+P	com.cvte.wonder.cloud.service	UniAdService
+P	com.cxinventor.file.explorer	X-plore file manager
+P	com.dazn	DAZN
+P	com.ddnational.prasarbharati	
+P	com.define.shellservice	
+P	com.demo	
+P	com.dialog.tv	Dialog home, IPTV and Catch-up; keep it if you watch Dialog's channels
+P	com.discovery.dplay	discovery+
+P	com.discoveryplus.mitv	discovery+
+P	com.discoveryplus.tv.android	Discovery+
+P	com.disney.disneyplus	Disney+
+P	com.disney.starplus	Star+
+P	com.disneyplus.mea	Disney+ (Middle East)
+P	com.disneyplus.ph	Disney+
+P	com.doodle.turboracing3d	
+P	com.droidlogic.appinstall	App installer service
+P	com.droidlogic.imageplayer	
+P	com.droidlogic.miracast	
+P	com.droidlogic.readlog	Amlogic log dumper to USB storage
+P	com.droidlogic.updater	OTA updater
+P	com.droidlogic.videoplayer	
+P	com.dstv.ad1	bundled third-party ad app
+P	com.dstvmobile.android	
+P	com.duokan.airkan.tvbox	AirKan DLNA
+P	com.duokan.factorytest	
+P	com.duokan.videodaily	video promos
+P	com.ecloud.emedia	DLNA/media cloud service
+P	com.electronic.manual	on-TV e-manual
+P	com.eltelon.zapping	Zapping
+P	com.emotn.browser	Emotn browser preload (the launcher itself is a separate owner-installed app)
+P	com.epson.onlinemeetings	Epson Online Meetings (video conferencing), owner does not use it
+P	com.eros.mitv	
+P	com.esaba.downloader	background APK/content downloader, boot-started
+P	com.eshare.tutorial	screen-mirroring tutorial (mirroring itself stays)
+P	com.espn.gtv	
+P	com.espn.score_center	
+P	com.estrongs.android.pop	
+P	com.example.copydatatotv	factory test app, persistent
+P	com.example.tvcapture	factory test app
+P	com.facebook.katana	Facebook
+P	com.fancode.tv	
+P	com.fb	
+P	com.fengmi.testsuite	factory test suite: disabled, never launched
+P	com.fgl27.twitch	Twitch client
+P	com.fgol.HungrySharkEvolution	
+P	com.fireos.arcus.proxy	
+P	com.fireos.usagestats.proxy	
+P	com.firestick.shemaroome	ShemarooMe
+P	com.formulaone.production	F1 TV
+P	com.fox.foxone	
+P	com.fox.fts.android	FOX
+P	com.foxnews.android	also adds a live channel input
+P	com.foxsports.videogo	
+P	com.fubo.firetv.screen	
+P	com.funshion.publicity	欢视 promotional content
+P	com.gaana.fire_tv	Gaana
+P	com.gameloft.android.HEP.GloftANHP	Gameloft game preload
+P	com.gaochuang.factory.at	
+P	com.gdch.wwtv.mediaplayer	USB media player; needs TVINPUT_ALLOW=1, see header
+P	com.gitvdemo.video	GITV promo demo reel
+P	com.glance.tv	Glance lock-screen news and ads
+P	com.goodtoolapps.zeus	Zeus
+P	com.google.android.adservices.api	Privacy Sandbox ad services
+P	com.google.android.apps.inputmethod.hindi	
+P	com.google.android.apps.inputmethod.zhuyin	
+P	com.google.android.apps.mediashell	Chromecast built-in
+P	com.google.android.apps.nbu.smartconnect.tv	Smart Connect
+P	com.google.android.apps.pixelmigrate	
+P	com.google.android.apps.searchlite.overlay	
+P	com.google.android.apps.tachyon	Google Meet / Duo
+P	com.google.android.apps.tv.dreamx	photo screensaver
+P	com.google.android.apps.tv.launcherx	stock Google TV home
+P	com.google.android.apps.tv.netoscope	network diagnostics reporting
+P	com.google.android.backdrop	ambient screensaver
+P	com.google.android.backuptransport	
+P	com.google.android.boot.appsplashscreen	Boot splash screen animator
+P	com.google.android.carriersetup	
+P	com.google.android.ext.adservices.api	
+P	com.google.android.federatedcompute	
+P	com.google.android.feedback	(third unit)
+P	com.google.android.inputmethod.japanese	Japanese keyboard
+P	com.google.android.inputmethod.korean	
+P	com.google.android.inputmethod.pinyin	
+P	com.google.android.katniss	voice assistant
+P	com.google.android.leanbacklauncher	older Android TV home, still installed, see header
+P	com.google.android.leanbacklauncher.partnercustomizer	32S6500S unit only
+P	com.google.android.leanbacklauncher.partnerwidget	32S6500S unit only
+P	com.google.android.leanbacklauncher.recommendations	recommendation service
+P	com.google.android.marvin.talkback	screen reader
+P	com.google.android.music	Play Music, discontinued
+P	com.google.android.ondevicepersonalization.services	
+P	com.google.android.onetimeinitializer	first-run leftover
+P	com.google.android.partnersetup	partner attribution
+P	com.google.android.play.games	[43S5K ONLY]
+P	com.google.android.speech.pumpkin	Assistant speech models
+P	com.google.android.sss	set-up-from-phone helper
+P	com.google.android.sss.authbridge	set-up-from-phone helper
+P	com.google.android.syncadapters.calendar	calendar sync
+P	com.google.android.syncadapters.contacts	contacts sync
+P	com.google.android.tts	text-to-speech
+P	com.google.android.tungsten.setupwraith	Setup wizard / RecoveryActivity
+P	com.google.android.tv	Live Channels
+P	com.google.android.tv.assistant	Assistant for TV
+P	com.google.android.tv.bugreportsender	Bug report sender
+P	com.google.android.tv.dfuservice	remote firmware updates and Find my remote
+P	com.google.android.tv.remote.service	Google TV phone remote
+P	com.google.android.tv.remotecontrol.logging	remote usage logging
+P	com.google.android.tv.setup.customizationsample	
+P	com.google.android.tvlauncher	stock Android TV home: sponsored rows
+P	com.google.android.tvrecommendations	recommendation rows
+P	com.google.android.tvtutorials	onboarding tips
+P	com.google.android.videos	Play Movies & TV
+P	com.google.android.voicesearch	
+P	com.google.android.youtube.tv	replaced by SmartTube
+P	com.google.android.youtube.tvkids	YouTube Kids
+P	com.google.android.youtube.tvmusic	off by choice
+P	com.google.android.youtube.tvunplugged	YouTube TV
+P	com.graymatrix.did	device analytics (data app; on the AS23 unit)
+P	com.grundig.tv.channel	"Grundig Channel": Hoppr FAST/ad tiles, home-screen program rows
+P	com.haier.apps	Haier promo content app
+P	com.haier.emanual	
+P	com.haier.emanual9603	e-manual
+P	com.haier.launcher.haiermatrix	Zeasn content launcher, not the system Home
+P	com.haier.oemtabprovider	the "Haier" tab on the Google TV home
+P	com.haier.overseastv.bluetoothspeaker	TV as Bluetooth speaker, not wanted
+P	com.haier.sharetv.webview	webview used by the share service
+P	com.haier.tvhousekeeper	"TV housekeeper" cleaner
+P	com.haier.yudee.tv	Haier share service
+P	com.haierubic.usmartdevice	Haier smart-device service
+P	com.haystack.android	Haystack News
+P	com.hbo.asia.androidtv	HBO GO (plain third-party app, Play Store reinstalls it)
+P	com.hbo.hbonow	old HBO Now app, same
+P	com.hbo_android_tv	old HBO app, superseded by Max (com.wbd.stream, kept)
+P	com.heytap.ars.sink	OnePlus "TV Mirror" screen sharing
+P	com.heytap.feedback	
+P	com.heytap.iot.castservice	
+P	com.heytap.mcs	HeyTap push messaging & analytics
+P	com.heytap.olink	OnePlus Connect phone link
+P	com.heytap.optvmiracastservice	Miracast
+P	com.heytap.rom.service	ROM log collector and uploader (ZipLogService, UpLoadLogReceiver); Android 11 firmware only
+P	com.heytap.tv.aicaption	
+P	com.heytap.tv.assistant.oneplus	OnePlus TV Assistant
+P	com.heytap.tv.btspeaker	Bluetooth speaker mode
+P	com.heytap.tv.camera	Camera app
+P	com.heytap.tv.filebrowser	File Browser
+P	com.heytap.tv.gallery3d	Gallery (USB)
+P	com.heytap.tv.heycast	
+P	com.heytap.tv.imagewall	Image wall
+P	com.heytap.tv.msgboard	
+P	com.heytap.tv.musicplayer	Music player (USB)
+P	com.heytap.tv.oobe	first-run wizard, after setup has finished
+P	com.heytap.tv.pictorial	
+P	com.heytap.tv.remotecontrolinspect	Remote-control diagnostics app; Android 11 firmware only
+P	com.heytap.tv.remotediagnosing	HeyTap remote diagnosis
+P	com.heytap.tv.userguide	
+P	com.heytap.tv.videoplayer	Video player (USB)
+P	com.hikeen.factoryautomation	Factory automation
+P	com.hikeen.factorymenu	Factory menu (MENU+1147 does NOT work on SMART2KTVSE)
+P	com.hikeen.middleware.server	Middleware server
+P	com.hisense.alexa	/system/app/HiAlexa
+P	com.hisense.app.logreport	Hisense LogReportManagerService
+P	com.hisense.ar.baike	AR encyclopedia
+P	com.hisense.autotest	factory autotest app (never launch it, see PROMPT.md)
+P	com.hisense.business.ad	ad SDK (ships Alibaba Baichuan + CIBN shopping SDKs)
+P	com.hisense.demonstrate	DbxDemo / multi-channel sound demo reels
+P	com.hisense.electronictutorial	electronic manual
+P	com.hisense.evservice	ACR collector (/system/priv-app/acr), watches HDMI too
+P	com.hisense.fte	first-time experience
+P	com.hisense.hibrowser	
+P	com.hisense.hitv.das	DasApp: DataReportReceiver only
+P	com.hisense.hitv.hicloud.account	HiCloud account manager
+P	com.hisense.hotelmenu	hotel mode menu
+P	com.hisense.hotelmode	
+P	com.hisense.logupload	log uploader
+P	com.hisense.myapplication	Hisense screensaver (DayDreamService), off by choice
+P	com.hisense.odinbrowser	Hisense browser
+P	com.hisense.platformreport	usage/telemetry reporting
+P	com.hisense.remoteupgrade	
+P	com.hisense.service.ad	ad service; registers a WatchingAccessibilityService
+P	com.hisense.service.hproxy	LoopingService + network-change receiver, polls forever
+P	com.hisense.service.message	Hisense push messages
+P	com.hisense.storemode	retail store demo mode
+P	com.hisense.tv.b2b	HisenseB2B hotel/business mode
+P	com.hisense.tv.customerlauncher	CustomerLauncher home-screen tweaks
+P	com.hisense.tv.fitmirror	fitness mirror
+P	com.hisense.tv.foodmanage	recipe app
+P	com.hisense.tv.hisremotenow	RemoteNOW phone app
+P	com.hisense.tv.hisremotenowserver	
+P	com.hisense.tv.ota	
+P	com.hisense.tv.protector	TvProtector "speedup" cleaner
+P	com.hisense.tv.smartsense	Smartsense analytics
+P	com.hisense.tv.smartservice	SmartsenseService background service
+P	com.hisense.tv.videochat.social	preloaded video chat
+P	com.hisense.tv.videoconference	video conferencing
+P	com.hisense.tv.weather	weather card, a content feed
+P	com.hisense.usbupgrade	
+P	com.hisense.widget.pro	home operator widget rows
+P	com.hisilicon.miracast	Miracast receiver
+P	com.hitv.explore	"File Manager" (HiTV, Play-installed 2020)
+P	com.hk.gingaplayer.huangs	Ginga (Latin-America ISDB-T middleware), inert on an EU DVB set
+P	com.homwee.aipont	brand portal
+P	com.homwee.alexacontrol	Alexa integration; re-enable if you use Alexa (#38)
+P	com.homwee.chinstallapk	silent installer
+P	com.homwee.chtvmanager	TV Manager cleaner / memory optimizer
+P	com.homwee.dmt.upgrade	second factory updater
+P	com.homwee.help	e-manual
+P	com.homwee.mmp.fileexplorer	USB file explorer
+P	com.homwee.mmp.imageplayer	USB photo player
+P	com.homwee.mmp.screenshare	re-enable to mirror a screen
+P	com.homwee.multiscreenshare	Miracast / AirPlay
+P	com.homwee.store	Changhong app store
+P	com.homwee.upgrade	vendor app updater, not firmware
+P	com.hoppr.androidtv.thumper.prodtv	Hoppr ad and analytics engine, see header
+P	com.hpplay.happyplay.aw	乐播投屏 / LeboCast screen casting; system/app/LeboCast
+P	com.ht1.launcher	
+P	com.htc.eventuploadservice	usage/event uploader
+P	com.htc.expandsdk	service used by the HTC launcher/theme stack
+P	com.htc.htclauncherhighenglishd08	stock Home; re-enable if the custom launcher is removed
+P	com.htc.htcotaupdate	OTA; re-enable to check for firmware updates
+P	com.htc.hyk_test	factory test app
+P	com.htc.screensaver	stock screensaver; ClockDream replaces it
+P	com.htc.storeos	HTC app store
+P	com.huawei.appmarket	Huawei AppGallery, installed in the user partition on this unit
+P	com.hulu.livingroomplus	
+P	com.hulu.plus	
+P	com.hungama.movies	
+P	com.hysd.vafocus	vendor projector control/voice helper; see note below
+P	com.icoolme.tv.weather	Weather preload
+P	com.iflytek.xiri	iFlytek voice
+P	com.iflytek.xiri.recorder.svc	iFlytek recorder
+P	com.iflytek.xiri.translate	iFlytek translate
+P	com.iflytek.xiri2.hal	iFlytek HAL
+P	com.iflytek.xiri2.system	iFlytek system service
+P	com.imdb.livingroom.firetv	IMDb app
+P	com.imdbtv.livingroom	IMDb TV / Freevee
+P	com.inspur.adservice	CNS_AD: operator ad service, resident BaseService/ADService (system uid)
+P	com.inspur.cns.ticker	跑馬燈 FloatTextService: scrolling text overlay fed by DVB DSMCC
+P	com.inspur.firebase	Inspur data collection (DCReceiver)
+P	com.instagram.airwave	Instagram for TV, installed by the Play Store at setup
+P	com.internet.tvbrowser	generic TV browser
+P	com.ionitech.airscreen	AirScreen (AirPlay/Miracast receiver; Chromecast kept)
+P	com.iplayer.android.webview	
+P	com.iqiyi.i18n.tv	partner auto-install
+P	com.itv.youviewandroidlauncher	
+P	com.itwgame.mota.nearme.gamecenter	Bundled third-party game center
+P	com.ivona.orchestrator	Alexa TTS engine
+P	com.ivona.tts.oem	
+P	com.jamdeo.calendar	vendor calendar, not the AOSP one
+P	com.jamdeo.screensaver	
+P	com.jamdeo.tv.fte	first-run wizard, long done
+P	com.jamdeo.tv.mediacenter	USB media player, off by choice
+P	com.jd.smartservicetwo	JD SmartService
+P	com.jettv.player	JetTV
+P	com.jio.media.stb.ondemand	JioCinema / JioTV
+P	com.jio.web.androidtv	JioPages browser
+P	com.jiumao.screen.systemadplayer	
+P	com.jm.jmlauncher	
+P	com.jmgo.helpcenter	help centre; also has a preinstall AppDownloadService
+P	com.jmgo.overseas.atmosphere	"Atmosphere" ambient scenes app
+P	com.jmgo.spider	tracker: boot receiver, location, app usage stats
+P	com.joxdev.orbia	game
+P	com.july.ndtv	
+P	com.keylab.speech.view.vidaa	
+P	com.kick.mobile	Kick
+P	com.king.candycrushsaga	
+P	com.konka.factory.at	
+P	com.konka.livewallpaper	
+P	com.ktc.serialport	
+P	com.ktc.tv.factory	
+P	com.limelight	
+P	com.litv.cable.home	LiTV
+P	com.litv.interstital	LiTV interstitial ad SDK (LiAdSDK)
+P	com.loostone.tuning	karaoke mic tuning, starts at boot
+P	com.master.apps	
+P	com.master.tv.market	
+P	com.mautilus.tvgames.portal.androidtv	
+P	com.maxhub.screenshare.server.tv	MHshare
+P	com.mediatek.AirplayAPK	AirPlay
+P	com.mediatek.MtkDemo	MediaTek demo app; not on the AU10 units, seen on the AU13 unit
+P	com.mediatek.TimeMeasurementAgent	persistent: keeps running after boot even when disabled
+P	com.mediatek.agent	MediaTek diagnostics agent
+P	com.mediatek.airplaydaemon	AirPlay (two packages)
+P	com.mediatek.android.leanbacklauncher.partnercustomizer	partner rows on the stock home
+P	com.mediatek.androidbox	wifi display sink
+P	com.mediatek.backgrounddetection	
+P	com.mediatek.dialservice	DIAL, phone apps' "cast to TV" discovery
+P	com.mediatek.dmagent	MediaTek device management agent
+P	com.mediatek.dtv.tvinput.atsctuner	
+P	com.mediatek.network	Mediatek network monitor leftover
+P	com.mediatek.opapp	OpApp (broadcast operator app)
+P	com.mediatek.partner.airplay_sys	
+P	com.mediatek.partner.netflix	Netflix button helper; Netflix itself is not preinstalled
+P	com.mediatek.support.webview	
+P	com.mediatek.testpq	MediaTek picture quality test tool
+P	com.mediatek.tv.factory	MediaTek TV factory diagnostics; lived with disabled without trouble
+P	com.mediatek.tv.freeviewplay	Freeview Play TV Guide
+P	com.mediatek.tv.launcher.partner	partner rows on the stock home
+P	com.mediatek.tv.retaildemo	retail demo mode
+P	com.mediatek.tv.systemupdater	automatic OTA firmware updates
+P	com.mediatek.wfd	
+P	com.mediatek.wwtv.mediaplayer	USB media player
+P	com.mediatek.wwtv.tvrecommendation	
+P	com.mediatek.wwtv.webview	vendor web view shell
+P	com.meetingroom	meeting-room mode
+P	com.megogo.application	MEGOGO
+P	com.mercadolibre.android.mplay_tv	Mercado Play
+P	com.mgmedia.androidApp	CHILI film store
+P	com.mipay.wallet.tv	
+P	com.mipt.store	Skyworth app store
+P	com.mirakulo.astrotv.service	preloaded "AstroTV" content service
+P	com.mitv.ABUpdateStatus	
+P	com.mitv.alarmcenter	reminders/alarms: re-enable it if you set alarms with XiaoAI voice
+P	com.mitv.cloudcontrol	cloud control: remote configuration pushes
+P	com.mitv.download.service	its download helper
+P	com.mitv.dream	stock screensaver, see header
+P	com.mitv.gallery	Xiaomi photo gallery
+P	com.mitv.milinkservice	Mi cast (MiLink)
+P	com.mitv.mivideoplayer	Mi Video, CN streaming; com.mitv.videoplayer still plays USB files
+P	com.mitv.overseaservice	overseas service partner helper
+P	com.mitv.screensaver	Xiaomi screensaver with pushed content
+P	com.mitv.shoplugin	TV Taobao shopping plugin
+P	com.mitv.toolhouse	
+P	com.mitv.tvhome.atv	banner tiles
+P	com.mitv.tvhome.michannel	Mi content rows
+P	com.mitv.tvhome.mitvplus	one unit only
+P	com.mitv.tvhome.oemtab	Xiaomi ad row
+P	com.mitv.tvlock	Xiaomi TV lock / parental password
+P	com.mitv.upgrader	
+P	com.mitv.videoplayer	Pemutar media
+P	com.miui.analytics	Mi analytics
+P	com.miui.hybrid.tv	hybrid runtime container
+P	com.miui.misightservice	MiSight remote diagnostics and log upload
+P	com.miui.tv.analytics	Mi analytics
+P	com.mk.tv.meeting.service	digital-signage service with an accessibility service
+P	com.mk.tv.networkspeed	network speed test (Firebase)
+P	com.mk.tv.timeclock	WorldClock
+P	com.mobisystems.fileman	File Commander
+P	com.mobisystems.office	Office suite
+P	com.mphotool.usbcastserver	
+P	com.mstar.android.media.tests	media test cases
+P	com.mstar.android.tv.disclaimercustomization	disclaimer popup
+P	com.mstar.netflixobserver	remote's Netflix button; see header
+P	com.mtc.emanual	on-screen manual
+P	com.mtc.emanual.overlay.ok	
+P	com.mubi	
+P	com.mxtech.videoplayer.ad	
+P	com.mxtech.videoplayer.television	MX Player
+P	com.nagra.ion.claroco	Claro TV (operator app)
+P	com.nbaimd.gametime.nba2011	NBA
+P	com.nbcuni.telemundostation.houston.firetv	
+P	com.nearme.instant.platform.tv	
+P	com.nes.bugreportsender	NES bug report mailer (INTERNET, GET_ACCOUNTS)
+P	com.nes.coreservice	uninstalls launchers and sideload tools at boot; polls the update status once a second
+P	com.nes.daemon	persistent: the system re-creates it, so suspending changes nothing visible
+P	com.nes.dvb.playtest	DVB factory play test
+P	com.nes.leanbacklauncher.partnercustomizer	Nokia's Shop/Discover row config for the stock launcher
+P	com.nes.skywayclient	NES Skyway: boot ads, silent installs; likely OTA too, re-enable for updates
+P	com.nes.tr069	Dialog TR-069 remote management and statistics
+P	com.nes.tvbugtracker	NES bug tracker
+P	com.netflix.dial	
+P	com.netflix.mediaclient	the phone build
+P	com.netflix.ninja	off by choice
+P	com.netflix.partner.ncm	
+P	com.netflix.tokenmanager	Netflix token manager, goes with the app
+P	com.newtv.cboxtv	CCTV NewTV (owner does not use)
+P	com.nexgtv.tv	
+P	com.next.iptv	Next IPTV
+P	com.next.roket	Next Roket
+P	com.nextinteractive.rmcbfmplay.tv.free	RMC BFM Play
+P	com.nordvpn.android	
+P	com.nousguide.android.rbtv	Red Bull TV
+P	com.novoda.dch	discovery+
+P	com.nvidia.KeyComboOta	OTA key combo, with the above (the Pro example leaves this on)
+P	com.nvidia.NvCPLUpdater	control-panel updater, with the above
+P	com.nvidia.developerwidget	developer widget service
+P	com.nvidia.diagtools	log collector; re-enable if NVIDIA support asks for logs
+P	com.nvidia.factory	factory test mode
+P	com.nvidia.factorybundling	accessory bundle offers
+P	com.nvidia.factorysyschecker	factory test
+P	com.nvidia.feedback	crash reports and the "send feedback" form
+P	com.nvidia.inputviewer	input test viewer
+P	com.nvidia.nvgamecast	GameStream receiver (service closed in 2023)
+P	com.nvidia.osc	in-game overlay
+P	com.nvidia.ota	firmware updates OFF by choice; NVIDIA still ships security patches
+P	com.nvidia.shield.beta	beta programme
+P	com.nvidia.shield.nas	SHIELD as network storage
+P	com.nvidia.shield.registration	product registration
+P	com.nvidia.shield.smbauth	SMB share authentication
+P	com.nvidia.shield.smbserver	"Transfer files over local network" SMB share
+P	com.nvidia.shield.welcome	first-run promo
+P	com.nvidia.shieldbeta	beta programme
+P	com.nvidia.stats	anonymous usage statistics
+P	com.nvidia.tegraprofiler.security	Tegra profiler permissions
+P	com.nvidia.tegrazone3	"NVIDIA Games" app and row
+P	com.oceanwing.m1testsample	Nebula factory test app
+P	com.oem.qa	BoxFactoryTest
+P	com.oemservice	xCPE remote-management agent (boot receiver only)
+P	com.onehundredpics.onehundredpicsquiz	
+P	com.onemainstream.sonyliv.android	
+P	com.oneplus.oobe.tv	Initial out-of-box setup leftovers
+P	com.oneplus.tv.imagewall	Image wall
+P	com.oneplus.tv.launcher	OxygenPlay content page
+P	com.oneplus.tv.screensaver	OnePlus screensaver (the system screensaver stays Google's Ambient mode); Android 11 firmware on
+P	com.oneplus.tv.userguide	Built-in user guide
+P	com.opera.sdk.example	Preinstalled Internet Browser (Opera TV SDK)
+P	com.oplus.crashbox	
+P	com.opos.ott	
+P	com.optv.aiengine	
+P	com.orange.owtv.tv	Orange TV
+P	com.osn.go	OSN+
+P	com.ottplay.ottplay	OTTPlay
+P	com.overseas.store.appstore	
+P	com.panasonic.demomode	
+P	com.panasonic.ehelp	
+P	com.panasonic.hotelmode	
+P	com.pandora.android.atv	
+P	com.peacock.peacockfiretv	
+P	com.peacocktv.peacockandroid	
+P	com.phorus.playfi.softap	DTS Play-Fi soft access point
+P	com.phorus.playfi.tv	"Play-Fi" multi-room audio app
+P	com.pomelogames.MarsGame	game
+P	com.poovarasan.tv.tamiltv	
+P	com.popoko.tictactoe	
+P	com.pptv.newtvad	TvAdService, banner ads
+P	com.pptv.push.service	push channel
+P	com.pptv.screenprotect	screensaver ads
+P	com.pptv.snisupdate	silent installer (PushAppInstallActivity)
+P	com.pptv.tvbuy	shopping app
+P	com.pptv.tvsports.preinstall	PPTV sports preload
+P	com.qjy.browser	unknown browser
+P	com.qterics.da.product	Qterics device agent
+P	com.realsil.ota	firmware updater for Bluetooth remotes; this remote is infrared
+P	com.realtek.dtmb	
+P	com.realtek.factorytools	
+P	com.realtek.kara	Karaoke
+P	com.realtek.karaoke.userguide	karaoke how-to screen
+P	com.realtek.leanbacklauncher.partnercustomizer	partner rows for the home screen
+P	com.realtek.miracast	Cast2Display (Miracast mirroring); Chromecast stays
+P	com.realtek.officeweb	OfficeWeb document viewer preload
+P	com.realtek.retailmode	store demo
+P	com.realtek.slices	
+P	com.realtek.storemode	KtcStoreMode, retail demo
+P	com.realtek.tv.atsc	
+P	com.realtek.tv.isdb	
+P	com.realtek.userguide	on-TV user guide
+P	com.recisio.kfandroid	KaraFun
+P	com.rkgames.basisgame	game
+P	com.rma.speedtesttv	Speedtest
+P	com.rtk.android.miracast	screen mirroring
+P	com.rtk.engmenu	
+P	com.rtk.mediabrowser	USB media player
+P	com.rtk.partnerinterface	
+P	com.salute.star	"Умный дом" smart home app
+P	com.sand.aircasttv	AirCast receiver
+P	com.sbs.ondemand.tv	user-installed on this set
+P	com.screenshare.platform	ScreenShare platform for MHshare
+P	com.sdmc.autorunapp	starts the operator app at boot
+P	com.sdmc.facTest	SDMC factory test menu
+P	com.sdmc.hwinfo	SDMC hardware info and diagnostics
+P	com.sdmc.leakbackcustomer	operator rows and widgets for the stock launcher (PARTNER_CONFIGURATION)
+P	com.sdt.customization	Skyworth partner customization & home channels (second unit)
+P	com.sdt.deviceinfo	Skyworth device-info reporter (boot receiver only)
+P	com.sdt.producttest	Skyworth product test, key check, USB command handler
+P	com.secretexit.turbodismount	
+P	com.security.SwaiotTV	Tuya smart-home preload
+P	com.seraphic.browser	Hisense browser
+P	com.seraphic.hbbtv.app	HbbTV red-button overlays, unused with US ATSC
+P	com.seraphic.media.tv.interactive.app	
+P	com.singa.client	Singa (karaoke)
+P	com.skysoft.kkbox.android	KKBOX (base /system/product/app/KKBOX)
+P	com.skyworth.aimanager	far-field mic AI service, starts at boot
+P	com.skyworth.aisense	ACR content recognition (pushes ads)
+P	com.skyworth.angel.voice	
+P	com.skyworth.blockchain	Blockchain preload
+P	com.skyworth.device	Device information and location reporting
+P	com.skyworth.emanual	electronic manual
+P	com.skyworth.performance.monitors	Performance monitors and telemetry
+P	com.skyworth.skymarket	Skyworth market
+P	com.skyworth.smarthome_tv	Smart home dashboard
+P	com.skyworth.testtime	Factory testing timer
+P	com.skyworthdigital.miracast	casting; nobody uses it here
+P	com.skyworthdigital.optimization	"optimiser" that only reposts ads
+P	com.skyworthdigital.ott.guide	first-run guide, long since completed on this box
+P	com.skyworthdigital.remotedebug	vendor remote debugging; close ADB instead
+P	com.skyworthdigital.sky2dlauncherv4	
+P	com.skyworthdigital.skycleandisk	storage cleaner, same story
+P	com.skyworthdigital.skywechatclient	WeChat TV client
+P	com.skyworthdigital.smarthome	
+P	com.skyworthdigital.softap	Wi-Fi hotspot; this box is on Ethernet
+P	com.skyworthdigital.stb.dataprovider	STB diagnostics data provider
+P	com.sling	
+P	com.smart.tv.launcher	
+P	com.smartdevice.acr.recommendation	ACR — listens to ambient audio for ad targeting
+P	com.smartdevice.aftersale	boot + network receivers, can push APKs
+P	com.smartdevice.common.demonow	In-store retail demo
+P	com.smartdevice.dailymanage	TV Guard / cleaner
+P	com.smartdevice.dailyshortcut	
+P	com.smartdevice.demonow	in-store demo mode
+P	com.smartdevice.dtv.icast	Miracast + DLNA
+P	com.smartdevice.epopplayer	ePop shop demo player
+P	com.smartdevice.factory	
+P	com.smartdevice.firewall	Skyworth background service with camera, mic, contacts and account permissions; not running
+P	com.smartdevice.leanbacklauncher.customizer	Skyworth's partner config for the stock launcher
+P	com.smartdevice.myapp	Skyworth app manager
+P	com.smartdevice.recommendation	Skyworth recommendation rows
+P	com.smartdevice.recordactivation	records first activation
+P	com.smartdevice.setupwraith	Skyworth first-run/privacy wizard; setup is finished
+P	com.smartdevice.tv.aircast	Coocaa iCast AirPlay/mirroring app, starts at boot.
+P	com.snm.upgrade	updateos, a second updater
+P	com.softwinner.ImageParser	stock image viewer
+P	com.softwinner.TvdFileManager	stock file manager
+P	com.softwinner.TvdVideo	stock USB video player; VLC covers playback
+P	com.softwinner.agingdragonbox	factory burn-in agent
+P	com.softwinner.awlivetv	Live TV tuner UI; this model has no tuner
+P	com.softwinner.awlogsettings	log-capture settings
+P	com.softwinner.dragonatt	
+P	com.softwinner.dragonbox	
+P	com.softwinner.miracastReceiver	screen mirroring; re-enable if you cast from a phone
+P	com.softwinner.provision	provisioning app; re-enable before a factory reset
+P	com.softwinner.screenshot	Quick Settings screenshot tile
+P	com.softwinner.settingsassist	settings OTA activity; re-enable with the OTA packages
+P	com.softwinner.settingssetup	provisioning receiver; re-enable before a factory reset
+P	com.softwinner.theme.color	Allwinner theme overlay
+P	com.softwinner.theme.icon	Allwinner theme overlay
+P	com.softwinner.update	Allwinner OTA; re-enable to check for firmware updates
+P	com.sohu.inputmethod.sogou.tv	
+P	com.sony.dangbeimarket	
+P	com.sony.dtv.QuickSetupCustomizer	partner customisation for first setup
+P	com.sony.dtv.accessibility.tutorial	
+P	com.sony.dtv.adminpassword	
+P	com.sony.dtv.airplayapp	AirPlay
+P	com.sony.dtv.assistantadapter	Sony Assistant adapter
+P	com.sony.dtv.atscbrowserservice	
+P	com.sony.dtv.b2b.adminpassword	B2B admin password
+P	com.sony.dtv.b2b.deviceadminsettings	B2B device admin settings
+P	com.sony.dtv.b2b.frameworkextension	
+P	com.sony.dtv.b2b.hotelmode	Hotel mode service
+P	com.sony.dtv.b2b.importexport	B2B settings import/export
+P	com.sony.dtv.b2b.ipcontrolsettings	
+P	com.sony.dtv.b2b.noderuntime	
+P	com.sony.dtv.b2b.noderuntime.normal	Node.js runtime for hotel apps
+P	com.sony.dtv.b2b.noderuntime.privilege	
+P	com.sony.dtv.b2b.noderuntimeextension.bpk	
+P	com.sony.dtv.b2b.noderuntimeextension.node_12_13_1	
+P	com.sony.dtv.b2b.noderuntimeextension.node_16_13_1	node_20_11_1 on the newer VH21 builds
+P	com.sony.dtv.b2b.noderuntimeextension.node_20_11_1	
+P	com.sony.dtv.b2b.prosettings	Pro mode settings
+P	com.sony.dtv.b2b.rs232csupport	RS232 serial control
+P	com.sony.dtv.b2b.softap	
+P	com.sony.dtv.b2b.vendorprotocol	hotel/B2B control protocol
+P	com.sony.dtv.b2b.webappruntimedrm	
+P	com.sony.dtv.bivlinfo	Feeds Discover
+P	com.sony.dtv.bravialifehack	Bravia Lifehack
+P	com.sony.dtv.braviashow	BRAVIA Show DreamService
+P	com.sony.dtv.broadcastclock.broadcastrequirementcontrol	
+P	com.sony.dtv.broadcastclock.clocksyncservice	
+P	com.sony.dtv.broadcastsettings	
+P	com.sony.dtv.browser.webappruntimeextension	
+P	com.sony.dtv.calibrationmonitor	
+P	com.sony.dtv.camerarecognitionservice	
+P	com.sony.dtv.customersupport	(new) Help tile
+P	com.sony.dtv.customersupport.provider.res	
+P	com.sony.dtv.da.service	Sony device agent
+P	com.sony.dtv.demo	retail demo mode
+P	com.sony.dtv.demomode	Shop demo mode
+P	com.sony.dtv.demosupport	Retail demo support
+P	com.sony.dtv.demosystemsupport	Retail demo system support
+P	com.sony.dtv.deviceadminsettings	
+P	com.sony.dtv.discovery	Discover bar
+P	com.sony.dtv.discovery.plugin.wasuplugin	华数 plugin feeding Discover
+P	com.sony.dtv.discovery.plugin.wasusearch	华数 search provider
+P	com.sony.dtv.distancealert	viewing-distance warning
+P	com.sony.dtv.duid.generator	tracking ID generator
+P	com.sony.dtv.ecodashboard	
+P	com.sony.dtv.gestureapp	BRAVIA CAM gesture control
+P	com.sony.dtv.hbbtvlauncher	
+P	com.sony.dtv.hbbtvplayer	HbbTV / red button
+P	com.sony.dtv.helpguidecontents	help guide content
+P	com.sony.dtv.homekit	
+P	com.sony.dtv.imanual	i-Manual; keep if used
+P	com.sony.dtv.indiametarecommendation	content recommendation feed (India per its name)
+P	com.sony.dtv.irblaster	
+P	com.sony.dtv.irbrecommendation	IRB recommendations
+P	com.sony.dtv.keepsleepserviceforwol	
+P	com.sony.dtv.kidsprofileadapter	
+P	com.sony.dtv.lastaccess	usage agent
+P	com.sony.dtv.launcherxcustomizer	Sony config for the Google TV home
+P	com.sony.dtv.livingfit	Living Decor
+P	com.sony.dtv.magicpacketnotifyservice	
+P	com.sony.dtv.moreapps	更多应用 partner row
+P	com.sony.dtv.multiscreendemo	in-store demo
+P	com.sony.dtv.mysony	My Sony 会员尊享 (membership/promo app)
+P	com.sony.dtv.netflixmanager	
+P	com.sony.dtv.networkapp.wifidirect	
+P	com.sony.dtv.networkrecommendation	Network recommendations
+P	com.sony.dtv.notificationcenter	"BRAVIA notifications" inbox
+P	com.sony.dtv.osat.album	re-enable to view photos from USB
+P	com.sony.dtv.osat.music	Sony music entry
+P	com.sony.dtv.osat.music.toast	
+P	com.sony.dtv.osat.video	re-enable to play videos from USB
+P	com.sony.dtv.promos	"Freeplay" tile
+P	com.sony.dtv.qq	QQ音乐 preload, with Tencent remote-device service
+P	com.sony.dtv.recapp	records Live TV to a USB drive
+P	com.sony.dtv.recommendationservice	Recommendation service
+P	com.sony.dtv.remoteaccess	Sony remote support
+P	com.sony.dtv.scrums.action.tvdotactionactivitymanagerplugin	
+P	com.sony.dtv.seeds.auth	Sony SEEDS authentication
+P	com.sony.dtv.seeds.iot	Sony SEEDS IoT service
+P	com.sony.dtv.seeds.iot.remotestart	Sony SEEDS IoT remote start
+P	com.sony.dtv.sensingcamera.fwupdate	
+P	com.sony.dtv.sensingcamera.settings	
+P	com.sony.dtv.sensingfusionservice	
+P	com.sony.dtv.servermgr	Sony push (C2DM receiver)
+P	com.sony.dtv.serviceinformation	
+P	com.sony.dtv.servicemode.tuner	
+P	com.sony.dtv.shopsettings	
+P	com.sony.dtv.smarthelp	keep if used
+P	com.sony.dtv.smarthomesettings	"Works with Alexa" setup (already off)
+P	com.sony.dtv.smartmediaapp	Media Player, plays files from USB
+P	com.sony.dtv.sonybugreportsys	bug-report uploader
+P	com.sony.dtv.sonyloglevelsettingsys	system log level daemon
+P	com.sony.dtv.sonyloglevelsettingvnd	vendor log level daemon
+P	com.sony.dtv.sonyselect	Sony Select app promos
+P	com.sony.dtv.sonyselect.overlay	
+P	com.sony.dtv.sonyshelf	Sony Shelf recommendation row
+P	com.sony.dtv.sonytab	Sony content tab
+P	com.sony.dtv.touchpad.tutorial	touchpad remote tutorial
+P	com.sony.dtv.tuningconfirmation_dvbt	
+P	com.sony.dtv.tvcamera	电视摄像机 (no camera on this set)
+P	com.sony.dtv.tvinput.atsc3tuner	
+P	com.sony.dtv.tvinput.atsc3tuner.drmlicenseinstaller	
+P	com.sony.dtv.tvlaunchercustomizer	Sony tweaks to the stock home rows
+P	com.sony.dtv.tvlaunchercustomizer.overlay.apporder	app order overlay for the stock home
+P	com.sony.dtv.tvxlauncher.titlelist	
+P	com.sony.dtv.usercontext	user context providers
+P	com.sony.dtv.videochatrecord	BRAVIA CAM video chat recording
+P	com.sony.dtv.voicesearch	Sony voice search component
+P	com.sony.dtv.watchtvrecommendation	Watch TV recommendations
+P	com.sony.dtv.woprecommendation	What's on Play recommendations
+P	com.sony.dtv.youview	YouView (UK service, not present in Spain firmware but listed for completeness)
+P	com.sony.huey.dlna.module	DLNA renderer
+P	com.sony.huey.dlna.renderersettings	
+P	com.sony.rvu	DIRECTV Ready (RVU client)
+P	com.sony.snei.np.android.account	Sony Network Entertainment account linking, unused
+P	com.sony.snei.video.hhvu	Sony Video Unlimited (service discontinued)
+P	com.sonyericsson.dlna	DLNA media server/renderer
+P	com.sonyericsson.dlna.dtcpplayer	
+P	com.sonyericsson.idd.agent	Sony usage data
+P	com.sonyliv	
+P	com.sonypicturescore	Sony Pictures Core
+P	com.spocky.projengmenu	engineering / project menu
+P	com.spotify.music	Spotify
+P	com.spotify.tv.android	Spotify
+P	com.stark.store	Stark app store; Google Play replaces it
+P	com.stellamore.guide	STMGuide setup wizard
+P	com.stellamore.tvfactory	STMFactory
+P	com.stm	STMFeaturesTest
+P	com.stm.factorytest	STMFactoryAutoTest
+P	com.stremio.one	
+P	com.suntv.sunnxt	Sun NXT
+P	com.suntv.sunnxt.mitv	
+P	com.svox.pico	Pico text-to-speech
+P	com.swm.live	7plus
+P	com.system.memory.tool	
+P	com.taiwanmobile.myVideotv	
+P	com.talents.huanclientauth	Huan client authentication
+P	com.tcl.FactoryMode	
+P	com.tcl.MultiScreenInteraction_TV	TCL T-Cast / MagiConnect
+P	com.tcl.UpdatePeripheral	peripheral firmware helper
+P	com.tcl.airplay2	AirPlay, together with the next two lines
+P	com.tcl.android.webview	unused, Google WebView is the active provider
+P	com.tcl.appmarket2	TCL app store
+P	com.tcl.appreciate.art	art screensaver, VIP upsell
+P	com.tcl.appstatecontroller	boot/network/package-change receivers; nothing broke without it
+P	com.tcl.assistant	TCL voice service
+P	com.tcl.atomic.servicecenter	home-screen recommendation cards
+P	com.tcl.audioplayer	stock audio player
+P	com.tcl.bi	TCL analytics
+P	com.tcl.bootadservice	full-screen ad before Home
+P	com.tcl.browser	bundled browser
+P	com.tcl.c2dm.client	TCL push channel (ad popups)
+P	com.tcl.channelplus	TCL Live FAST channels
+P	com.tcl.common.shortcutmenu	its own shortcut menu overlay
+P	com.tcl.common.terminalmanagerplus	TCL device-management service, starts at boot and watches
+P	com.tcl.common.weather	weather widget service
+P	com.tcl.copydatatotv	Copy data utility
+P	com.tcl.cyberui	TCL content service, unused
+P	com.tcl.dashboard	TCL Home tile
+P	com.tcl.eletronicpolicy	e-warranty sheet
+P	com.tcl.esticker	store-demo sticker
+P	com.tcl.eva	TCL voice assistant layer
+P	com.tcl.exhibit	store demo mode
+P	com.tcl.factory.view	factory test/demo shortcut
+P	com.tcl.ffeducation	education preload
+P	com.tcl.ffkaraoke	karaoke
+P	com.tcl.gallery	TCL photo gallery
+P	com.tcl.gamebar	gaming overlay HUD
+P	com.tcl.gamecenter	game center
+P	com.tcl.guard	TGuard cleaner
+P	com.tcl.hearaid	hearing test
+P	com.tcl.hotelmenu	hotel mode menu
+P	com.tcl.imageplayer	stock image player
+P	com.tcl.initsetup	TCL first-run setup incl. SambaTV ACR hooks; re-enable before rescanning channels
+P	com.tcl.interactive	TCL TIAS background service
+P	com.tcl.keyhelp	remote key help overlay
+P	com.tcl.logkit	log collection
+P	com.tcl.m	MenuHelp
+P	com.tcl.magiconnectfree	T-Cast / MagiConnect
+P	com.tcl.messagebox	TCL notifications
+P	com.tcl.micmanager	TCL microphone manager
+P	com.tcl.miracast	Miracast screen mirroring
+P	com.tcl.notereminder	notes/reminders
+P	com.tcl.ocean.instructions	on-TV manual
+P	com.tcl.overseasappshow	promotes preloaded apps
+P	com.tcl.partnercustomizer	promo rows on stock home
+P	com.tcl.partnercustomizer.resource	32S6500S unit only
+P	com.tcl.playskill	"tips" promo app
+P	com.tcl.profilemanager	audience / profile reporting
+P	com.tcl.pvr.pvrplayer	
+P	com.tcl.qiyiguo	iQIYI content entry
+P	com.tcl.recognize.service	screen recognition; silent-install channel
+P	com.tcl.repairguide	repair guide
+P	com.tcl.samba	SMB file-sharing server
+P	com.tcl.smartalexa	Alexa bridge
+P	com.tcl.smartlink.core	bundles a silent app installer
+P	com.tcl.sticker	
+P	com.tcl.suspension	private-listening feature; not used
+P	com.tcl.t_solo	TCL solo app
+P	com.tcl.tclmusic	music
+P	com.tcl.tliveplay	live TV content entry
+P	com.tcl.tshop	TV shopping mall
+P	com.tcl.ttvs	TCL identifier/awareness services
+P	com.tcl.tv.plus	TCL TV+ content app
+P	com.tcl.tv.tclchannel	TCL Channel, bundles Google Mobile Ads
+P	com.tcl.tv.tclhome_master	TCL's alternate home, StartUpActivity
+P	com.tcl.tv.tclhome_passive	pushes TCL content at boot
+P	com.tcl.tvhealthcheck	diagnostics uploader
+P	com.tcl.tvsmartalbum	smart photo album
+P	com.tcl.tvweishi	"cleaner" widget
+P	com.tcl.ui_mediaCenter	USB media player
+P	com.tcl.usagestats	usage statistics
+P	com.tcl.useragreement	user-agreement popup
+P	com.tcl.usercenter	TCL account center
+P	com.tcl.versionUpdateApp	firmware updater
+P	com.tcl.videocall	video calls
+P	com.tcl.videoplayer	
+P	com.tcl.vod	TCL VOD entry
+P	com.tcl.walleve	iFlytek voice engine, ~230 MB resident
+P	com.tcl.waterfall.overseas	TCL video portal
+P	com.tcl.waterfall.resource	waterfall content feed (home wall tiles)
+P	com.tcl.weixin	WeChat on TV
+P	com.tcl.wholenetsearch	global search
+P	com.tcl.xian.StartandroidService	TCL start-up service
+P	com.teamsmart.videomanager.tv	Smart IPTV
+P	com.teamviewer.quicksupport.market	
+P	com.ted.android.tv	TED
+P	com.tencent.qqlivei18n	WeTV, not used
+P	com.tencent.qqmusictv	QQ Music TV preload
+P	com.tianci.ad	boot ad (persist.sys.ad.startboot)
+P	com.tianci.appstore	Coocaa app store
+P	com.tianci.autoinstaller	silently installs promoted apps
+P	com.tianci.de	Tianci DE advertising engine
+P	com.tianci.family.photograph	Family photo album
+P	com.tianci.ipc	Tianci IPC helper
+P	com.tianci.localmedia	"Media" tile: plays files from a USB drive
+P	com.tianci.movieplatform	Tianci video platform
+P	com.tianci.push	push service with Sensors Data analytics
+P	com.tianci.user	Account management
+P	com.tiktok.tv	TikTok
+P	com.tivo.sageservice	TiVo service, no use outside the US
+P	com.tm.replica	"Replica" iPhone screen mirroring
+P	com.toofifi.lineserver	
+P	com.tpv.app.recommendation	TPV recommendation rows
+P	com.tpv.asc.aiot	智能连接 / smart home hub; system/app/smarthome
+P	com.tpv.asc.taadserver	TPV ad and telemetry server; BOOT_COMPLETED + INTERNET + WRITE_SECURE_SETTINGS
+P	com.tpv.asc.videocall.cn	视频通话 / video call; system/app/VideoCall
+P	com.tpv.nftgallery	"NFT Collection" art gallery app
+P	com.tpv.xmic.ots.cms.client	TPV "CMS client" 0.6.04_ad: INTERNET, boot receiver, channel/EPG write
+P	com.tubitv	
+P	com.tubitv.ott	Tubi
+P	com.twentyfouri.tvbridge.rte	
+P	com.uei.quicksetsdk.sony	QuickSet remote setup SDK
+P	com.univision.android	
+P	com.utsmta.app	factory test triggered by USB
+P	com.valvesoftware.steamlink	Steam Link
+P	com.vectorunit.purple.googleplay	
+P	com.verizon.tv.ams	Verizon app/screen/power event recorder + Crashlytics
+P	com.verizon.tv.launcher	Verizon home with sponsored Trending/Store tabs; also hosts the remote pairing screen
+P	com.vestel.smartcenter	no icon, no UI, 75 MB resident: holds GET_TASKS
+P	com.vestel.smartlogger	Vestel logging service
+P	com.vestel.tv.speedup	"speed up" cleaner
+P	com.vestel.vestelreporter	Vestel analytics/telemetry uploader
+P	com.vewd.core.browser	Vewd web browser
+P	com.vewd.core.integration.dia	Vewd (Opera TV) web app store
+P	com.vewd.core.service	Vewd core service
+P	com.vgtrk.smotrim	Smotrim
+P	com.viacom18.tv.voot	Voot streaming preload
+P	com.viaplay.android	Viaplay
+P	com.vidaa.oemtabcontentprovider	feeds the VIDAA content tab
+P	com.vimeo.android.videoapp	
+P	com.vision.aibook	AI picture book
+P	com.vk.tv	
+P	com.vodafone.vodafoneplay	Vodafone Play
+P	com.vt.alexa	Alexa built-in (Google Assistant kept)
+P	com.vt.ambiencephoto	
+P	com.vt.factory	
+P	com.vt.fte	first-time-experience walkthrough, setup only
+P	com.vt.hishow	"Family Moment" screensaver and photo content
+P	com.vt.roomcalibration	room audio calibration prompt (RoomCalibration)
+P	com.vt.storemode	shop demo mode
+P	com.vt.tv.b2b	
+P	com.vt.tv.calmanconnector	Calman professional calibration connector
+P	com.vt.tv.dlna	DLNA renderer
+P	com.vt.tv.evservice	viewing-data (ACR) service
+P	com.vt.tv.interactive	
+P	com.vt.tv.mediacenter	Media Center: USB and DLNA file player
+P	com.vt.tv.mobiledeviceconnectiontips	Miracast screen mirroring (codePath Miracast); Chromecast and AirPlay kept
+P	com.vt.tv.protector	"DeviceAssistant" cleaner: CACHE_CLEAN, TURBO_MODE, SPACE_PROTECTION
+P	com.vt.tv.singlelisten	Vu "My Music"
+P	com.vt.tv.smartsense.ui	Smartsense companion UI
+P	com.vt.tv.usbota	
+P	com.wasu.wasutvcs	华数TV, preloaded
+P	com.waxrain.airplaydmr_OW	AirPlay / DLNA receiver (Chromecast built-in stays)
+P	com.wbd.hbomax	
+P	com.wbd.stream	Max, off by choice
+P	com.whaletv.aivoice	AI voice assistant
+P	com.whaletv.launcher	Original Whale TV launcher
+P	com.whaletv.logger	WhaleLogger
+P	com.whaletv.web.app_runtime	Web app runtime
+P	com.witsoftware.ir.vodafonetv	Vodafone TV; runs headless, no icon
+P	com.wrcplus.release	
+P	com.xformgames.gokartgoair	
+P	com.xgimi.atmosphere	XGIMI animated screensaver / ambient scenes
+P	com.xgimi.atvwifiverify	factory Wi-Fi verification
+P	com.xgimi.bugreportsender	XGIMI bug report uploader
+P	com.xgimi.burnin	factory burn-in test, runs on boot
+P	com.xgimi.datareporter	XGIMI usage reporting
+P	com.xgimi.doubanfm	XGIMI music app, speaker-mode screen
+P	com.xgimi.filemanager	file manager, DLNA/Samba servers, Baidu bridge
+P	com.xgimi.gimiplayer	local video/photo player
+P	com.xgimi.minitvfactory	factory menu, file transfer and burn-in services
+P	com.xgimi.ota.accessories	firmware updates for remote, speaker, curtain
+P	com.xgimi.screensaver	XGIMI Atmosphere screensaver / ambient scenes
+P	com.xgimi.upgrade	XGIMI firmware updater; re-enable to receive updates
+P	com.xiaomi.account	Mi account; needed only for Xiaomi's paid content
+P	com.xiaomi.account.auth	
+P	com.xiaomi.aitranslate	AI subtitle translation, ~117 MB resident
+P	com.xiaomi.amazon.alexa	Alexa bridge
+P	com.xiaomi.android.TV.audio	audio debug tool
+P	com.xiaomi.android.tvsetup.partnercustomizer	partner customisation that seeds partner apps at setup
+P	com.xiaomi.eetv.litehome	a second home screen ("办公模式" office mode)
+P	com.xiaomi.floatingframe	floating promo overlay service
+P	com.xiaomi.gamecenter.sdk.service.mibox	game centre SDK
+P	com.xiaomi.mi_connect_service	Mi Connect phone link
+P	com.xiaomi.mibox.lockscreen	child lock screen
+P	com.xiaomi.mico.mqtt.service.application.tv	Xiao AI speaker link
+P	com.xiaomi.mimusic2	Mi Music
+P	com.xiaomi.miplay	MiPlay, Xiaomi phone casting
+P	com.xiaomi.mitv.appstore	
+P	com.xiaomi.mitv.calendar	calendar
+P	com.xiaomi.mitv.csi	satisfaction survey and privacy prompt
+P	com.xiaomi.mitv.debug	DebugService: log collection
+P	com.xiaomi.mitv.handbook	user handbook
+P	com.xiaomi.mitv.health	MiHealth
+P	com.xiaomi.mitv.healthdiagnosis	TV self-diagnosis
+P	com.xiaomi.mitv.hyper.screensaver	HyperOS screensaver Activity; see device doc
+P	com.xiaomi.mitv.karaoke.service	karaoke
+P	com.xiaomi.mitv.legal.webview	terms and privacy viewer
+P	com.xiaomi.mitv.light	light-effect app ("Symphony of Shadows")
+P	com.xiaomi.mitv.manualhelp	on-screen user manual
+P	com.xiaomi.mitv.mediaexplorer	USB media player
+P	com.xiaomi.mitv.pay	
+P	com.xiaomi.mitv.payment	
+P	com.xiaomi.mitv.remotecontroller.service	
+P	com.xiaomi.mitv.shop	Xiaomi store
+P	com.xiaomi.mitv.smartpanel	smart-home panel
+P	com.xiaomi.mitv.smartshare	Miracast + MiPlay receiver
+P	com.xiaomi.mitv.tvmanager	"TV Manager" cleaner
+P	com.xiaomi.mitv.tvpush.tvpushservice	push ads/notifications
+P	com.xiaomi.mitv.tvvideocall	MiTime video calls
+P	com.xiaomi.mitv.updateservice	re-enable to check for firmware updates
+P	com.xiaomi.mitv.upgrade	firmware updates: re-enable to check for one
+P	com.xiaomi.screenrecorder	screen recorder
+P	com.xiaomi.setupwizard	first-run setup only; does not claim HOME here
+P	com.xiaomi.smarthome.tv	Mi Home on the TV
+P	com.xiaomi.statistic	statistics upload
+P	com.xiaomi.tv.gallery	Mi photo album
+P	com.xiaomi.tvqs	quality/performance reporting
+P	com.xiaomi.tvqs.overseas	"TV Quality Service" feedback
+P	com.xiaomi.tvqs.overseas.y24	Xiaomi quality-stats uploader
+P	com.xiaomi.tweather	weather provider; also feeds the Hyper screensaver
+P	com.xiaomi.voicecontrol	Xiao Ai voice control
+P	com.xiaomi.wakeupservice	voice wake-up
+P	com.xiaomi.wfdsinkhelperservice	Miracast sink
+P	com.xiaomitv.sonyliv	old SonyLIV 3.6 build; the Play Store com.sonyliv is kept
+P	com.xiaomo.tv.milegal	legal notices app
+P	com.xm.webcontent	Xiaomi web promos
+P	com.yablio.sendfilestotv	Send Files to TV
+P	com.yandex.browser.tv	Yandex Browser
+P	com.yeelink.yeelightflow.hisense.overseas	Yeelight smart-light app
+P	com.yle.webtv	Yle Areena
+P	com.yodo1.crossyroad	Crossy Road
+P	com.youview.dtv.bbc	
+P	com.youview.poa	YouView (UK); unused on this EU unit
+P	com.youview.tv.servicehost	
+P	com.yupptv.androidtv	
+P	com.yupptv.firetv	
+P	com.yupptv.scope.tvapp	YuppTV
+P	com.zdf.android.mediathek	ZDF Mediathek (preinstalled for Germany)
+P	com.zeasn.deviceportal.asdprovider.certified	Device portal
+P	com.zeasn.deviceportal.asdprovider.skyworth_hisi352	ad/portal service for the Whale launcher
+P	com.zeasn.deviceportal.asdprovider.toptech	Zeasn device portal service, starts at boot
+P	com.zeasn.deviceportal.asdprovider.xym_hisi351	device portal/OTA (ASDMainService -> smarttv.zeasn.tv)
+P	com.zeasn.hotelmodelservice	Hotel mode (not needed for home use)
+P	com.zeasn.rca.toptech	Zeasn launcher with promo rows
+P	com.zeasn.services.general	Zeasn weather, search and "weekly" feed
+P	com.zeasn.tokenapp	Token management
+P	com.zeasn.tv.cast	Casting bloat (not the system cast)
+P	com.zeasn.whalelive	Whale Live channels, a /data app
+P	com.zeasn.whaleos.settings	Whale OS settings overlay
+P	com.zeasn.whaleservice	Core Whale OS service
+P	com.zeasn.whaletrackservice	Tracking/telemetry service
+P	com.zee5.amazon	
+P	com.zee5.xiaomiTV	
+P	com.zhixin.atvchannel	channel app, found installed as a user app (~200 MB with its data)
+P	com.zhixin.logservice.nebula	Nebula log collector/uploader (UPLOAD_LOG, runs at boot)
+P	com.zhixin.nebularetailmode	Nebula retail demo mode (boot receiver)
+P	de.benzac.msx	
+P	de.prosiebensat1digital.seventv	Joyn / 7TV
+P	de.rtli.tvnow	RTL+ (preinstalled for Germany)
+P	de.sky.online	
+P	deezer.android.tv	
+P	dw.com.androidtv.live	DW
+P	fi.mtv.svod	old MTV app (v1.0.56, last updated 2024-01); MTV Katsomo is fi.mtvkatsomo
+P	fr.francetv.pluzz	france.tv
+P	fr.francetv.zouzous	Okoo (france.tv kids)
+P	fr.free.aktu	Free Aktu news
+P	fr.freebox.disneypluslauncher	Free's Disney+ shortcut
+P	fr.freebox.fbxstats	Free usage statistics (system uid, boot receiver)
+P	fr.m6.m6replay.free	M6+
+P	fr.tf1.mytf1.free	TF1+
+P	fr.tfou.max	TFOU Max (TF1 kids)
+P	fusion.android.tv.demo	retail display
+P	id.visionplus.android.atv	Vision+, not used
+P	in.startv.hotstar	
+P	in.startv.hotstar.dplus.tv	Disney+ Hotstar, not used
+P	io.mimi.sdk.service	"MimiService", its audio service; nothing bound it
+P	io.mimi.tvapp	Mimi hearing-personalised sound
+P	io.tiv.dvtv.tv	
+P	it.hon.service	Haier hOn IoT service
+P	it.mediaset.infinitytv	
+P	it.radioplayer.android	
+P	jp.co.rarity.tvweb	
+P	jp.co.sharp.av.android.analyticsservice	Sharp usage analytics
+P	jp.co.sharp.av.android.aquoscity	AQUOS City content portal
+P	jp.co.sharp.av.android.chranking	AQUOS 番組ランキング content service
+P	jp.co.sharp.av.android.cocoroguide	COCORO ID account / guide
+P	jp.co.sharp.av.android.cocorovision	COCORO VISION AI recommendations (Firebase, screen/key event reports)
+P	jp.co.sharp.av.android.dlna.homenetwork	DLNA home-network browser (recorder/NAS playback)
+P	jp.co.sharp.av.android.living_camera_app	living-room camera app
+P	jp.co.sharp.av.android.sharpcocoroalbum.renderasia	COCORO Album render service (album app already off)
+P	jp.co.sharp.av.android.storedemoapplication	retail store demo
+P	jp.co.sharp.av.android.tvremote	AQUOS phone-remote companion (Firebase messaging)
+P	jp.or.nhk.nhkworld.tv	
+P	jp.paravi.androidtv	Paravi
+P	jp.unext.cocorovideo	U-NEXT for COCORO VIDEO (the regular U-NEXT app stays)
+P	ktc.factorymenu.ui	
+P	limehd.ru.ctv	
+P	limehd.ru.ctvshka	
+P	limehd.ru.lise	
+P	limehd.ru.lite	
+P	map.finder	
+P	mediatek.factorymenu.ui	factory menu: disabled, never launched
+P	mitv.service	MiTV service framework for the rows removed above
+P	mobi.zona	
+P	net.aljazeera.english	
+P	net.fetnet.fetvod.tv	friDay 影音 (base /system/product/app/friDayAPP); the launcher's poster carousel advertises it
+P	net.froemling.bombsquad	Bombsquad
+P	net.hexage.ritual	
+P	net.megogo.tv	Megogo
+P	net.oneplus.odm	OnePlus device manager (analytics)
+P	net.oneplus.odm.provider	its data provider
+P	net.oneplus.weather	Weather
+P	net.vidaatv.hisense.android.tv	VIDAA app preload
+P	oneplus.smarthome	OnePlus smart home control
+P	org.chromium.webview_shell	WebView test shell
+P	org.droidtv.amazonalexa	Alexa bridge
+P	org.droidtv.android.fitness	Fitness Buddy
+P	org.droidtv.astrahdplus	HD+ (German satellite operator) info pages
+P	org.droidtv.camera.cn	相机 / camera and remote viewing; system/app/AiCamera
+P	org.droidtv.candeebug	"DAC" analytics uploader
+P	org.droidtv.consentcmpapp	TP Vision ad-consent (CMP) screen
+P	org.droidtv.control4UcService	"UcService"
+P	org.droidtv.control4adapterservice	"UcAdaptor"
+P	org.droidtv.control4app	Control4 smart-home integration (four packages)
+P	org.droidtv.control4sddp	"SddpService", Control4 discovery
+P	org.droidtv.customautologservice	TP Vision log collector
+P	org.droidtv.demome	retail demo mode
+P	org.droidtv.dlna	DLNA/UPnP server and renderer
+P	org.droidtv.dropboxprovider	Dropbox source in Media
+P	org.droidtv.gel	metrics collector
+P	org.droidtv.hbbtvopapp	HbbTV for broadcast TV
+P	org.droidtv.ipcontrol	LAN control of volume, audio output, Ambilight on/off and ShopMode. NOTE: this is NOT the JointS
+P	org.droidtv.m7opapp	M7 satellite operator promo; keep if you use one of those operators
+P	org.droidtv.matter	"MatterTV", Matter smart-home bridge
+P	org.droidtv.nettv.market	app storefront
+P	org.droidtv.nettv_launcherapp	NetTV app launcher entry
+P	org.droidtv.nettvapp1814	ARTE
+P	org.droidtv.nettvapp1984	Dailymotion
+P	org.droidtv.nettvapp20004410	Couchplay Games
+P	org.droidtv.nettvapp20004412	Blockbuster Nordic
+P	org.droidtv.nettvapp3073	Cinetrailer
+P	org.droidtv.nettvapp3463	Videociety
+P	org.droidtv.nettvapp4546	MEGOGO
+P	org.droidtv.nettvapp4633	alacarta RTVE
+P	org.droidtv.nettvapp4649	SF Anytime
+P	org.droidtv.nettvapp4655	Deezer
+P	org.droidtv.nettvapp4771	Divan.TV
+P	org.droidtv.nettvapp4932	Free Games by PlayWorks
+P	org.droidtv.nettvapp5225	Filmbox Live
+P	org.droidtv.nettvapp5245	TV SpieleCenter
+P	org.droidtv.nettvapp5251	Min Bio
+P	org.droidtv.nettvapp5326	Toon Goggles
+P	org.droidtv.nettvapp5512	Fishing TV
+P	org.droidtv.nettvapp5527	Flix Premiere
+P	org.droidtv.nettvapps	"NetTvApps" manager
+P	org.droidtv.nettvrecommender	"Top Picks" row
+P	org.droidtv.nettvregistration	Philips account registration for NetTV
+P	org.droidtv.oemtabprovider	"Philips" tab of the Google TV home screen (promos), INTERNET
+P	org.droidtv.recommendation	its headless backend
+P	org.droidtv.sticker	e-sticker and shop banners
+P	org.droidtv.tv.frameworklogger	reboot reasons handed to the Philips logger
+P	org.droidtv.usagelogger	usage and panel telemetry
+P	org.liskovsoft.androidtv.rukeyboard	Russian soft keyboard, not used
+P	org.mozilla.tv.firefox	
+P	org.obs.mhegservice	MHEG-5, UK/Irish DTV
+P	org.pbskids.video	
+P	org.videolan.vlc	VLC (vendor build); USB media still plays in com.cvte.tv.media
+P	paskov.biz.happyfruits	
+P	pl.tvn.player.tv	player.pl
+P	ro.pontes.forinaline	
+P	rocks.funkykarts	
+P	ru.ivi.client	Ivi
+P	ru.more.play	Okko; re-installed and re-enabled by Sber at boot
+P	ru.mts.mtstv	KION
+P	ru.sberdevices.bugreporter	StarBugReporter
+P	ru.sberdevices.gamepad.service	gamepad service stub
+P	ru.sberdevices.huaweicast	Huawei Cast Plus
+P	ru.sberdevices.music	Zvuk music; its ~100 MB update stays in /data while disabled
+P	ru.sberdevices.openbeta	beta programme
+P	ru.sberdevices.parentcontrol	parental control
+P	ru.sberdevices.rcfupdater	remote control firmware updater; the paired remote keeps working
+P	ru.sberdevices.sberplay	SberPlay games
+P	ru.sberdevices.smarthome.promo	smart home promo
+P	ru.sberdevices.starbrowser	Salute browser
+P	ru.sberdevices.starcleaner	StarCleaner, the "Очистка памяти" screen
+P	ru.sberdevices.starkidsroom.prod	kids room; installed itself during the session
+P	ru.sberdevices.starlauncher	
+P	ru.sberdevices.starlivetv	StarLiveTv, Sber's online channels
+P	ru.sberdevices.starmarket	Sber app catalogue; re-enable to install apps or apps.sber.ru/my APKs from it
+P	ru.sberdevices.starprofile	user profiles
+P	ru.sberdevices.starscreensaver	~220 MB of cached artwork
+P	ru.sberdevices.startube	Sber's own "YouTube" wrapper; installed itself after a reboot
+P	ru.sberdevices.subscriptions	SberPrime subscriptions
+P	ru.sberdevices.survey	surveys
+P	ru.sberdevices.tv	"Настройка провайдеров", TV provider setup; HDMI unaffected; re-enabled at boot
+P	ru.sberdevices.videos	"Видео" catalogue
+P	ru.tv1.android.tv	Channel One
+P	ru.vk.store.tv	
+P	screnmirroring.com	Screen mirroring (Miracast)
+P	tpv.factorymenu.ui	
+P	tunein.player	TuneIn
+P	tv.airtel.xstream.tvapp	Airtel Xstream
+P	tv.alphonso.alphonso_eula	Alphonso ad tracking, reads app usage stats
+P	tv.anoki.acr.anokiacroptin	automatic content recognition
+P	tv.anoki.acr.controller	Anoki automatic content recognition
+P	tv.arte.plus7	
+P	tv.fourgtv.video	四季線上 4gTV (base /system/product/app/4gTVshow)
+P	tv.fun.appstore	app store; INSTALL_PACKAGES + DELETE_PACKAGES
+P	tv.fun.bugreporter	crash and feedback reporting; BOOT_COMPLETED x2 + INTERNET
+P	tv.fun.master	BestV master service
+P	tv.fun.ottsecurity	BestV security module; SYSTEM_ALERT_WINDOW + BOOT_COMPLETED
+P	tv.fun.sdkmanager	SDK manager, which installed most of the preloaded content apps
+P	tv.inscape.tvclient.inscapeacr	"Inscape" ACR client: identifies what is on screen, HDMI included
+P	tv.lfstrm.smotreshka_stb	Smotreshka
+P	tv.mopa.ginga	Ginga, Brazilian DTV
+P	tv.newtv.loginservice	NewTV login service
+P	tv.okko.androidtv	
+P	tv.pluto.android	Pluto TV
+P	tv.sabcplus.vod	
+P	tv.samba.ssm	Samba TV (ACR viewing data)
+P	tv.samba.ssm.ui	Samba TV opt-in / privacy screens
+P	tv.sweet.tvplayer	Sweet TV (Ukrainian IPTV)
+P	tv.twitch.android.app	Twitch
+P	tv.wuaki.apptv	Rakuten TV / Wuaki
+P	uk.co.powgames.gamecondiag	
+P	umc.com.emanual	on-screen manual
+P	uz.allplay.apptv	Allplay
+P	uz.i_tv.player	i-TV
+P	video.laminar.tv.chaupal.android	Chaupal
+P	zeasn.open.technical.tv.store	Zeasn app store; Google Play stays
+P	zeasn.open.technical.tv.store.stellamore.tv	"App Store" home tile - ships Google Ads (doubleclick)
+T	acer-ar55ar2851udpro	Acer	Acer AR55AR2851UDPRO 55" (SCBC R4, Realtek rtd2851m), India	Android TV 14	286,472,267,214,250,233,288,26,502,281,282,726,294,236,235,296,728,285,486,485,227,481,506,508,360,292,504,727
+T	aipro2k	AiPro2K	AiPro2K (Expressluck, dongnae; Changhong AI PONT family)	Android TV 14	1467,214,250,233,472,267,485,675,490,486,1335,676,508,463,492,493,464
+T	aiwa-ai-pont-sa	AIWA	AIWA AI PONT SA (Changhong, osaka, ISDB86AW)	Google TV 14	1467,463,485,267,472,603,598,604,602,601,486,508,490,476,458,493
+T	alwtniet-hy320-mini	Alwtniet	Alwtniet HY320 Mini projector (device adt3, Askey; Allwinner/HTC firmware), 1 GB, 720p	Android 11	609,608,614,612,905,909,908,615
+T	amazon-fire-tv-aftdec012e	Amazon Fire TV	Amazon Fire TV, AFTDEC012E (ginza), Android 11	Android 11 / Fire OS	155,171,175,140,141,210,146,145,112,162,170,127,90,91,139
+T	amazon-fire-tv-afteu014	Amazon Fire TV	Amazon Fire TV smart TV (AFTEU014, greta, MediaTek m7322), Germany	Fire OS 7.6.8.5 / Android 9	96,112,94,176,132,148,209,131,103,178,165,193,196,162,170,90,91,187,166,127,130,137,139,85,197,81,79,200,160,144,97,195,180,254,216
+T	amazon-fire-tv-afttiff43	Amazon Fire TV	Amazon Fire TV 4K smart TV, 50" and 75" Omni Series (AFTTIFF43, brandenburg)	Fire OS 7.7.1.4 / 7.7.1.7, Android 9	171,182,140,141,210,146,145,112,129,158,175,155,156,162,170,90,91,187,127,137,139,166,172,173,85,181,124,131,134,178,128,96,94,176,209,165,193,196,254,216
+T	amazon-fire-tv-stick-4k-2018	Amazon Fire TV	Amazon Fire TV Stick 4K, 1st gen 2018 (AFTMM, mantis)	Fire OS 6.7.1.1 / Android 7.1	96,135,182,210,146,112,94,176,209,131,158,129,128,178,103,155,156,186,123,132,127,130,137,166,90,91,97,195,626,170,162,201,202,200,203,205,179,144,172,173,79,81,76,70,317,427,443,445,446,524,617,742,199,809,1172,1175,1481,152,148,149,165,193,196
+T	amazon-fire-tv-stick-4k-2023	Amazon Fire TV	Amazon Fire TV Stick 4K, 2nd gen 2023 (AFTKM, karat), Brazil	Fire OS 8.1.8.5 / Android 11	96,140,141,210,146,145,112,94,176,108,132,148,209,171,126,131,158,129,134,149,178,155,156,128,186,123,165,193,196,177,127,90,91,97,195,166,137,170,162,204,179,144,181,172,173,79,81,76,122,160,85,201,202,75,153,157,188
+T	amazon-fire-tv-stick-4k-max-2021	Amazon Fire TV	Amazon Fire TV Stick 4K Max, 1st gen 2021 (AFTKA, kara), Colombia	Fire OS 7.7.1.3 / Android 9	96,182,210,146,145,112,94,176,132,148,209,171,131,158,129,149,178,155,156,128,186,123,127,165,193,196,166,90,91,170
+T	amazon-fire-tv-stick-lite-2020	Amazon Fire TV	Amazon Fire TV Stick Lite, 1st gen 2020 (AFTSS, sheldon)	Fire OS 7.7.1.7 / Android 9	96,140,141,182,210,146,145,112,94,176,132,148,209,171,131,158,129,134,149,178,155,156,128,186,123,127,165,193,196,166,90,91,97,195,170,162,139,203,179,144,188,172,173,79,81,76,85,201,202,200,75
+T	anker-nebula-d2140	Anker Nebula	Anker Nebula Cosmos projector D2140 (D2140-Cosmos, SDMC/Amlogic, 2 GB), Vietnam	Android TV 9	472,496,480,27,485,486,1072,1317,466,481,492,490,491,787,501,502
+T	anker-nebula-d2426	Anker Nebula	Anker Nebula projector D2426 (D2426_CapsuleIIIPro, baekdu, SDMC/MediaTek m7632, 1.7 GB), Brazil	Android TV 14	1318,472,267,214,233,250,326,27,485,1335,466,476,486,481,501,502,675
+T	anker-nebula-mars-3-air	Anker Nebula	Anker Nebula Mars 3 Air projector D2325 (Nebula_Mars_2_V2, taihang, MediaTek m7332), Portugal	Google TV 14	472,267,214,233,250,485,1335,1319,1215,1044,1217,504,493,464,675
+T	aqua-matrixtv-ee-50	AQUA	AQUA MatrixTV EE 50" 4K (Haier, AQ9676EU, omonia, MediaTek), Indonesia	Google TV 14	521,1342,512,519,514,516,515,472,1467,689,690,486,83,1338,1336,1149,276,517,481,493
+T	artel-cvte-mt5863	Artel	Artel smart TV (CVTE TP.MT5510S.PB782, cvt_mt5863_eu, SMART_TV), Uzbekistan	Android 7.0	754,1372,1490,1491,0,436,437,481,1054,505
+T	asus-m1g	ASUS	ASUS M1G Google TV (MOKA, dahu, Realtek RTD2851F), US	Android TV 11	472,829,72,831,837,631,522,830,843,476,463,493,464
+T	beko-b43b880b	Beko	Beko B43B880B (Arçelik, sinchon, MediaTek), Turkey	Android TV 11	1468,326,308,472,485,9,733,490,484,459,254,504,486,481,476,501,502,466
+T	benq-e55-735	BenQ	BenQ E55-735 (Changhong AI PONT, DVB96BQ)	Google TV 14	603,598,1467,504,463,486,83,1057,508,493,464
+T	benq-e55-750	BenQ	BenQ E55-750 (Changhong AI PONT, DVB96BQ)	Google TV (Android 11)	603,598,504,463,83,508,493,464
+T	benq-e55-760	BenQ	BenQ E55-760 (Changhong AI PONT, GTVU64BQ, board alimos)	Google TV 14	603,598,1467,1478,1428,504,463,486,508,451,493
+T	benq-gv32	BenQ	BenQ GV32 portable projector (SDMC, BenQ_GV01, himalaya, MediaTek m7332)	Google TV 14	214,472,267,485,733,486,631,493
+T	benq-qs01	BenQ	BenQ QS01 Android TV dongle for BenQ projectors (Inspur, Amlogic S905Y2, 2 GB)	Android TV 12	4,309,502,466,630,426,472,486,508
+T	bgh-smart-tv-android14	BGH	BGH Smart TV (reported model; UKNV.260821.001)	Android TV 14	1335,334,472,502,895,476,501
+T	byintek-t5-max	BYINTEK	BYINTEK T5 Max projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Brazil	Google TV 14	472,267,789,854,214,250,233,788,855,212,254,236,235,221,230,237,490,486
+T	byintek-u4	BYINTEK	BYINTEK Love U4 projector, 1080P (Skyworth RG_HS352, HiSilicon Hi3751V350, 1 GB), Brazil	Android 9	1303,1493,59,1461,485,469,263,491,460,269,262,1164,731,472,216
+T	caxium-58-realtek-rtk2851p	Caxium	Caxium 58" 147 cm UHD Smart TV (Realtek RTD285O, RTK2851P, TopTech + Zeasn), Colombia	Android TV 9	1308,24,1304,254,88,403,1045,432,476
+T	cecotec-shandao	Cecotec	Cecotec VQU10065S 65" QLED (Vestel-built, shandao, MediaTek), Spain	Android TV 14	1184,1182,1183,1181,214,250,233,485,472,267,38,508,504,486,476,1335,688,900,466,502,693,236,235,242,230,225,226,490,492,261,260
+T	challenger-32t22bt	Challenger	Challenger 32T22 BT (cvt_mt5863_col, board TP.MT5510.PB781, MediaTek MT5659, 1 GB RAM), Colombia	Android 7.0	56,374,377,365,1059,1118,392,375,55,58,1058,360,390,676,295,385,387,419,240,218,380
+T	chiq-ai-pont	CHiQ	CHiQ AI PONT (DVB93CQ)	Android TV 11	1468,326,593,502,22,603,598,604,472,486,508,504,466,490,476,458,602,601,594
+T	chiq-gtvu65	CHiQ	CHiQ AI PONT (Changhong GTVU65, dangni, MediaTek mt5867)	Google TV 14	14,472,267,214,603,598,254,486,481,635,493,464,675
+T	compac-atv-r2	Compac	Compac ATV R2 (SCBC R2, Realtek RTD285O)	Android TV 9	286,1187,472,496,279,281,502,480,26,280,459,296,254,289,293,458
+T	coocaa-k3-pro-90p3d-max	Skyworth	Skyworth Coocaa K3 Pro 90P3D Max (8R145_P3DM, Realtek RTD2885N), China market	Android 11 (Coocaa OS)	1151,864,351,1159,414,357,1153,350,335,338,333,352,342,341,1155,344,354,355,343,340,346,337,637
+T	dcolor-gd2	Dcolor	Dcolor GD2 (YHT)	Google TV 14 (SDK 34)	214,233,250,472,267,485,476,492,481,458,486,508,490,463,227,235,236,215,241,262,269,256,257,258,221,230,240,242,252,254,259,260,261,265,225,226,32,464,493
+T	dialog-viu-sei103dl	Dialog	Dialog ViU (SEI Robotics SEI103DL, Amlogic, NES middleware), Sri Lanka	Android TV 9	751,750,472,496,749,28,502,480,1176,264,508,504,486,220,234,399
+T	dyon-2k-android-tv	DYON	DYON 2K Android TV (MTC, komagome, MediaTek m5621), Germany	Android TV 11	1468,5,478,502,472,254,326,508,504,486,729,1301,1322,476,498,466
+T	eko-2k-google-tv-tennoji	EKO	EKO 2K Google TV (MTC-built, tennoji, MediaTek mt5867 / T56)	Google TV 14	1467,214,472,267,485,733,486,490,504,676,476,754,83,508,493,463
+T	eko-4k-bangbae	EKO	EKO 4K Android TV (bangbae, MTC, MediaTek)	Android TV 11	1468,326,472,485,502,478,733,686,476,466,486,504,508,256,490,254
+T	epson-ls800	Epson	Epson LS800 laser projector (Askey HA90 module, sti6202d101, Amlogic)	Android TV 14	472,267,11,214,254,486,631,1481,423
+T	ffalcon-65s585c-pro	FFalcon	FFalcon (雷鸟) 鹤6 PRO 65S585C Pro (China, tcl_mt5879_cn, MediaTek MT9653)	Android TV 11	1071,1110,1145,1098,1113,1065,1068,1073,1144,1109,1114,1134,34,1086,1087,1136,1061,901,1135,1140,1077,1130,1143,1137
+T	ffalcon-r34a0-cn	FFalcon	FFalcon (雷鸟) r34a0, China (V8-A920T01-LF1V147, Amlogic T920), 1 GB	Android 5.1.1	1071,1073,266,1070,1133,1129,1145,1139,1142,1123,1090,1086,821,1150,1143,1072,621,622,624,625,1140,1136
+T	formovie-laser-4k-hanlla	Formovie	Formovie Laser 4K projector / Formovie Theater (hanlla, MediaTek T31 / m7632, 1.8 GB)	Android TV 14	472,267,485,12,13,502,466
+T	formovie-mprojm05	Formovie	Formovie / Fengmi projector MiProjM05 (eva, Amlogic)	Android TV 9	472,496,40,459,480,502,466,57,428,318,1148,763,83,508,486,504,220,254,435,501
+T	freebox-player-pop	Freebox	Freebox Player POP (Free, fbx8am, Amlogic), IPTV/DVB-T box	Android TV 10	1331,472,496,411,502,28,747,362,1176,220,254,476,1333,1332,1327,506,508,314,403,1330,761,1430,1329,1328,1334,504,486,1072
+T	gadnic-proj100w	Gadnic	Gadnic PROJ100W projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic HP46B), Argentina	Google TV 14	472,267,789,214,250,233,788,855,254,236,235,221,230,237,490,486,476,481,464,493
+T	google-chromecast-gtv-4k	Google	Google Chromecast with Google TV 4K (sabrina)	Google TV 14	472,267,499,465,471,483,455,470,486,504,254,481,463,466,493
+T	google-chromecast-gtv-hd	Google	Google Chromecast with Google TV HD (boreal)	Google TV 14	472,267,499,471,483,455,470,14,486,504,254,481,463,466,493
+T	google-tv-streamer-4k-kirkwood	Google	Google TV Streamer 4K (kirkwood, GZRNL)	Google TV 14	472,267,499,471,483,455,470,486,504,481,493
+T	grundig-50gfu7850b	Grundig	Grundig 50 GFU 7850 B 50" (Arçelik, CO3Plus, sinchon, MediaTek), Turkey	Android TV 11	1468,326,472,485,9,733,490,484,254,300,299,256,257,258,269,260,486,508,492,476,478,501,502,466
+T	grundig-50vlx22ldlbv	Grundig	Grundig 50VLX22LDLBV (Arçelik, CO3Plus, sinchon, MediaTek), Netherlands	Android TV 11	472,485,9,733,490,484,254,754,508,476,498,501,502,466
+T	grundig-kunyang	Grundig	Grundig Android UHD TV (Arçelik, GxGrNM, kunyang, MediaTek), Turkey	Android TV 14	472,267,485,10,214,250,233,511,297,301,733,490,484,507,504,486,476,495,633,846,298,501,502,466
+T	haier-android-tv-dvb2k	Haier	Haier Android TV DVB2K (broadway, HaierATVT56DVB; also sold as the CANDY Android TV DVB2K, CANDYATVT56)	Android TV 11	1468,1335,521,520,518,512,515,519,369,502,472,485,675,15
+T	haier-h32s80efx	Haier	Haier H32S80EFX (MatrixTV CE, HRT56EU, deto, MediaTek), Thailand	Google TV 14	1342,521,472,516,512,675,1335,519,513,486,508,504,493,464
+T	haier-hr9216eu	Haier	Haier MatrixTV GE (HR9216EU, haeundae, MediaTek), EU	Google TV 14	521,516,512,515,519,514,472,1467,675,486,1335,508,463,493
+T	hisense-65d62qh	Hisense	Hisense 65D62QH (VIDAA_TV, MediaTek MT9653), China	Android TV 11	562,569,566,572,573,556,571,589,587,557,564,696,555,558,554,642,586,585,577,578,1193,640,641,227,254,269
+T	hisense-e5q-pro	Hisense	Hisense E5Q Pro (VIDAA_TV, MediaTek MT9653), China	Android TV 11	556,571,569,566,573,557,564,558,554,1193,578,577,585,586,642,1197,587,640
+T	hisense-fire-tv-55qd6qf	Hisense	Hisense 55QD6QF Fire TV (AFTOLCBC82, ginza), Canada	Fire OS 8.1.8.0 / Android 11	94,96,108,112,145,146,210,132,148,176,209,171,129,131,134,158,149,155,175,178,165,196,193,128,162,170,90,91,166,127,159,137,139,1172,187,157,144,93,197,81,79,75,76,85,172,173,153,160,188,179,203,204
+T	hisense-fire-tv-aftcibfbd1	Hisense	Hisense Fire TV (AFTCIBFBD1, coyote, MediaTek), US	Fire OS 8.0 / Android 11	155,171,175,134,158,129,131,96,210,146,145,112,108,94,132,148,176,209,162,170,179,193,165,196,178,149,197,172,173,81,79,75,160,153,144,274,93,1172,90,91,137,139,127,128,181,187,159
+T	hisense-hg9	Hisense	Hisense HG9 (HiSmart 4K A4FFM)	Android TV 9	553,559,583,584,1212,734,573,563,19,576,582,574,575,1335,502,480,472,496,466,492,808,810,507,486,1217,317,643,501,493
+T	hisense-hismarttv-a4	Hisense	Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), India	Android TV 9	553,472,496,502,480,477,574,1335,733,20,858,482,504,486,459,754,83,579,643,567,581,570
+T	hisense-hismarttv-a4-android11	Hisense	Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), Android 11 firmware RTT2.221108.001	Android TV 11	559,573,485,20,472,496,502,733,575,1376,552,754,83,808,254,490
+T	hisense-smarttv-4k-ffm	Hisense	Hisense SmartTV 4K FFM (huangshan, MediaTek), Latin America; also the US Hisense U9DG	Android TV 10	559,485,18,472,496,490,1376,560,561,573,574,565,575,398,581,570,1213,502,504,508,552,495,476,507,509,317,1486,1192,1148,324,428,445,763,68,627,1292,676,579,580
+T	hisense-smarttv-4k-ffm-android11	Hisense	Hisense SmartTV 4K FFM (songshan, MediaTek m7632); also the US Hisense 50A6H4	Android 11 (SDK 30)	574,1335,560,14,733,493
+T	hisense-smarttv-4k-ffm-lushan	Hisense	Hisense SmartTV 4K FFM (lushan, MediaTek MT9676), Mongolia	Google TV 12	1206,485,472,490,568,508,486,1200,1202,1199,83,635,698,1217,1196,1210,493
+T	hisense-u75-hengshan	Hisense	Hisense U75 / 75U75N / 65U7ESG (hengshan, MediaTek), Latin America and US	Google TV 12	1206,1200,1376,1191,568,1202,1203,1198,1199,1196,1478,1207,1210,1204,14,485,472,254,490,256,257,1209,1208,1205,1211,1201,508,486,493
+T	hitachi-65qledsm20	Hitachi	Hitachi 65QLEDSM20 (MTC, bangbae, MediaTek m7322), Australia	Android TV 11	1468,326,502,5,472,459,466,486,504,508,490,476,83,49,847,1055,316,1045,1430
+T	hitachi-cdh-le32smart21	Hitachi	Hitachi CDH-LE32SMART21 (TCL-built C06, C06_2K_GB, MediaTek MT9221, 1 GB), Argentina	Android TV 11	472,34,485,502,1141,1101,1082,1134,1091,459,1120,83,458,1132,1138,1069,1094,504,486
+T	homeplus-stb-6252c	Home+	Home+ STB-6252C (中嘉寬頻, Inspur, MT5221), DVB-C/OTT box	Android TV 11	628,664,629,502,472,490,486,862,315,663,1369,1470,523,504
+T	hotack-smart2kpjt	HOTACK	HOTACK SMART2KPJT projector, "Whale TV 95C8" (Amlogic am30b8, WhaleOS S8E, Zeasn firmware)	Android 13	1220,1309,1302,1049,1050,254,246,245,256,214,250,269,228,1378,754,752,756,1310,410,211
+T	hy320	HY320	HY320 projector (t950s_be311, Google-certified Android TV)	Android 13	648,884,607,666,667,804,244,434,397,649,254,269,220,237,265,240,1043,413,409,224,508,88,1430
+T	inclo-google-tv-4k	INCLO	INCLO Google TV 4K (KTC, Realtek, khardi, KTC_INCLO_4K_EU_23GV1), Taiwan	Google TV 11	14,829,472,834,420,486,493
+T	insignia-ns42f201na22	Insignia Fire TV	Insignia 42" F20 Fire TV (NS-42F201NA22, AFTEAMR311, blanche)	Fire OS 6.7.1.1 / Android 7.1.2	96,135,182,210,146,112,94,176,209,131,158,129,178,103,155,156,132,127,130,137,166,90,91,97,195,626,170,162,200,203,179,144,172,173,79,81,76,1172,148,149,165,193,196
+T	insignia-ns55f301na25	Insignia Fire TV	Insignia 55" F30 4K Fire TV (NS-55F301NA25, AFTDCT31, duckie)	Fire OS 7 / Android 9	171,102,95,96,101,112,146,145,182,210,100,129,148,439,132,86,125,134,175,158,156,155,174,136,149,106,164,163,107,109,154,144,209,166,167,168,169,133,143,142,97,121,438,82,153,98,113,196,189,165,193,162,170,190,191,183,185,194,92,99,159,150,111,147,119,116,115,117,114,118,184,91,90,127,187,137,195,87,81,78,79,80,173,172,75,638,639,85,93,207,208,206,89,110,104,105,180,178,188,192
+T	jmgo-n1s-holan	JMGO	JMGO N1S projector (K80A, holan, MediaTek m7332), Australia	Google TV 14	652,650,651,1335,472,267,486,675,493,464
+T	jvc-android-tv-menlo	JVC	JVC Android TV (Vestel-built, BARTU_Jvc, menlo, MediaTek mt5867), Spain	Android TV 11	1184,1183,1181,485,472,484,36,733,508,504,486,476,244,1072,254,215,262,269,490,256,230,225,226,502,466
+T	jvc-lt-43km348	JVC	JVC LT-43KM348 (KTC-built, KTC_JVC_2K_25GV1, jagalchi, MediaTek mt5867 / T56)	Google TV 14	1467,472,267,485,233,250,733,83,504,486,1072,420,215,262,269,235,236,490,256,230,225,226,227,481,493,458
+T	jvc-lt55mb508	JVC	JVC LT55MB508 (MTC, seocho, MediaTek MSD6886), Brazil	Android TV 11	1468,485,472,5,490,502,508,486,504,1045,1148,444,51,476,458,466,693
+T	jvc-uk-4k-sadang	JVC	JVC UK 4K Android TV (MTC, MTCMSD6886UK, sadang, MediaTek m7322), UK	Android TV 11	472,459,490,254,486,508,504,458,688,501,502
+T	kalley-43g200	Kalley	Kalley 43G200 (device R3_GTV, MOKA, Realtek RTD2841A), Latin America	Google TV 14	267,214,250,233,829,236,235,296,254
+T	kalley-r10g	Kalley	Kalley R10G (device R10G, product ACER_FFM, MOKA, Realtek RTD2875P), Latin America	Google TV 14	485,504,508,860,83,827,828,276,740,656,647,316,1370,1294
+T	karbonn-swtv-20ae	Karbonn	Karbonn / Motorola SWTV-20AE (Skyworth OEM, SW4H, MediaTek), India	Android TV 10	895,885,897,892,65,1335,733,1465,432,329,330,632,822,1290,472,496,466,502,486
+T	kogan-g7	Kogan	Kogan G7 (Expressluck, cottongreen, Realtek), Australia	Google TV (Android 11)	834,832,829,14,463,828,472,486,508,493
+T	kogan-gtvu65kg	Kogan	Kogan Google TV (Changhong CHiQ AI PONT, GTVU65KG, dangni, MediaTek mt5867), Australia	Google TV 14	14,472,267,214,603,598,254,486,481,508,49,847
+T	ktc-4k-smart-tv-hongkong	KTC	KTC 4K Smart TV (device hongkong, MediaTek), Taiwan	Google TV 14	1467,472,660,661,1359,1365,420,1335
+T	liberton-ltv-24h01at	Liberton	Liberton LTV 24H01AT (Liberton, built by Changhong, device redwood), Ukraine	Android TV 11	593,603,598,595,596,22,599,600,601,602,502,472,485,490,466,594,498,486,504,508
+T	lumio-vision-7	Lumio	Lumio Vision 7 55" (KTC ODM, Realtek, khardi, KTC_LUMIO_4K_EU_23GV1), India	Google TV 14	1467,214,250,233,834,827,828,592,472,485,490,463,486,508,476,493
+T	magcubic-hy300-pro	Magcubic	Magcubic HY300 Pro projector (rk3566_rgo, device adt3, Askey)	Android 11	219,245,730,903,904,910,614,231,240,254,216,253,229,269
+T	master-g-mga3200	Master-G	Master-G MGA3200 (SCBC R1, Realtek; Android reports model `ATV R1`), Chile	Android TV 9	502,480,459,286,829,472,496,279,26,254,1187,504,486,508,281,282,280,289,295,296
+T	motorola-mt4310	Motorola	Motorola MT4310 (Newsan; Hisense board, hayward, MediaTek), Argentina	Android TV 11	17,1335,733,472,485,675,254,256,490,504,486,481,492
+T	motorola-swtv-24ae-4k	Motorola	Motorola SWTV-24AE-4K (Skyworth OEM, eleonas, MediaTek), India	Google TV 14	898,886,472,267,214,250,233,897,895,65,236,235,888,896,486,1478,1428,493,464
+T	motorola-swtv-24ae-fhd	Motorola	Motorola / Coocaa SWTV-24AE-FHD (24LP6000G, Skyworth OEM, beomil), India/SEA	Google TV 14	898,886,472,267,214,250,233,897,895,65,236,235,888,896,486,1335,493,464
+T	mtc-uk-2k-android-tv	MTC	MTC UK 2K Android TV (tabata, MediaTek m5621; JVC-family firmware, `android.autoinstalls.config.JVC` present), UK	Android TV 11	502,478,472,466,476,1335,733,256,490,1173
+T	next-start-pro-4k	Next	Next Start Pro 4K TV Box (SDT HPR314-Next, Realtek RTD1325), Turkey, streaming box	Google TV 14	472,267,250,233,464,493,463,254,221,236,235,227,230,237,247,788,855,759,760,645,508,486,481,492
+T	noblex-shinjuku	Noblex	Noblex NoblexTV (Skyworth-built, shinjuku, MediaTek m5621), Argentina	Android TV 11	31,1335,887,733,65,472,459,686,502,895,476,466,486,508,737,73,256,490
+T	nokia-streaming-box-8000	Nokia	Nokia Streaming Box 8000 (Sagemcom/NES, SEI600NK4, HND, Amlogic)	Android TV 14	472,485,214,250,233,502,748,28,747,1176,254,481,508,476,466
+T	nokia-streaming-box-8010	Nokia	Nokia Streaming Box 8010 (Sagemcom/NES, SEI804NK, YYJ, Amlogic)	Android TV 14	605,472,485,214,250,233,744,502,748,28,466,501,747,1176,254,490,486,481,508,476,506,83
+T	nvidia-shield-tv-2017	NVIDIA Shield	NVIDIA SHIELD TV 2017 (darcy)	Android TV 11	784,772,768,472,23,782,770,777,783,779,786,774,775,769,771,773,785,767,254,459,230,237,217,225,226,484,2,509,627,504,486,501
+T	nvidia-shield-tv-2019	NVIDIA Shield	NVIDIA SHIELD TV 2019 tube (P3430, sif)	Android TV 11	784,772,768,779,767,785,771,769,773,23,782,770,777,783,786,234,778,781,780,459,776,766,765,494,466,230,237,217,225,226,484,269,501
+T	nvidia-shield-tv-pro-2019	NVIDIA Shield	NVIDIA SHIELD TV Pro 2019 (P2897, mdarcy)	Android TV 11	784,772,768,472,23,774,786,234,254,501
+T	ok-ai-pont-ikebukuro	OK.	OK. AI PONT (Changhong, ikebukuro, MediaTek), Italy; also Nikkei DVB91NK	Android TV 11	1468,593,502,22,603,598,472,486,504,508,490,476,458,602,601,466,403,1343,1481,1161,1344,1469,484,485,254,240,230,269,599,600
+T	oneplus-tv-cebu	OnePlus	OnePlus TV (C00, Cebu, MediaTek m7632), India	Android TV 10 and 11	472,496,529,546,1373,1374,532,545,794,502,6,328,540,796,534,795,458,531,526,530,1377,1375,537,538,542,548,536,535,1465,1045,508,402,1492,646,647,504,486
+T	oneplus-tv-dosa	OnePlus	OnePlus TV (Dosa, Oneplus_Dosa_IN)	Android TV 11	472,529,490,256,468,792,6,794,502,478,796,793,486
+T	oneplus-tv-dubai	OnePlus	OnePlus TV (D00, Dubai)	Android TV 11 / Google TV 14	472,530,1377,534,535,537,794,1072,501,502
+T	oneplus-tv-y1	OnePlus	OnePlus Y1 43" (Y Series, shibuya)	Android TV 11	31,1335,887,733,65,472,490,256,468,502,478,336,686,687,73,1195,1189,646,486,504
+T	onn-4k-plus-2025	onn	onn. 4K Plus Streaming (2025, Walmart; coffey, Amlogic S905X5M), US	Google TV 14	472,267,214,250,233,486,254,481,463,506,508,754,756,458,493
+T	onn-4k-streaming-box-2023	onn	onn 4K Streaming Box (2023, Walmart; YOC, Amlogic), US	Google TV 14	472,267,214,250,233,486,504,254,481,493
+T	oppo-k9-55-oppocnm632	OPPO	OPPO K9 55 (OPPOCNM632)	Android 9 (ColorOS TV)	539,606,272,528,531,799,544,540,541,529,743,527,546,798,1463,1365,367,366,365,371,450,658,547,543,800,533
+T	panasonic-4ktv-0su	Panasonic	Panasonic 4KTV-0SU (Skyworth-built SW4H, MediaTek m7332), Gulf region	Android TV 10	8,1335,892,733,65,897,885,895,894,891,472,485,484,502,466,254,240,215,262,269,490,256,476,458,83,504,508,403,486,462,64,653,813,839,822,1157
+T	panasonic-4ktv-3mup	Panasonic	Panasonic 4KTV-3MUP (MOKA R4_GTV, Realtek rtd2851m), Taiwan	Google TV 14	267,214,250,233,288,26,236,235,296,227,240,215,262,269,256,403,323,1486,1356,295
+T	panasonic-4ktv-3su	Panasonic	Panasonic 4KTV-3SU (Skyworth-built SW6H, MediaTek, same board as `thomson-sppl-4k-sw6h/`), ~1.9 GB	Android TV 14 (Google TV home)	267,886,888,214,250,233,897,895,14,892,1335,334,65,733,896,899,236,235,490,486
+T	panasonic-4ktv-jup	Panasonic	Panasonic 4KTV-JUP (Jupiter_PA, MediaTek)	Android TV 11	472,485,484,502,694,466,478,254,240,215,262,269,490,256,493,806,805,807,83,508,504,486
+T	panasonic-kowloon	Panasonic	Panasonic Google TV LCD (OZUM_Panasonic, kowloon, MediaTek)	Android 14	754,83,403,1190,508,486
+T	panasonic-th-40hs550k	Panasonic	Panasonic TH-40HS550K (Skyworth-built, GS655 shibuya, MediaTek)	Android TV 11	31,1335,887,733,65,472,459,686,502,478,83,504,486,693,476,73
+T	panavox-google-tv	Panavox	PANAVOX Google TV (dongnae)	Google TV 14	485,472,267,214,250,233,464,493,83,676,490,256,257,675,476,486,508,481,458,492,498
+T	peaq-ptv43aqu-5023c	PEAQ	PEAQ PTV 43AQU-5023C (Changhong, reports OK. AI PONT, dundas, MediaTek m7332)	Android TV 11	1468,593,502,22,603,598,472,486,504,508,490,476,466,83,599
+T	philips-50pud7406	Philips	Philips 50PUD7406/43 (TPV, PH0M_EA_T32, MStar/MediaTek), Chile; 55PUS7906/12, Lithuania; 50PUS7906/12, Germany	Android TV 11	1383,1393,1424,1170,1398,1380,1335,733,675,502,466,458,504,508,486,754,83,1045
+T	philips-50puf7099-t3	Philips	Philips 50PUF7099/T3 (TPV EBONY_V560, Hisilicon), China	Android TV 9	1166,606,1382,1168,1472,1425,1167,1151,1165,447,1473,1474,1479,1471,1475
+T	philips-50pus8517	Philips	Philips 50PUS8517/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), Europe	Android TV 11	1383,1393,1425,1419,1422,1398,1400,1406,1407,1409,1411,1415,1416,1402,1380,1379,1391,1395,1390,1396,472,485,484,489,490,476,486,504,508,481,754,83,276,403,1311,312,1222,1485,1487,502,506
+T	philips-55oled707	Philips	Philips 55OLED707/12 / 55OLED887/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), UK and Poland	Android TV 11	1383,1393,1425,1419,1422,1398,1418,1400,1406,1411,1415,1416,1417,1402,1380,1379,1390,811,472,493,476,486,504,508,699,861,1148,1311,1481,1487,312,502
+T	philips-55oled708	Philips	Philips 55OLED708/12 (TPV, PH1M_WW_9972, MediaTek), Poland	Google TV 12	1383,1393,1424,1483,472,1169,1396,1381,485,484,812,811,1387,1386,1388,1385,1397,1340,1339,1379,458,678,1486,697,504,312,1163,486,493,1421
+T	philips-55oled820	Philips	Philips 55OLED820/12 (TPV, PH1M_WW_9972, MediaTek), Czech Republic	Google TV 14	1483,1379,214,250,233,472,267,463,490,1169,83,508,486,754,756
+T	philips-55pus7503	Philips	Philips 55PUS7503/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe	Android TV 8.0	472,503,1390,1419,1425,501,502,480
+T	philips-65oled706	Philips	Philips 65OLED706/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), France; 55OLED706/12, Poland	Android TV 11	1383,1393,1425,472,485,1419,1422,1398,1418,35,1381,1396,1390,1379,1340,1339,1392,481,484,489,490,486,504,754,502
+T	philips-65oled907	Philips	Philips 65OLED907/12 and 55OLED907/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), UK and France	Android TV 11	1383,1393,1425,472,485,1419,1422,1398,1418,1390,1381,35,502,484,489,490,486,476,1395
+T	philips-65pml9506	Philips	Philips 65PML9506/12 (TP Vision, PH1M_EA_9970A, MediaTek), Spain	Android TV 11	1383,1393,1425,1424,472,485,484,1419,1422,1398,1400,1406,1409,1411,1402,1390,489,490,486,504,1311,312,1487,1418
+T	philips-65pus8102	Philips	Philips 65PUS8102/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe	Android TV 8.0	472,503,502,480,1390,1419,1425,1383,1393,1424,1476,1398,1418,1399,1420,1400,1401,1402,1403,1404,1406,1408,1409,1410,1412,1414,1415,1416,449,1148,797,482,504,476,1379
+T	philips-65pus9435	Philips	Philips 65PUS9435/12 / 55PUS9435/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Germany	Android TV 12	1383,1393,472,485,484,490,1419,1422,1398,1380,1423,502,476,1379,811,508,361,1321,1322,764,1487,699,1481,1311,310,312,1148,741,1325,486,1405,1406,1413,1415,1416
+T	philips-75pus8505	Philips	Philips 75PUS8505/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Europe	Android TV 12	1383,1393,1425,1419,1422,1398,1380,1423,1390,472,485,484,490,476,1379,811,276,508,502
+T	philips-google-tv-ta1	Philips	Philips 65PUS8729/60 (TPV, PH1M_WW_9972, MediaTek), Russia	Google TV 14	1383,1393,485,14,484,490,486,754,83,504,508,1435,1185,1390,1379,811,812,1169,1483,1387,1388,1386,1385,674,683,1394,492,1389,493,464
+T	philips-google-tv-ta7	Philips	Philips Google TV TA7 (TPV, PH3M_AL_T32, MediaTek), Brazil; 55PUD7908/77, Latin America; 50PUD7408/77, Argentina	Google TV 14	1383,1393,485,35,214,250,233,267,472,682,1384,733,1335,486,484,490,254,236,235,754,83,504,458,493,464
+T	philips-r8g-google-tv	Philips	Philips R8G Google TV (MOKA, whitefield, Realtek RTD2851F), US	Google TV 14	1467,283,267,472,214,250,233,829,859,236,235,476,463,493,464
+T	philips-smart-4k-google-tv	Philips	Philips Smart 4K TV (Skyworth, eleonas, MediaTek), India	Google TV 14	897,886,898,888,896,895,65,472,486,458,678,891,476,238,239,493,464
+T	philips-tpm191e	Philips	Philips TPM191E / 50PUS8505 / 55OLED854 / 65OLED804 / 50PUS7354 / 43PUS7304 (TP Vision, PH9M_EA_5599, MediaTek MT5887), Europe	Android TV 12	1383,1393,1425,1390,472,485,484,490,1419,1422,1398,476,83,504,482,508,486,481,1391,811,502
+T	polytron-2k-hayward	Polytron	Polytron 2K (WLTV POLYTRON2K, hayward; Hisense/CVTE board, MediaTek mt5867), Indonesia	Android TV 11	16,17,675,502,1335,493,472,485,733,254,256,490,476,466,506,754,458,492,486,83,508
+T	portronics-beem-470	Portronics	Portronics Beem 470 Smart LED Projector (Allwinner H713, 1 GB), India	Android 11	610,609,613,614,608,611,612,619,906,904,903,902,907,912,913,914,911,915,916,917,45,249,506,461,1378,730,245,246,227,269,270,254,253,216,240,231,265,258,255,222,223,248,260,217,237,252,259,241,215,262,242,251,230,225,226
+T	pptv-p34a4p	PPTV	PPTV p34a4p (Suning PPTV, Amlogic board), China	Android 5.1.1	816,817,819,818,820
+T	prismplus-q65-ultra-r10g	PRISM+	PRISM+ Q65 Ultra 2026 QLED 4K AI Google TV (R10G, PRISMPLUS_FFM, MOKA, Realtek RTD2875 SoC, RTD6748 platform)	Google TV 14	829,485,14,860,463,292,296,726,283,254,267,214,233,250,825,836,835,828,827,287,291,295,1217,464,493
+T	rca-2k-android-tv-lasalle	RCA	RCA 2K Android TV (KONKA, device lasalle, Realtek RTD2841A, ISDB)	Android TV 11	502,472,485,484,490,254,227,83,508,486,504,421,74,843,466
+T	rca-ai-pont	RCA	RCA AI PONT SA (Changhong, redwood, ISDB92RC; also sold as realme 40-inch, AIWA AW32B4SMG, CHiQ AI PONT DVB92CQ and ERGO DVB92YC)	Android 14	593,603,598,595,596,604,597,22,601,602,599,600,1467,326,502,472,267,485,493,476,594,492,481,466,490,498
+T	rca-rc50a21s-4ksm	RCA	RCA RC50A21S-4KSM, Zeasn home (Toptech firmware RTK2851P, Realtek RTD2851P, board mac6p)	Android TV 9	1304,1308,62,24,254,1307
+T	redmi-mitv-antl0	Redmi	Redmi TV (MiTV-ANTL0, starwars)	Android 5.1.1 (not Android TV)	725,1278,1280,1271,1289,705,713,712,1274,1270,1245
+T	redmi-mitv-mftp0	Redmi	Redmi TV (MiTV-MFTP0, alita), China firmware 23.2.10.6129	Android TV 9 (CN build)	722,725,1278,1280,1253,705,1289,713,1267,1255,1245,1275,1252,1249,708,1277
+T	redmi-mitv-mooq3	Redmi	Redmi TV 43" (MiTV-MOOQ3, tarzan)	Android TV 11	725,1278,472,715,716,717,1289,41,502,1270,1240,708,719,1288,733,695,1335,1249,486,1255,1365,1287,1465,401,440,361,508,504,739
+T	rocktek-gb1	RockTek	RockTek GB1	Google TV 14	250,214,233,472,508,754,843,493
+T	rocktek-gx1	RockTek	RockTek GX1 (HPR3A1325_4K)	Google TV 14	214,233,250,472,267,225,7,788,789,833,844,853,855,221,227,236,237,242,247,256,269,463,484,485,486,490,492,493
+T	sankey-smart-tv-hi3751v350	Sankey	Sankey SMART_TV (CVTE, HiSilicon Hi3751V350, 1 GB)	Android 12	368,393,370,386,388,391,472,590
+T	sankey-smart2ktvse	Sankey	Sankey SMART2KTVSE (Whale OS, SiliconPlayer am30bm)	Android TV 13	1314,1313,1309,1306,1302,1310,1312,550,549,551,1218,1221,214,702,412,408,1219
+T	sanyo-atv-r2	SANYO	SANYO ATV R2 (SCBC, Realtek RTD285O)	Android TV 9	286,1187,472,496,279,281,502,480,829,26,280,459,296,254,289,290,278,69,1364,293,504,486,1298,1045,1464,273,763,814,501
+T	sber-salute-tv-at30a6	Sber	Sber Salute TV 43" (CVTE TP.T962D4.PC756, Amlogic T962D4, at30a6, 2 GB), Russia	StarOS 1.101 / Android 13	1441,1451,1455,1459,1445,1456,1449,1443,1453,1446,845,1447,1452,1458,1454,1457,1442,1438,1448,1444,1439,1440,669,848,364,1450
+T	sber-salute-tv-pb766	Sber	Sber Salute TV 32" (CVTE TPD.MT9216.PB766, MediaTek MT9256, 1 GB), Russia	StarOS 1.103 / Android 11	1457,1438,1448,1444,1453,1442,1458,1454,1441,1459,1451,1445,1456,1447,1449,1443,1446,845,676,1436,1437,1435,1188,1460,1477,1291,1430
+T	seleco-tv39020hda9smart	Seleco	Seleco TV39020HDA9SMART 39" (AT_SmartScreen, Toptech + Zeasn, Realtek RTK2842P), Italy	Android TV 9	1304,24,1308,61,305,254,220,268,224,843,753,476,841,60
+T	sharp-2t-c32gh3000i	SHARP	SHARP 2T-C32GH3000I (SHARP 2K Smart TV-A; Skyworth-built, beomil, MediaTek mt5867), Indonesia	Google TV 14	898,886,472,267,214,250,233,897,895,65,236,235,888,896,486,83,458,891,493,464,463,261,485,508,1149,276
+T	sharp-4t-c43dl1	SHARP	SHARP AQUOS 4T-C43DL1 (AQUOS-TVJ21-2, tcve2uj, MediaTek), Japan	Android TV 11	1346,1354,30,472,485,1350,1348,1347,1352,486,466,476,458,1355,498,1349,1351,502,1357,1358,504
+T	sharp-55gp6260e	SHARP	SHARP 55GP6260E (Sharp Google TV, kaitak, MediaTek MTK9612), EU	Google TV 11	675,485,472,1335,735,736,490,754,403,83,506,508,486,504,1486,762,493,464
+T	sharp-aquos-tve21f	SHARP	SHARP AQUOS TVE21F (AQUOS-TVE21F, banqiao, CVTE/MediaTek), UK	Android TV 14	1467,1335,29,21,675,379,378,304,303,376,502,472,485,466,267,490,493,476,458,498,1072,394,83,403,1045,1469,1327,697,662,1430
+T	sharp-aquos-tve23a	SHARP	SHARP AQUOS TVE23A (AQUOS-TVE23A, sandiego, CVTE/MediaTek mt5889), Denmark	Google TV 14	1467,472,267,214,250,233,675,485,1335,1489,1353,490,236,235,304,303,376,83,506,508,486,458,492,256,230,269,493,464
+T	siragon-4k-smart-tv-elliniko	Síragon	Síragon 4K Smart TV (KTC, MediaTek MT9676, elliniko, KTC_SIRAGON_4K_24GV1), Venezuela	Google TV 14	1467,214,250,233,472,267,689,690,420,486,504,463,493,464
+T	skyworth-43e6a	Skyworth	Skyworth 43E6A (open_fhd, MediaTek MT5886)	Android TV 8.0	502,480,478,472,496,890,868,679,673,503,466,488,506,504,482,486,684,693,458,476,487,492,498,467,490,491,485,256,227,254,234,481,456,457,473,474,475
+T	skyworth-65a3f	Skyworth	Skyworth 65A3F (7T641_A3F, MediaTek MT9633), China	Android 13 (CCOS 10.01.250328)	1151,347,337,331,1152,804,869,872,345
+T	skyworth-7s60-a5	Skyworth	Skyworth 7S60_A5 (sky8S34, 1.9 GB), China market	Coocaa OS / Android 8	1151,1159,351,307,1153,870,347,337,335,338,1152,333,356,665,865,863,345,352,344,340,348,1160,349
+T	skyworth-7t861-a23	Skyworth	Skyworth 7T861_A23 (MediaTek MT9638), China market	Coocaa OS / Android 10	869,872,882,867,356,337,1154,1160,354,358,1158,1152,870,333,665,336
+T	skyworth-8r40-k5c	Skyworth	Skyworth / Coocaa 8R40_K5C (Realtek rtd285x, 1 GB, 32-bit), China domestic firmware	Android 8.0 (not Google TV)	1151,1159,1152,1156,1153,1160,307,339,332,333,340,358,353,620,866,871
+T	skyworth-sw-22hk-nf	Skyworth	Skyworth SW-22HK NF (SW6H, MediaTek m7332)	Android TV 11 (Google TV home)	897,895,892,1335,334,896,886,888,472,857,83,504,508,486,891,493,464
+T	skyworth-sw-22sa	Skyworth	Skyworth SW-22SA (SW6H, MediaTek), ~1.9 GB	Android TV 14 (Google TV home)	897,895,892,1335,334,65,733,899,886,888,472,267,214,250,233,236,235,857,1426,891,1217,406,635,83,504,568,464,493
+T	skyworth-swtv-21ae	Skyworth	Skyworth SWTV-21AE (sunnyvale, MediaTek)	Android TV 14	895,1335,65,472,267,506,326,466,502
+T	skyworth-swtv-22ae-fhd	Skyworth	Skyworth SWTV-22AE-FHD (umeda, MediaTek), Vietnam/Global	Google TV 14	334,1335,893,1365,886,898,888,889,897,895,896,65,472,493,486,508
+T	skyworth-swtv-24ae-4k-nf	Skyworth	Skyworth SWTV-24AE-4K NF (eleonas, MediaTek mt5896), South Africa/Global	Google TV 14	898,886,472,267,214,250,233,897,895,1478,1428,236,235,65,888,896,486,83,508,415,1482,1051,891,691,493,464
+T	skyworth-swtv-24na-4k-nf	Skyworth	Skyworth SWTV-24NA-4K NF (eleonas, MediaTek mt5896), US	Google TV 14	898,886,472,267,214,250,233,897,895,1478,1428,236,235,65,476,463,493,464
+T	skyworth-xiaopai-p3	Skyworth	Skyworth Xiaopai P3 (Q5001, cupid-p2), streaming box	Android 10	1151,875,701,644,881,880,879,874,878,876,873,909,905,877
+T	sony-bravia-4k-gb	Sony	Sony BRAVIA 4K GB (KD-75XE8596, XBR-49X705D; BRAVIA_ATV2_EU, BRAVIA_ATV2_BR)	Android TV 9	1483,1015,993,961,944,1024,502,33,957,958,983,955,823,1012,496,472,942,953,1009,972,508,504,486,466
+T	sony-bravia-4k-gb-us	Sony	Sony BRAVIA 4K GB (BRAVIA_ATV2_UC, MediaTek mt5891)	Android TV 9	1483,1015,993,961,944,1024,502,33,957,958,983,955,823,1012,496,472,953,1009,972,990,1011,508,504,486,458,1462,986,498
+T	sony-bravia-4k-ur2	Sony	Sony BRAVIA 4K UR2 (BRAVIA_UR2_4K, MediaTek)	Android TV 10	1483,823,955,1040,993,1015,502,472,496,1012,1013,958,959,983,1000,1001,999,980,939,929,922,960,930,940,476,495,924,458,692,986,790,2,883,442,317,509,482,508,486,504,277
+T	sony-bravia-4k-ur3	Sony	Sony BRAVIA 4K UR3 / KD-55X8000H (BRAVIA_UR3, MediaTek mt5893), EU and TW	Android TV 10	1483,823,955,1040,993,1015,502,472,496,958,959,983,476,495,924,508,486,504
+T	sony-bravia-4k-vh1	Sony	Sony BRAVIA 4K VH1 (KD-55XH9096 / XBR-55X900H, BRAVIA_VH1, MediaTek MT5895), EU and US	Google TV 12	1483,1484,823,955,1040,1012,472,958,959,983,929,941,940,993,1015,1018,953,1009,970,921,33,971,980,990,967,1043,502,466,481,508,504,486,254,1296,501,476,754,755
+T	sony-bravia-4k-vh2	Sony	Sony BRAVIA 4K VH2 (KD-55X80J / XR-65A83J, BRAVIA_VH2, MediaTek), EU, North America and India	Google TV 12	1483,1484,823,955,1040,1012,472,958,959,983,953,1009,508,486,993,1015,1000,1001,942,1018,33,978,1027,1186,970,980,990,138,448,273,1042,504,493
+T	sony-bravia-4k-vh21	Sony	Sony BRAVIA 4K VH21 (KD-65X85K, 2022, BRAVIA_VH21, MediaTek MT5895), Australia	Google TV 12	1483,1484,1040,1027,823,955,472,993,1015,1018,958,959,983,476,1029,924,47,49,1055,277,504,486,1186,1187,1174,492,1000,967,493
+T	sony-bravia-4k-vh21-eu	Sony	Sony BRAVIA 4K VH21 (XR-55A80K, 2022, BRAVIA_VH21, MediaTek mt5895), EU	Google TV 12	1483,1484,1040,1027,823,955,472,1015,958,959,983,476,1029,924,504,486,1187,83,969,1038,1033,1034,1174,967,492,493
+T	sony-bravia-4k-vh21-us	Sony	Sony BRAVIA 4K VH21 (XR-65A95K, 2022, BRAVIA_VH21, MediaTek), US	Google TV 12	1483,1484,823,955,1040,1012,472,958,959,983,993,1015,953,1009,493
+T	sony-bravia-9-ii	Sony	Sony BRAVIA 9 II (K-65XR90M2, BRAVIA_AE3, MediaTek MT5838)	Google TV 14	1483,1484,823,955,1040,472,993,1015,1018,958,959,983,458,493
+T	sony-bravia-ae1	Sony	Sony BRAVIA XR-55A95L (A95L, 2023 QD-OLED; Android reports BRAVIA 4K AE1, BRAVIA_AE_M6L, MediaTek MT5838), EU	Google TV 12	1483,823,955,1040,1027,472,1012,942,993,1018,33,958,959,983,953,1009,1029,924,923,1038,1033,1011,990,1185,1295,636,320,322,995,493,464
+T	sony-bravia-ae2	Sony	Sony BRAVIA 4K AE2 (BRAVIA_AE2, MediaTek MT5897), North America	Google TV 14	1483,1484,823,955,1040,1027,1000,993,1015,1018,472,1012,942,33,958,959,983,953,1009,951,967,980,991,680,1022,1023,925,947,948,949,1007,361,1042,504,486,493
+T	sony-bravia-bf1	Sony	Sony BRAVIA BF1 (BRAVIA 2 II class, BRAVIA_BF1_4K_A, MediaTek)	Google TV 12	1483,993,1015,472,958,959,983,504,508,486,1042
+T	sony-bravia-tl2	Sony	Sony BRAVIA TL2 (OD0M_EA_T32, TPV-built, MediaTek), Europe	Android TV 11	83,403,763,319,454,1335,35,472,486,501
+T	sony-bravia-vu1	Sony	Sony BRAVIA VU1 (KD-43X7500H, BRAVIA_VU1_UC, Realtek)	Android TV 11	956,1009,970,472,485,484,490,256,254,220,234,240,268,504,492,466,476,502,493
+T	sony-bravia-vu3	Sony	Sony BRAVIA KD-55X75K (BRAVIA_VU3_4K, Realtek rtd2885m)	Google TV 14	993,1015,1018,983,1009,970,1042,214,233,250,472,486,485,484,490,254,14,234,463,493,464
+T	sony-bravia-vu31	Sony	Sony BRAVIA VU31 4K (BRAVIA_VU31_4K, Realtek), India	Google TV 14	993,1015,1018,983,1009,970,1042,214,233,250,472,486,485,484,490,254,14,234,220,463,504,276,361,1052,1300,213,481,492,1189,493
+T	sony-kd-43x8000g	Sony	Sony BRAVIA KD-43X8000G (2019, BRAVIA_ATV3_4K, MediaTek), APAC	Android TV 9	1483,1015,993,961,944,1024,1025,502,33,957,958,983,955,823,1012,496,472,673,679,1013,1014,942,940,929,933,934,928,939,930,943,950,1020,968,1006,1174,953,1009,972,508,504,486,466
+T	sony-kd-43x80l	Sony	Sony BRAVIA KD-43X80L (2023, BRAVIA_VH22, MediaTek MT5895), EU	Google TV 12	1483,1484,823,955,1040,1012,472,1027,993,1015,1018,953,1009,958,959,983,967,1186,1187,1174,1000,1001,999,939,929,926,927,930,940,504,486,508,476,1029,924,493
+T	sony-kd-49x8307c	Sony	Sony BRAVIA KD-49X8307C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), EU firmware	Android TV 7.0	823,955,472,496,942,1483,961,944,1015,1017,996,1031,975,987,1030,33,957,953,1009,972,945,473,797,482,486,504,476,487,1032,1297
+T	sony-kd-55x7500-cn	Sony	Sony KD-55X7500 (BRAVIA 4K GB ATV3, BRAVIA_ATV3_4K_CN), China	Android TV 9	1015,961,944,502,957,958,983,1012,955,823
+T	sony-kd-55x8000c	Sony	Sony BRAVIA KD-55X8000C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), China firmware	Android TV 7.0	1214,1150,994,984,919,961,962,963,944,996,1030,975,987,953,1009,972,1019,957,1008,823,955,997,965,1005,930,939,940,942,932,933,934,989,990,992,1021,1033,1034,1038,1039,946,982,974
+T	sony-kd-55x8509c	Sony	Sony BRAVIA KD-55X8509C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), EU firmware	Android TV 7.0	823,955,472,496,942,961,944,1015,1017,996,1031,975,987,1030,33,957,953,1009,972,945,1037,473,476,487,1032,1297
+T	sony-kd-55x85j	Sony	Sony BRAVIA KD-55X85J (2021, BRAVIA_VH2, MediaTek MT5895), South America	Google TV 12	1483,1484,823,955,1040,1012,472,1027,993,1015,1018,33,958,959,983,953,1009,508,504,486,990,1038,1033,1034,967,493,463
+T	sony-kd-55x9500g-cn	Sony	Sony BRAVIA KD-55X9500G (BRAVIA_UR2_4K_CN), China	Android TV 10	823,955,1040,1012,958,959,983
+T	sony-kd-55xe8596	Sony	Sony BRAVIA KD-55XE8596 (2017, "BRAVIA 4K GB", BRAVIA_ATV2_EU, MediaTek MT5891), UK	Android TV 9	1483,1015,1016,993,961,944,1024,502,33,957,958,983,955,823,1012,496,472,942,929,939,930,940,953,972,504,486,477,254
+T	sony-kd-55xf7596	Sony	Sony BRAVIA KD-55XF7596 (2018, "BRAVIA 4K GB ATV3", BRAVIA_ATV3_4K_EU, MediaTek MT5891), EU	Android TV 9	1483,993,1015,1016,961,944,1024,1025,502,33,957,958,983,955,823,1012,496,472,953,1009,972,476,487,1011,990,1010,473,508,466,504,486,482,929,939,930,940,477,254
+T	sony-kd-55xf8096	Sony	Sony BRAVIA KD-55XF8096 (2018, "BRAVIA 4K GB ATV3", BRAVIA_ATV3_4K_EU, MediaTek MT5891), Spain	Android TV 9	1483,1015,1016,993,961,944,1024,502,33,1010,957,958,983,955,823,1012,1013,1014,496,472,929,940,942,953,1009,972,1032,504,486,481,254
+T	sony-kd-65x80j	Sony	Sony BRAVIA KD-65X80J (2021, BRAVIA_VH2, MediaTek), India	Google TV 10	1483,955,823,1040,1012,496,472,942,1015,1018,979,33,958,959,983,953,1009,1042,504,486,923,986,1033,1034,1038,493,254,490,485,484,920,929,933,934,935,936,967,964,1002,1003,988
+T	sony-kd-65x82l	Sony	Sony BRAVIA KD-55X82L / KD-65X82L / XR-65X90L (2023, BRAVIA_VH22, MediaTek), India and US	Google TV 12	1483,1484,1040,1027,823,955,472,993,1015,1018,958,959,983,1186,1187,508,486,1000,1001,999,970,1009,980,966,964,967,1003,1002,493
+T	sony-kd-65x9300d	Sony	Sony BRAVIA KD-65X9300D (2016, SVP-DTV15, MediaTek), Asia-Pacific	Android TV 8.0	1015,961,944,1024,973,502,33,955,823,496,472,942,953,1009,972,1019,503,504,486,482,466,77,1033,1034,1038,1039,990,989,992,1186,473
+T	sony-kdl-43w950d	Sony	Sony BRAVIA KDL-43W950D (2015/2016, SVP-DTV15, MediaTek), India ("PA") firmware	Android TV 8.0.0	930,939,940,942,933,934,953,1009,972,1019,1008,961,944,1015,1016,973,568,33,472,496,997,965,1036,491,490,473,1021,952,981,976,476,487,458,488,489,1462,986,1038,1039,1034,1033,1186,968,985,998,754,83,77,506,1337,646,402,738,1430,482,504,486,989,990,992,74,429,1146,477,493,1024,1026,502,503,466,501
+T	sony-kdl-55w800c	Sony	Sony BRAVIA KDL-55W800C (2015, "BRAVIA 2015", SVP-DTV15, MediaTek), Taiwan firmware	Android TV 7.0	823,955,472,496,942,961,944,1015,1017,996,1031,987,1030,33,957,953,1009,972,945,1019,83,77
+T	sony-x9000h-cn	Sony	Sony BRAVIA X9000H (2020, BRAVIA_VH1_CN, MediaTek MT5895), China	Android TV 12	823,955,1040,1027,1012,958,959,983,953,1009,970,967,1002,1003,1004,1028,964,966,644,926,927,928,929,930,931,933,934,935,938,939,940,943,977
+T	sony-xbr-55x850c	Sony	Sony BRAVIA XBR-55X850C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), US firmware	Android TV 8.0	1483,955,823,496,472,942,1015,961,944,1024,502,33,953,1009,972,1019,503,504,486,482,77,473,476,487,83,403,524,808,1171,1481,1486,1429,359,2,69,1035
+T	sony-xbr-55x850d	Sony	Sony BRAVIA XBR-55X850D (Android model "BRAVIA 4K 2015"), firmware 6.827	Android TV 8.0.0	1483,1015,961,944,1024,502,33,955,823,496,472,942,1009,972,990,504,486,359,501
+T	sony-xbr-65x900f	Sony	Sony BRAVIA XBR-65X900F (2018, BRAVIA_ATV3_4K, MediaTek MT5891), US/Canada	Android TV 9	1483,993,1015,961,944,502,33,957,958,983,955,823,1012,496,472,942,953,1009,972,476,1462,986,1033,1034,1038,498,473,1010,1011,990
+T	sony-xbr-x900e	Sony	Sony BRAVIA XBR-65X900E (2017, BRAVIA_ATV2)	Android TV 9	1483,1015,993,961,944,1024,502,33,957,958,983,955,823,1012,496,472,942,953,1009,972,990,1011,508,504,486,466,458,1462,986,1033,1034,1038,498
+T	sony-xr-65a80j	Sony	Sony XR-65A80J (65-inch OLED, 2021, BRAVIA_VH2), EU	Google TV 12	1483,1484,823,955,1040,1012,472,1015,1018,979,33,958,959,983,953,1009,254,490,485,484,920,929,933,934,935,938,923,1033,1034,1038,969,967,964,1002,1003,988,1326,493
+T	sony-xr-65x90j-cn	Sony	Sony XR-65X90J (2021, BRAVIA_VH2, MediaTek MT5895), China	Android TV 10	1040,1012,1027,999,958,959,983,953,954,970,964,990,1004,1003,1002,967,1028,644,1174,929,926,927,928,930,933,934,935,937,939,940,943,1038,1033,1034
+T	stellamore-t950s	Stellamore	Stellamore T950S projector (Droidlogic be30a3, Amlogic txhd2)	Android 13	1494,1305,1049,1050,1048,1047,254,246,256,257,490,491,269,214,250
+T	strong-leap-s3	Skyworth	Strong LEAP-S3 box (SkyworthDigital YDA, Amlogic S905Y4), Italy	Google TV 14	214,250,233,788,855,212,267,486,493,464
+T	super-general-cvte-t972	Super General	Super General 55" 4K (CVTE TP.SK708D.PC821, Amlogic T972, x30a4, 1 GB), Saudi Arabia	Android 9	1056,243,368,393,386,388,391,1046,389,1427,218,472,633,381,382
+T	tcl-32es570f	TCL	TCL 32ES570F (C06, C06_2K_GB, MStar mt5867, 939 MB), Italy	Android TV 11	1091,1107,1141,1082,34,1080,1119,1120,472,486,504,508,490,485,502,476,492,481,466,458,1132,1069,1138,1094
+T	tcl-32l5a	TCL	TCL 32L5A (C06, model "Smart TV", 1 GB)	Android TV 11	1135,1091,1107,1141,1082,1078,1120,632,1072,472,486,502
+T	tcl-32s334	TCL	TCL 32S334 (BeyondTV5, North America, Realtek RTD2851)	Android TV 9	1070,1082,1131,472,502,480,1078,506,476,1067
+T	tcl-32s5400a	TCL	TCL 32S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB), 2023	Android TV 11	1135,1091,1107,1141,1082,1069,1094,1078,472,486,504,508,1041,1300
+T	tcl-32s5k	TCL	TCL 32S5K (C06, C06_2K_GB, MediaTek MT9221, 918 MB), EU	Android TV 11	1135,1091,1107,1141,1082,34,472,486,504,508,490,493,502,476,498,492,481,466,1132,1069,1138,1094
+T	tcl-32sf560-fire-tv	TCL	TCL 32SF560 (TCL Fire TV, AFTSHN02, shine)	Fire OS 7.7.1.7 / Android 9	171,129,131,113,155,175,182,140,141,210,146,145,112,96,169,94,148,159,142,143,99,98,121,153,82,86,132,209,203,162,170,127,90,91,137,139,166,187,158,178,193,165,196,189,176,179,134,128,149,144,198,84,92,638,639,75,76,78,80,79,81,172,173,85,122,93,89,110,180,216,254,97,195,163,109,160,200,114,115,116,117,118,119
+T	tcl-40s5400a	TCL	TCL 40S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB)	Android TV 11	1135,1091,1107,1141,1082,34,472,486,504,508,490,493,502,476,498,492,481,466,1132,1069,1138,1094
+T	tcl-43c645	TCL	TCL 43C645 (Smart TV Pro, Realtek RTD2851 / R51MT05, V8-R51MT05-LF1V652); also TCL 50C635 / 60C635 (G03_4K_GB, Realtek rtd288o), Spain	Google TV launcher on Android TV 11	1070,1080,1082,1107,1101,1106,485,472,484,493,1134,1063,1091,1097,1128,490,504,1487,1136,1103,1124,1098,1141,1135,1074,1116,1105,1092,459,481,508,486,1088,1072,1132,476,1067,1102,495
+T	tcl-43ep660	TCL	TCL 43EP660 (Europe, BeyondTV, Realtek rtd285o, V8-R851T02-LF1V378)	Android TV 9	1070,1066,1135,496,1079,1101,1082,502,480,1131,1060,1078,254,1094,1069,1138,1132,486,1064,476,495,487,1067,1102,1103,1107,501
+T	tcl-43p615	TCL	TCL 43P615 (Europe, BeyondTV, Realtek RTD2851, AR06)	Android TV 11	1070,472,502,485,484,34,1106,1128,1141,1101,1082,1091,1135,1080,1078,1134,1104,1132,476,495,1067,1102,1116,1103,1060,466,754,508,83,403,404,1217,395,1045,1481,1487,632,271,486,254,227
+T	tcl-43p725	TCL	TCL 43P725 (Smart TV Pro, BeyondTV4, Realtek rtd288o), Italy	Android TV 11	1106,1070,1091,1128,1141,1101,1082,1104,1074,1116,1120,1097,472,485,502,466,459,508,504,486
+T	tcl-43s450f-ca	TCL	TCL 43S450F-CA (S4 Fire TV Edition, AFTDEC012E, ginza, MediaTek), Canada	Fire OS 8.1.8.5 / Android 11	96,140,141,210,146,145,112,94,176,108,132,148,209,171,86,131,158,129,134,178,155,128,175,165,193,196,177,91,166,137,97,195,139,170,162,52,316,1217,275,204,179,144,157,188,124
+T	tcl-43s5400a	TCL	TCL 43S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB)	Android TV 11	1135,1091,1107,1141,1082,34,1069,1094,1078,1120,1101,472,486,504,508,490,485,502,476,495,459,493,466
+T	tcl-43s5k	TCL	TCL 43S5K / 32V5C (G13, G13_2K_GB, MediaTek MT9221/MT5867, 1 GB), India; also a G13 unit from Brazil, a 40" V5C on AU13 and a 32V51C from Indonesia (AU13)	Google TV 14	1101,1098,14,485,1072,486,472,267,476,671,493,463
+T	tcl-50c725k	TCL	TCL 50C725K (Smart TV Pro, BeyondTV4/BeyondTV6, RTD2851M, Realtek rtd288o, 2 GB), AR10 build	Android TV 11	1128,1074,1106,1082,1101,1070,1104,34,485,472,484,490,1080,1072,1088,1116,476,481,492,486,754,48
+T	tcl-50dp660	TCL	TCL 50DP660 / L49C2US ("Percee TV", tcl_eu, MediaTek MT5658 / board mt5891, V8-T658T01-LF1V602 / V570)	Android TV 8.0	501,502,480,504,486,476,487,1060,1107,1116,1136,1132,1145,1064,1082,1131,1099,1081,1138,1069,1094,1111,34,430,431,1487
+T	tcl-50ep680	TCL	TCL 50EP680 (Europe, BeyondTV, Realtek rtd285o)	Android TV 11	1070,1128,1141,1082,1104,1106,1078,1080,1107,476,495,1067,502,504,486,508,482,472,466,657,302,668,815,856,1178,1223,1431,1434,1433,1371,653,313,53,67,311,327,763,1148,1192,1325,1368,1345,325,54,363,1147,1341
+T	tcl-50j7000a	TCL	TCL 50J7000A (Thailand, BeyondTV, Realtek RT2851 / rtd285o, AR04, V8-R851T02-LF1V674)	Android TV 11	1070,34,472,485,484,1128,1141,1106,1101,1082,1104,1078,502,504,486,508,490,83,1178,407,1224,1488,476,495,1067
+T	tcl-50p615	TCL	TCL 50P615 (Greece and Türkiye, BeyondTV, Realtek RTD2851 / rtd285o, AR05)	Android TV 11	1070,472,502,485,484,34,1106,1127,1128,1141,1101,1082,1091,1135,1078,1134,1132,476,495,1067,1102,508,524,54,1161,1464,254,227,501
+T	tcl-50p735	TCL	TCL 50P735 (BeyondTV4, Smart TV Pro)	Google TV 11	1070,1098,1107,1141,1128,1082,1074,1106,504,486,508,472,484,485,14,459,1091,1119,1089,1105,1097,1132,1072,1101,1134,1120,1092,1080,1136,1063
+T	tcl-55a300w	TCL	TCL 55A300W picture-frame TV (2023, G08, G08_4K_US_NF, MediaTek MT9653), US	Google TV 12	1125,1101,1082,1093,1084,1128,1080,1098,472,1105,254,490,484,1135,1116,1074,1092,1120,504,486,493,464
+T	tcl-55c715	TCL	TCL 55C715 QLED (Europe, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V606); also TCL 55C718 (Finland, same build)	Android TV 9	1070,472,496,485,484,34,502,480,1107,1101,1082,1079,1134,1063,1097,1132,1078,1103,1060,1136,476,487,1067,1102,495,1131,1064,1135,481,254,490,491,466
+T	tcl-55c725	TCL	TCL 55C725 (Smart TV Pro, BeyondTV4, G03_4K_GB, Realtek R51MT05, V8-R51MT05-LF1V620), Italy; also TCL 65C655 Pro (same build)	Google TV launcher on Android TV 11	1128,1141,1074,1106,1107,1082,1101,1070,485,14,472,484,490,1378,1063,1091,1097,1134,504,486,481,1105,1132,1060,1487,1080,463,493
+T	tcl-55c745	TCL	TCL 55C745, 2023 (G08, G08_4K_GB, MediaTek tcl9618)	Google TV 14	1101,1082,1084,1128,1141,1074,1135,1091,1080,425,1098,472,267,214,250,233,677,681,1105,1114,254,490,484,1092,1120,1061,1116,1132,1083,1089,463,486,1072,1063,685,1062,670,674,504,506,508,754,756,83,1486,1,321,1487,464,493
+T	tcl-55c7k-uk	TCL	TCL 55C7K QD-Mini LED, 2025, UK (G08, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1084,1082,1105,1114,1116,1091,14,485,472,267,486,476,508,754,756,1103,1100,1089,1132,1088,1120,493,463
+T	tcl-55c815	TCL	TCL 55C815 (2020, Europe/Denmark, BeyondTV2, Realtek rtd285o)	Android TV 11	1070,34,472,485,1128,1141,1106,1101,1082,502,504,486,484,490,1078,525,524,466
+T	tcl-55ep640	TCL	TCL 55EP640 (Greece, BeyondTV, Realtek RTD2851 / rtd285o, AR04)	Android TV 11	1070,472,502,485,484,34,1106,1127,1128,1141,1101,1082,1091,1135,1080,1078,1134,1132,476,495,1067,1102,508,1045,1464,591,254,227,501
+T	tcl-55p638	TCL	TCL 55P638 (Smart TV, BeyondTV4)	Android TV 11	493,1070,1098,1091,1082,1074,1141,1107,1128,1106,1101,1135,1080,1104,1105,1120,476,495,1067,1116,14,472,486,504,508,485,490,48,83,754,1487,1072,481,1100,1378,1088
+T	tcl-55p7k	TCL	TCL 55P7K, Middle East (G10, G10_4K_GB, Realtek RTD2875P)	Google TV 12	1484,1124,1098,1135,472,1141,1074,1128,1107,1096,1101,14,1084,1082,1093,1091,1105,1114,1116,1120,464,493,754,83,405,802,635,1045,504
+T	tcl-55p8ls	TCL	TCL 55P8LS QD-Mini LED, Vietnam (G10, G10_4K_GB_32BIT, Realtek rtd6748)	Google TV 12	1484,1124,1098,1135,472,1141,1074,1128,1107,1096,1101,14,1084,1082,1093,1091,1105,1114,1089,1061,1116,1120,1100,1103,481,493,464,463,83,508,504,486
+T	tcl-55q6cx1	TCL	TCL 55Q6CX1 (Smart TV Pro, G08, G08_4K_GB, MediaTek)	Google TV 12	1080,1101,1105,1114,1098,1116,1120,1083,1100,1061,1092,504,492,463,254,493,464
+T	tcl-55s470g	TCL	TCL 55S470G (G10, G10_4K_US_NF, Realtek), US	Google TV 12	1484,1098,472,1135,1128,1107,1096,1117,1101,14,1084,1082,1093,1105,1114,1089,1132,1061,481,486,1091,463,476,458,508,504,1116,498,493
+T	tcl-55s546-us	TCL	TCL 55S546 (5-Series, G03_4K_US, BeyondTV4, GTV93), US	Google TV 11	1070,1145,472,1080,1107,1101,1082,1141,14,485,484,1091,1135,1105,1063,1378,490,486,1088,1116,1067,493,463
+T	tcl-58s571f-fire-tv	TCL	TCL 58S571F (TCL Fire TV, AFTDEC012E, ginza, MediaTek mt5896), US	Fire OS 8 / Android 11	155,171,175,134,158,129,131,210,146,145,112,108,162,170,172,173,81,79,177,90,91,137,139,127,682,157,159,166,128,187,161,120
+T	tcl-65c6k-google-tv	TCL	TCL 65C6K (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618 / mt5896, SoC MT9689), Latin America	Google TV 14	1098,1135,472,267,214,250,233,1074,1128,1107,1096,1101,1141,1080,14,485,1084,1082,1093,1105,1114,1116,1091,1061,486,508,476
+T	tcl-65c725	TCL	TCL 65C725 (Smart TV Pro, BeyondTV4)	Android TV 11	1070,1080,1082,1107,1134,1101,1106,1063,34,502,485,472,484,1091,1097,1128,490,493,1067
+T	tcl-65c735	TCL	TCL 65C735 (Smart TV Pro, G05, MediaTek), France; also TCL 55C728, Turkey, TCL 65C935, France, and TCL 65C745, France	Google TV 11	1124,1091,472,485,1141,1107,1101,1135,1080,1128,1082,1487,508,486,504,1088,1132,1104,1092,481,490,484,476,495,1067,1116,1062,670,493
+T	tcl-65c7k-google-tv	TCL	TCL 65C7K (Smart TV Pro, G08, G08_4K_GB, MediaTek mt5896), Brazil	Google TV 14	1124,1098,1135,472,267,1074,1128,1107,1096,1101,1141,1084,1082,1093,1105,1114,1116,1091,14,485,476,1132,1088,50,698,840,493
+T	tcl-65c7l-google-tv	TCL	TCL 65C7L (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), 2025, Australia	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1084,1082,1093,1105,1114,1116,1091,14,485,472,267,486,1100,48,1061,493,464,463
+T	tcl-65c8l-google-tv	TCL	TCL 65C8L (Smart TV Pro, G17, G17_4K_GB, MediaTek tcl9655), 2025, Australia	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1080,702,1084,1082,1093,1105,1114,1091,1117,14,485,472,267,1100,1061,493,463,464
+T	tcl-65ep640	TCL	TCL 65EP640 (Finland, BeyondTV, Realtek RTD2851 / rtd285o, AP06)	Android TV 9	1070,472,502,480,485,484,34,496,1101,1082,1078,1134,1132,1131,1064,1079,476,495,1067,1102,482,486,1103,1060,498,254,227,501
+T	tcl-65ep68	TCL	TCL 65EP68 (Europe, BeyondTV, Realtek RTD2851 / rtd285o, V8-R851T02-LF1V722)	Android TV 11	1070,1128,1080,1141,1106,1107,1082,1078,1075,1101,1134,502,466,472,486,485,484,490,481,492,34,1067,1102,476,495,458,1103,1060,1132,83,403,524,754,1481,504,506,508
+T	tcl-65q550g	TCL	TCL 65Q550G (TCL Smart TV, Google TV 11, V8-R51MT08-LF1V095.021344)	Google TV	1124,1091,472,485,1141,1107,1101,1135,1080,1128,1082,1487,508,486,504,1088,1132,1104,1092,481,490,484,476,495,1067,1116,1062,670,493
+T	tcl-65q650g	TCL	TCL 65Q650G (US Q6 2023, BeyondTV4, Realtek RTD2851 / R51MT08, V8-R51MT08-LF1V095, 2 GB)	Google TV launcher on Android TV 11	1070,1082,1107,1101,485,472,484,14,1135,1134,493,1171,1481,1074,1125,1141,428,486,504,1116,1091,1063,1105,490,1080,1097
+T	tcl-65qm8l-google-tv	TCL	TCL 65QM8L (Smart TV Pro, G17, G17_4K_US, MediaTek tcl9655), 2025, US	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1080,702,1084,1082,1093,1105,1114,1117,14,485,472,267,1061,493,463,464
+T	tcl-65x10	TCL	TCL 65X10 QLED (France, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V363)	Android TV 9	1070,472,496,485,484,34,502,480,1107,1101,1082,1079,1063,1097,504,486,482,1116,1104,1487,476,487,1067,1102,495,1135,481,254,490,491,1131,1064,466,501
+T	tcl-75p635	TCL	TCL 75P635 (Smart TV, BeyondTV4, G07), AR07 build	Android TV 11	493,1091,1141,1107,1082,1074,1101,1104,1080,1135,1128,1088,1119,1120,1097,1132,1063,1134,1060,1067,14,472,504,490,481,1323,486
+T	tcl-75p8k	TCL	TCL 75P8K, Europe / Nordics (G10, G10_4K_GB / C6KS, Realtek RTD2875P / rtd6748)	Google TV 12	1124,1091,1135,1134,1096,472,485,1141,1074,1089,463,481,254,268,269,262,215,493,464,1487,400,1293,46,486
+T	tcl-85rm7l-google-tv	TCL	TCL 85RM7L (G08, G08_4K_GB, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1084,1082,1105,1114,1116,1091,1061,14,485,472,267,486,463
+T	tcl-ak30a5	TCL	TCL ak30a5 (China, Amlogic)	Android TV 9	1071,1070,1087,1086,1121,1090,1109,1065,1072,1077,1144,1134,1129,1098,623
+T	tcl-beyondtv	TCL	TCL BeyondTV (India)	Android TV 9	1070,1128,1141,1082,1131,1104,1064,502,480,504,486,508
+T	tcl-beyondtv-pl	TCL	TCL BeyondTV, Poland (Realtek RTD2851, AP03, 2 GB)	Android TV 9	1070,472,496,485,484,34,502,480,1107,1101,1082,1079,1132,1097,476,487,1067,495,1103,1060,506,1432,1045,1177,1131,1064
+T	tcl-beyondtv-rt2851	TCL	TCL BeyondTV, EU/Nordic (Realtek RTD2851, V8-R851T02-LF1V606)	Android TV 9	1070,472,496,485,484,34,502,480,1107,1101,1082,1079,504,1132,1134,1063,1097,1103,1060,1136,1131,1064,476,487,1067,1102,495
+T	tcl-beyondtv2-android-11	TCL	TCL BeyondTV2, Android 11 build (AR05, Realtek rtd285o); also sold as the Hitachi CDH-LE554KSMART22 (Argentina)	Android TV 11	1106,1070,1128,1141,1091,1101,1082,1127,1104,472,485,476,495,1067,1102,1116,1103,1060,498,466,459
+T	tcl-beyondtv2-latin-america	TCL	TCL BeyondTV2 (Latin America / Brazil, Realtek RTD2851); also confirmed on a 55" unit	Android TV 9	1070,1128,1127,1104,1101,1135,1134,1078,1141,1131,1064,1082,502,504,486,254,1115,476,495,1116,458,508,466,492,481,487,227
+T	tcl-beyondtv4-uk	TCL	TCL Smart TV Pro, UK Freeview Play (BeyondTV4 / BeyondTV6, Realtek rtd288o, 2 GB, AR05)	Android TV 11	1106,1070,1141,1101,1082,1080,1104,1091,472,485,502
+T	tcl-c635	TCL	TCL C635 (Smart TV Pro, BeyondTV4, Realtek rtd288o, Android 11/SDK 30), Brazil	Android TV 11	1106,1070,1098,1141,1074,1107,485,1072,1088,1082,1105,1134,1085
+T	tcl-c755-google-tv	TCL	TCL C755 QD-Mini LED, 2024, Australia and UAE (G08, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1084,1082,1093,1105,1114,1116,1091,14,485,472,267,486,508,48,458,1062,670,674,1103,1100,1089,1132,1088,1061,463,493
+T	tcl-c845x2-google-tv	TCL	TCL 75C845X2, UK/Europe (G08_4K_GB, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1074,1128,1107,1096,1101,1141,1084,1082,1093,1105,1114,1116,1091,14,485,472,267,486,508,504,48,1103,1100,1132,1088,1061,506,463,493
+T	tcl-c89b-google-tv	TCL	TCL C89B 85", 2024, a local variant of the C855 (G08, G08_4K_GB, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1100,1074,1128,1107,1096,1101,1141,1080,1084,1082,1105,1114,1116,1091,1061,14,485,472,267,486,1089,1092,1120,504,214,233,250,463,493,464
+T	tcl-g03-google-tv	TCL	TCL Smart TV Pro (G03, G03_4K_GB / G03_4K_US, BeyondTV4, Realtek R51MT05, V8-R51MT05-LF1V620 / LF1V813), Middle East and US firmware	Google TV 11	1070,1098,472,1080,1107,1101,1106,1082,1128,1141,14,485,484,1091,1135,1105,1063,1378,490,486,1088,754,83,508,504,1132,1089,1074,1072,476,495,1067,1116,1102,458,1103,1060,493,463
+T	tcl-g05-google-tv	TCL	TCL Smart TV Pro (G05, G05_4K_US, MediaTek MT5889); also TCL 55Q750G	Google TV 11	1125,1074,1126,1141,1107,1101,1135,1080,1119,1124,1091,1082,1105,1089,1132,1088,14,472,481,463,508,486,504,493,476,1067,495,1116,458
+T	tcl-g06-google-tv-indonesia	TCL	TCL 40" Smart TV (G06, MediaTek MT9221 / T221, AR2101, V8-T221T02-LF1V058), Indonesia	Google TV 11	1082,1107,1101,1141,1080,1134,1135,1091,1093,1116,1078,1120,485,472,484,490,459,14,504,486,508,1072,1132,83,1149,803,74,458,481,476,495,1102
+T	tcl-g07-google-tv	TCL	TCL Smart TV (G07, G07_4K_GB_NF, Realtek RTD2851A, 2 GB)	Google TV 11	1124,1091,1134,472,485,484,1141,1074,1080,1107,1101,1104,1128,1135,1082,1093,14,1060,1103,476,1067,495,1120,1063,490,83,508,486,504,1132,1088,635,493,463
+T	tcl-g08-au-android12	TCL	TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Australian firmware	Google TV 12	1080,1084,1082,1093,1105,1114,1098,1092,1120,1083,1100,1089,1061,1091,1063,634,685,677,681,463,492,254,472,1141,1074,83,464,493
+T	tcl-g08-eu-android12	TCL	TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Europe/UK firmware	Android TV 12	1080,1101,1084,1092,1105,1114,1098,1072,1116,1120,1083,1100,1089,1061,1063,634,685,674,677,681,504,492,463,254,1074,1082,1135,1141,472,490,484,486
+T	tcl-g08-us-google-tv	TCL	TCL 75T7 / 55Q77K (Smart TV Pro, G08, G08_4K_US, MediaTek tcl9618), US firmware	Google TV 14	1125,1101,1082,1093,1084,1128,1080,1098,472,267,214,250,233,1105,1092,1120,1114,254,490,484,1135,1072,1074,1116,1062,670,674,403,616,1171,1217,504,509,83,486,464,493
+T	tcl-g09-google-tv	TCL	TCL Smart TV Pro (G09, G09_4K_GB, Amlogic T5M, 2 GB), UK firmware, Brazil	Google TV 12	1124,1098,1096,472,510,702,1074,1141,1128,1107,1101,14,1117,1100,1091,1116,1134,1095,1135,1084,1082,1093,498,1105,1114,1089,1061,1092,481,486,504,508,463,458,1132,493
+T	tcl-g10-google-tv	TCL	TCL 55" 4K Google TV, 2023 (G10, G10_4K_US_NF); also TCL 55P6K, Spain and TCL 43P69K, Netherlands (G10_4K_GB_NF_32BIT)	Google TV 12	1125,1074,1128,1107,1096,1117,1084,1082,1105,1114,1089,1132,1061,14,472,481,463
+T	tcl-l40s66e	TCL	TCL L40S66E (C06, C06_2K_GB, MediaTek MT9221, 1 GB), Argentina	Android TV 11	472,34,485,490,502,1107,1141,1101,1082,1134,1135,1091,459,1120,493
+T	tcl-mt9655-cn-android14	TCL	TCL / FFalcon China (tcl9655_cn, MediaTek MT9655 "merak", UTT2.250416.001 AU01)	Android 14	1071,1110,1145,1098,1068,1073,1144,1109,1114,1134,1065,1086,1087,1136,1061,901,1077,1123,1089,1102,306,1130,1093,1092,1139,1112,1122
+T	tcl-q10g-pro	TCL	TCL 55Q10G Pro (China, tcl_mt5879_cn, MediaTek MT9952)	Android TV 11	1071,1110,1070,1145,1098,1113,1065,1068,1073,1144,1109,1114,1134,34,1086,1087,1136,1061,1135,1140
+T	tcl-q7c-google-tv	TCL	TCL Q7C (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), European firmware	Google TV 14	1101,1082,1084,1128,1141,1074,1135,1091,1098,472,267,214,250,233,1105,1114,254,490,484,1092,1120,1061,1116,1132,476,1062,670,674,1103,1100,754,756,83,504,486,464,493
+T	tcl-qm6k-google-tv	TCL	TCL QM6K Pro, 2025 (G08, MediaTek tcl9618)	Google TV 14	1124,1098,1135,1125,1074,1128,1107,1096,1117,1101,1084,1082,1093,1105,1114,1072,1132,1116,14,472,267,463,486,508,493
+T	tcl-tc8000-ay30a2	TCL	TCL tc8000_ay30a2 (China, Amlogic ohm, TC8000, 3.8 GB)	Android 11	1071,1070,1098,1073,34,1113,1087,306,1086,1109,1065,1072,1077,1144,1134,1089,1114,1139,1122,1143
+T	tcl-uniontv-latin-america	TCL	TCL UnionTV, Latin America (TCL-built like Thomson 32HE5800, Realtek RT2841); also confirmed on a TCL 32S6500S and L40S6500 (persist.tcl.client_type TCL-LA-RT41KB-S1)	Android TV 9	1070,472,496,502,480,1107,1108,479,478,34,1082,1064,1131,1135,1078,1141,504,486,482,254,1134,476,763,1486,466,492,481,487,234,268,227,1076
+T	telesystem-ont2hd	Tele System	Tele System TS ON T2/HD (ONT2HD, SDMC, Amlogic), Italy	Android TV 11	850,852,851,27,476,481,502,508,485,504,472,486
+T	thomson-32he5800	Thomson	Thomson 32HE5800 (TCL-built UnionTV, Realtek RT2841), Spain	Android TV 9	1070,472,496,34,485,502,480,1064,1135,1082,1134,1141,1131,486,482,504,1132,1138,1069,1094,476,487
+T	thomson-43rt1055	Thomson	Thomson 43RT1055 FA Series (SPPL-built, sauve, Realtek RTD2841A), India	Android TV 14	1467,472,267,214,250,233,502,25,1187,832,490,508,838,504,486,843,326,458,824,497,466,829,501
+T	thomson-sppl-4k-sw6h	Thomson	Thomson SPPL 4K Google TV (Skyworth SW6H, MediaTek, same board as `skyworth-sw-22sa/`), India, ~1.9 GB	Android TV 14 (Google TV home)	472,267,886,888,214,250,233,897,895,14,892,1335,334,65,733,896,899,236,235,490,504,486,464,493
+T	thomson-t32rtl6000	Thomson	Thomson T32RTL6000 (SCBC, Realtek; Android reports model `ATV R1`)	Android TV 9	502,480,459,286,829,472,496,279,26,254,476,1187,754,83,1480,504,1367,1320,1362,1363,1360,1361,486,508,282,284,842,826,280,289,295,296,290,278
+T	tivo-stream-4k	TiVo	TiVo Stream 4K (SEI Robotics IPA1104HDW, SEI400TV, Amlogic S905Y2, NES)	Android TV 12	472,485,751,745,746,1162,502,28,254,481
+T	tornado-65ua1400e	Tornado	Tornado 65UA1400E (El Araby, Skyworth-built SW4H, MediaTek m7332), Egypt	Android TV 11	472,485,484,254,895,885,8,897,892,65,733,822,240,215,262,269,230,225,226,490,256,502,478
+T	toshiba-65ua2363dg	Toshiba	Toshiba 65UA2363DG (Vestel-built, BODRUM_Toshiba, finch, MediaTek m7332), France	Android TV 14	1184,1182,1183,1181,214,250,233,485,472,267,236,235,242,230,225,226,490,261,260,502,466
+T	toshiba-cosmos-android-tv	Toshiba	Toshiba (Vestel Cosmos170, yeoksam, MediaTek), Spain	Android TV 11	1184,1335,37,502,478,472,490,504,486,459,466,506,508,83,693,688,501
+T	toshiba-fire-tv-aftha004	Toshiba	Toshiba Fire TV (AFTHA004, hazel)	Fire OS 7 / Android 9	155,156,171,175,182,140,141,210,146,145,112,162,170,127,90,91,137,139,93,403,1337,524,617,809,1172,1481,791,1315,1052,1299,646,618,66,654,758
+T	turkcell-tv-plus-4k-box-dv6069y	Turkcell	Turkcell TV+ 4K Box (SDMC DV6069Y, Amlogic), Turkey, operator streaming box	Android TV 10	472,496,411,850,502,852,27,849,476,458,506,504,486,481,254,220,234
+T	tuvio-td43ufbcv5	Tuvio	Tuvio TD43UFBCV5 (Changhong AI PONT, DVB96, MediaTek m7632), Russia	Google TV 14	1467,214,250,233,472,267,603,598,486,490,504,754,83,508,463,493,464
+T	verizon-stream-tv	Verizon	Verizon Stream TV, 1st gen (WNC JS8V, Amlogic), US	Android 12	1179,476,458,466,481,492,504,508,509,524,234,500,1180
+T	vidda-c1s-mt9669	Vidda	Vidda C1S 4K laser projector (VIDAA_TV, device MT9669, board m7642), China JuUI	Android 9	562,566,572,573,556,571,587,557,564,555,558,554,642,578,640,641,254
+T	vidda-mt9653	Vidda	Vidda VIDAA_TV (Hisense sub-brand; device MT9653, board mt5879), China JuUI	Android TV 11	562,569,566,572,573,556,571,589,587,557,564,696,555,558,554,642,588,586,577,578,640,1193,641,254,655
+T	vision-2024vision43stv	Vision	Vision 2024VISION43STV (CVTE TP.T950D4T.PB751, Amlogic T950D4, 1 GB), Europe	Android 13	368,393,370,1308,386,391,388,383,384,753,88,83,151,1161,1324,1148
+T	vu-4k-lushan	Vu	Vu 4K (HVCL, lushan, MediaTek), India	Google TV 12	1206,472,14,1202,486,504,568,1200,1211,739,1196,493
+T	vu-premium-fhd-43-hamamatsucho	Vu	Vu Premium FHD 43-inch (Smart 2K ATV4, hamamatsucho), India	Android TV 9	502,480,372,373,1335
+T	vu-vibe-tv	Vu	Vu VIBE TV (KONKA, bandra, Realtek), India	Google TV 14	1467,472,485,476,504,827,828,659,463
+T	wanbo-x5-pro	Wanbo	Wanbo X5 Pro projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Australia	Google TV 14	472,267,485,853,3,789,854,214,250,233,788,855,212,254,236,235,221,230,237,490,256,257,486,504,476,508,481,464,493
+T	xgimi-horizon-s-pro	XGIMI	XGIMI Horizon S Pro / Halo+ projector (XK03H, xgimigalileo, MediaTek)	Android TV 11	1335,1228,1226,1233,1227,472,39,502,486,504,481,508,83,1148,476,458,498,1231,1232,1230,1225,466
+T	xgimi-mogo-2	XGIMI	XGIMI MoGo 2 projector (MoGo, xgimiapollo, pokemon)	Android TV 11	1229,1227,472,1148,1230,458,459,1236
+T	xgimi-mogo-3-pro	XGIMI	XGIMI MoGo 3 Pro projector (G0035, altai, MediaTek)	Google TV 14	1335,1226,1233,1227,472,493,463,504,486,481,1,476,495,458,498,1235,1234,1232,1230
+T	xgimi-mogo-4	XGIMI	XGIMI MoGo 4 projector (WK08K, altai, MediaTek)	Google TV 14	1335,1226,1233,1227,472,267,733,214,250,233,485,493,486,508,481,476,495,498,1230,403,801,464
+T	xgimi-mogo-4-laser	XGIMI	XGIMI MoGo 4 Laser projector (WK03K, altai, MediaTek)	Google TV 14	1335,1226,1233,1227,472,267,214,250,233,485,486,508,481,476,495,1230,493
+T	xiaomi-mi-box-3	Xiaomi	Xiaomi Mi Box 3 (MIBOX3, once), streaming box	Android TV 9	725,1466,472,496,715,716,1289,502,44,476,487,709,721,498,83,754,508,507,504,486,494,481,254,501
+T	xiaomi-mi-box-s	Xiaomi	Xiaomi Mi Box S (MIBOX4, oneday), streaming box	Android TV 9	725,1466,472,496,1273,706,715,716,1289,502,44,476,487,458,709,721,498,494,481,254,466,501
+T	xiaomi-mi-box-s-2nd-gen	Xiaomi	Xiaomi Mi Box S 2nd gen (MiTV-AFKR0, jaws), streaming box	Google TV 11	725,1278,472,485,718,716,717,715,1289,44,1273,83,504,486,254,493
+T	xiaomi-mi-box-s-android12	Xiaomi	Xiaomi Mi Box S (MIBOX4, oneday), streaming box, Android 12 update	Android TV 12	725,1278,715,716,717,502,1289,709,707
+T	xiaomi-mi-tv-4a	Xiaomi	Xiaomi Mi TV 4A (MiTV-MOOQ1)	Android TV 10 and 11	725,1278,715,716,717,1289,1244,1270,1269,709,1273,1240,41,1249,486,472,462,1335,501,502,480
+T	xiaomi-mitv-aesp0	Xiaomi	Xiaomi MiTV-AESP0 stick (aquaman, 1 GB)	Android TV 9	725,472,496,1466,715,716,1289,502,42,44,395,763,462,486,1072,1288,1366,706,721,1242,494,504,508,493,485,484,251,257,256,491,490,467,215,262,269,254,261,260,225,226,466,227,707
+T	xiaomi-mitv-afmu0	Xiaomi	Xiaomi TV Box S 3rd gen (MiTV-AFMU0, twilight, Amlogic), streaming box	Google TV 14	725,1278,1282,472,267,715,716,717,718,1289,32,1269,1286,1246,403,1216,508,486,481,1249,1263,721,254,708,493
+T	xiaomi-mitv-afmu1	Xiaomi	Xiaomi TV Stick 4K 2nd gen (MiTV-AFMU1, twilight, adastra, Amlogic), streaming stick	Google TV 14	725,1278,1282,472,267,214,250,233,715,716,717,718,1289,32,508,486,481,721,254,756,257,235,464,493
+T	xiaomi-mitv-ansp0	Xiaomi	Xiaomi MiTV-ANSP0 (小米电视5 Pro 65", jobs, Amlogic), China firmware 23.6.5.3226, 4 GB RAM	Android TV 9 (CN build)	722,725,1278,1280,1253,705,264,1289,713,452,418,1270,1245,1249,1279,708,1275,1252,704,1255,1283,1259,1272,1243,1261,1268,1277,1284,1285,1248,712
+T	xiaomi-mitv-astp0	Xiaomi	Xiaomi MiTV-ASTP0 (mulan, sold as L55M7-EA), China firmware 22.12.2.1630, 1.5 GB RAM	Android TV 9 (CN build)	722,725,1278,705,1271,264,1289,713,1267,1270,1274,1245,1259,1285,1249,708,1275,1268,1252,1283,712,1257,1260,254,1247,1250,416,1286,1246,1266,1284,1248,700,1264,1265,710,1277,918
+T	xiaomi-mitv-astp1	Xiaomi	Xiaomi MiTV-ASTP1 (maverick), China firmware 2.40.641.0514.cn, 1 GB RAM, 720p	Android TV 9 (CN build)	722,725,705,1271,264,1289,713,452,418,1270,1274,1245,1249,1279,708,1275,1268,757
+T	xiaomi-mitv-astr0	Xiaomi	Xiaomi Redmi Smart TV A Pro 55" 2025 Energy-saving (MiTV-ASTR0, blueplanet, Amlogic), China firmware OS3.0.106.0.USTAATV, 3 GB RAM	Android 14 (HyperOS 3, CN build)	725,1280,1271,711,723,1289,713,1267,418,1245,214,232,250,233,1252,1256,1257,1259,1275,1283,708,1279,1277,1270,714,1258
+T	xiaomi-mitv-axfr0	Xiaomi	Xiaomi MiTV-AXFR0 (rango, Amlogic, 1 GB), India	Android TV 11	725,1278,472,715,1289,502,43,719,1270,1288,1269,1286,709,1249,1041,1337
+T	xiaomi-mitv-axfr1	Xiaomi	Xiaomi MiTV-AXFR1 (rango, Amlogic, 1 GB), India	Android TV 11	725,1278,472,715,1289,502,43,717,1270,1255,1288,1269,1286,709,1273,1249,486,504,707,646,1041,510,508,739,441
+T	xiaomi-mitv-axso0	Xiaomi	Xiaomi MiTV-AXSO0 (dangal; Mi TV 4C Pro 2019 / 4A Pro)	Android TV 9	725,1278,472,496,715,1289,1244,502,480,43,453,717,63,1270,1255,1273,1288,476,487,458,709,1269,1286,1249,486,504,708,433,1053,424,401,396,1368
+T	xiaomi-mitv-axso2	Xiaomi	Xiaomi MiTV-AXSO2 (dangalUHD, India, 2 GB)	Android TV 9	725,1278,472,496,715,1289,1244,502,480,41,43,717,63,1270,1255,1273,1288,1249,708,482,504,486,508,1072,1287,1316,220,234,254,481,264,227
+T	xiaomi-mitv-ayfr0	Xiaomi	Xiaomi TV Stick 4K (MiTV-AYFR0, soul, Amlogic), streaming stick	Android TV 14	725,1278,472,267,485,214,250,233,236,235,257,490,715,716,717,1289,32,42,44,1273,754,756,83,508,486,481,721,1249,254,466
+T	xiaomi-mitv-mffu0	Xiaomi	Xiaomi TV S Pro 100 Mini LED 2025 (小米电视 S Pro 100, L100MB-SP, MiTV-MFFU0, finch, MediaTek), China firmware OS3.0.115.0.UFFMATV, 4 GB RAM	Android 14 (HyperOS 3, CN build)	722,725,724,1280,705,418,713,1267,1289,1279,1239,704,1256,1245
+T	xiaomi-mitv-mftr0	Xiaomi	Xiaomi MiTV-MFTR0 (freeguy, MediaTek mt9653), China firmware OS2.0.23.0.RFTMATV (HyperOS TV 2)	Android 11 (HyperOS TV 2, CN build)	725,1280,1271,723,1289,713,1267,418,1245,422,1252,1256,1257,1259,1275,1283,708,1279,1277,1270,714,1258
+T	xiaomi-mitv-moeu0	Xiaomi	Xiaomi TV S Mini LED 75 2025 (MiTV-MOEU0, ladybird, MediaTek)	Google TV 14	725,1278,267,472,716,717,718,715,1289,1262,14,1270,508,486,1249,708,721,1263,493
+T	xiaomi-mitv-mooq0	Xiaomi	Xiaomi Mi TV (MiTV-MOOQ0, croods; includes P1 43" EU variant)	Android TV 10 and 11	725,1278,496,472,715,716,1289,1244,41,1270,1240,71,708,707,466,1255,719,1288,733,695,1335,1249,486,647,507,417,502,477,480
+T	xiaomi-mitv-mooq2	Xiaomi	Xiaomi Mi TV P1 43" (MiTV-MOOQ2, croods)	Android TV 11	725,1278,472,715,716,717,1289,41,502,1270,1240,708,707,466,719,1288,733,695,1335,1249,486,1365,476,508,504,1263,721
+T	xiaomi-mitv-moor2	Xiaomi	Xiaomi MiTV-MOOR2 / MOOR4 (venom, MediaTek)	Google TV 11	725,1278,1281,718,716,717,715,1289,485,1335,1270,714,1262,1288,41,709,1269,1286,510,1249,486,493
+T	xiaomi-mitv-mosr4	Xiaomi	Xiaomi MiTV-MOSR4 (irobot, MediaTek)	Google TV 11	725,1278,1281,485,472,718,716,717,715,1289,714,1335,1270,1288,41,1262,254,1269,1286,1249,486,721,708,1273,720,703,493
+T	xiaomi-mitv-mssp0	Xiaomi	Xiaomi MiTV-MSSP0 / Xiaomi Mi TV 4A 32 (amelie), firmware PI.5926	Android TV 9	1278,496,1289,1244,502,480,476,487,1263,708,466
+T	xiaomi-mitv-mssp1	Xiaomi	Xiaomi MiTV-MSSP1 (nino), firmware PI.5925	Android TV 9	725,1278,715,716,1289,1244,502,480,472,496,41,466,707,1270,486,504,1378,254,1249,708,481
+T	xiaomi-mitv-mssp2	Xiaomi	Xiaomi MiTV-MSSP2 (volver, MediaTek), firmware PI.4621, low-RAM	Android TV 9	725,1278,472,496,715,1289,41,502,480,1270,254,486,482,504,501,477
+T	xiaomi-mitv-mssp3	Xiaomi	Xiaomi MiTV-MSSP3 (machuca, MediaTek)	Android TV 11	725,1278,472,715,716,1289,1244,502,41,1270,1273,458,466,707,1249,486,504,708,754,734,83,508,717
+T	xiaomi-mitv-mssp3-android9	Xiaomi	Xiaomi MiTV-MSSP3 (machuca, MediaTek), Android 9 firmware PI.7524	Android TV 9	725,1278,472,715,716,1289,1244,502,41,1270,1273,476,466,707,1249,486,504,708
+T	xiaomi-mitv-mteq0	Xiaomi	Xiaomi TV EA Pro 55" (MiTV-MTEQ0, baymax, MediaTek), China firmware 23.6.26.4028	Android TV 10 (CN build)	722,725,1278,1280,1257,1254,1253,1275,1241,672,732,1271,705,1289,418,712,1335,1245,1267,1264,1265,700,1237,1238,1274,1251,1270,1268,1276,1250,1269,416,1286,1277,1248,1246,1284,1285,1249,1283,1252,710,721,1259,1247,1255,1260,704,708,1279,1263,714
+T	xiaomi-tv-a-pro-2026	Xiaomi	Xiaomi TV A Pro 55"/75" 2026 (MiTV-MZTU0, river, MediaTek)	Google TV 14	725,1278,1282,472,715,716,717,718,1289,14,1270,1273,720,691,493,486,1249,83,508
+T	xiaomi-tv-a43-2025	Xiaomi	Xiaomi TV A43 2025 (MiTV-MOOQ1)	Google TV 11	725,1278,1281,715,716,717,1289,1270,1269,709,1240,41,1335,1249,472,754,83,506,508,504,1436,1194,1291,501,493
