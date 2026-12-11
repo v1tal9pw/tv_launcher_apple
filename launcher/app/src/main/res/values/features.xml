@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.77 (v83) for TCL C6K. Full stability and performance audit: fixed video wallpaper night dimming and SurfaceTexture release race, prevented focus loss when Now Playing hides, auto-cancel Sleep Timer on screen off, improved OTA updater concurrency/offline handling, UTF-8 local ADB buffering and fast Bluetooth/Sound timeouts, moved backup I/O off the UI thread, and eliminated all onDraw allocations.</string>
+    <string name="installed_changes" formatted="false">Release 3.78 (v84) for TCL C6K. Added strict validation for imported settings backups, included added and hidden library app lists in JSON backups (keeping legacy backups compatible), and fixed GitHub API ETag caching to persist atomically with its parsed release response.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>

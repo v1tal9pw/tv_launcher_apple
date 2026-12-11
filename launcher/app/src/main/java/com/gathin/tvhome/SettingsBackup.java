@@ -21,6 +21,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Exports and imports all user launcher preferences (grid, appearance, dock/folder layout,
@@ -35,6 +36,7 @@ final class SettingsBackup {
         final Map<String, Object> settings;
         final Map<String, Object> features;
         final JSONObject layout;
+        Set<String> libraryAdded, libraryRemoved;
 
         Payload(Map<String, Object> settings, Map<String, Object> features, JSONObject layout) {
             this.settings = settings;
@@ -61,7 +63,63 @@ final class SettingsBackup {
                 || key.startsWith("release_")
                 || key.startsWith("weather_cache")
                 || key.equals("weather_last_updated")
+                || key.startsWith("weather_city_locale")
+                || key.equals("weather_city_localized")
+                || key.equals("calendar_last_attempt")
+                || key.equals(Config.SETTINGS_REVISION_KEY)
                 || key.equals("settings_changed_at");
+    }
+
+    /** Validate against the owning preference store, never against types supplied by the file. */
+    static boolean validPreference(boolean features, String key, Object value) {
+        if (key == null) return false;
+        if (!features) {
+            switch (key) {
+                case "columns": return integerIn(value, 4, 7);
+                case "rows_below_dock": return integerIn(value, 0, 3);
+                case "navigation_sounds_volume": return integerIn(value, 0, 100);
+                case "dock_opacity": return integerIn(value, 0, 100);
+                case "animations": case "advanced_effects": case "navigation_sounds":
+                case "app_library": case "show_stats": return value instanceof Boolean;
+                case "wallpaper_choice": case "open_on_start": return value instanceof String;
+                default: return false;
+            }
+        }
+        switch (key) {
+            case "wallpaper_true_color": case "wallpaper_night_dim": case "clock_wallpaper":
+            case "clock_glow": case "races_enabled": case "continue_watching":
+            case "weather_enabled": case "weather_city": case "weather_details": case "tile_glow":
+            case "remote_home_fix": case "remote_long_home_panel": case "remote_play_pause_panel":
+                return value instanceof Boolean;
+            case "wallpaper_rotation_minutes": case "home_idle_clock_minutes":
+                return integerIn(value, 0, 1440);
+            case "open_on_start_network_wait": return integerIn(value, 0, 600);
+            case "wallpaper_dim": case "clock_wallpaper_dim": case "dock_opacity":
+            case "sky_intensity": case "glow_intensity": case "tile_glow_intensity":
+                return integerIn(value, 0, 100);
+            case "weather_size": return integerIn(value, 8, 24);
+            case "remote_panel_key": return integerIn(value, 0, Integer.MAX_VALUE);
+            case "wallpaper_order":
+                return value instanceof String && WallpaperRotation.validOrder((String) value);
+            case "latitude": case "longitude":
+                if (!(value instanceof String)) return false;
+                if (((String) value).isEmpty()) return true;
+                try {
+                    double coordinate = Double.parseDouble((String) value);
+                    return Double.isFinite(coordinate) && Math.abs(coordinate) <= (key.equals("latitude") ? 90 : 180);
+                } catch (NumberFormatException invalid) { return false; }
+            case "glow_style":
+                return value instanceof String && java.util.Arrays.asList("radial", "horizon", "edge", "off")
+                        .contains(((String) value).trim().toLowerCase(java.util.Locale.ROOT));
+            case "city": case "launch_actions": case "app_labels": case "app_banners":
+            case "remote_mappings": case "remote_taps": case "deleted_scenes":
+                return value instanceof String;
+            default: return false;
+        }
+    }
+
+    private static boolean integerIn(Object value, int min, int max) {
+        return value instanceof Integer && (Integer) value >= min && (Integer) value <= max;
     }
 
     static String serialize(Map<String, ?> settings, Map<String, ?> features, JSONObject layout)
@@ -84,13 +142,25 @@ final class SettingsBackup {
         JSONObject settingsObj = root.optJSONObject("settings");
         JSONObject featuresObj = root.optJSONObject("features");
         if (settingsObj == null && featuresObj == null) throw new JSONException("Missing settings payload");
-        Map<String, Object> settings = decodeMap(settingsObj);
-        Map<String, Object> features = decodeMap(featuresObj);
+        if (settingsObj == null || featuresObj == null) throw new JSONException("Incomplete settings payload");
+        Map<String, Object> settings = decodeMap(settingsObj, false);
+        Map<String, Object> features = decodeMap(featuresObj, true);
         JSONObject layout = root.optJSONObject("layout");
         if (layout != null && layout.optInt("version", -1) != 2) {
             throw new JSONException("Invalid layout version");
         }
-        return new Payload(settings, features, layout);
+        Payload payload = new Payload(settings, features, layout);
+        // Older schema-1 backups did not contain these lists: leave current choices intact.
+        if (root.has("library")) {
+            JSONObject library = root.getJSONObject("library");
+            Object added = library.get("added"), removed = library.get("removed");
+            if (!(added instanceof String) || !(removed instanceof String)) throw new JSONException("Invalid library lists");
+            try {
+                payload.libraryAdded = LibraryApps.decode((String) added);
+                payload.libraryRemoved = LibraryApps.decode((String) removed);
+            } catch (IllegalArgumentException invalid) { throw new JSONException("Invalid library lists"); }
+        }
+        return payload;
     }
 
     private static JSONObject encodeMap(Map<String, ?> source) throws JSONException {
@@ -119,7 +189,7 @@ final class SettingsBackup {
         return out;
     }
 
-    private static Map<String, Object> decodeMap(JSONObject obj) throws JSONException {
+    private static Map<String, Object> decodeMap(JSONObject obj, boolean features) throws JSONException {
         Map<String, Object> out = new LinkedHashMap<>();
         if (obj == null) return out;
         Iterator<String> keys = obj.keys();
@@ -127,37 +197,40 @@ final class SettingsBackup {
             String key = keys.next();
             if (isTransientKey(key)) continue;
             JSONObject typed = obj.optJSONObject(key);
-            if (typed == null || !typed.has("t") || !typed.has("v")) continue;
+            if (typed == null || !typed.has("t") || !typed.has("v")) throw new JSONException("Invalid preference: " + key);
             String type = typed.optString("t");
+            Object raw = typed.get("v");
             switch (type) {
                 case "b":
-                    out.put(key, typed.getBoolean("v"));
+                    if (!(raw instanceof Boolean)) throw new JSONException("Invalid boolean: " + key);
+                    out.put(key, raw);
                     break;
                 case "i":
-                    out.put(key, typed.getInt("v"));
-                    break;
-                case "l":
-                    out.put(key, typed.getLong("v"));
-                    break;
-                case "f":
-                    out.put(key, (float) typed.getDouble("v"));
+                    if (!(raw instanceof Integer)) throw new JSONException("Invalid integer: " + key);
+                    out.put(key, raw);
                     break;
                 case "s":
-                    out.put(key, typed.getString("v"));
+                    if (!(raw instanceof String)) throw new JSONException("Invalid string: " + key);
+                    out.put(key, raw);
                     break;
                 default:
-                    break;
+                    throw new JSONException("Invalid preference type: " + key);
             }
+            if (!validPreference(features, key, out.get(key))) throw new JSONException("Invalid preference: " + key);
         }
         return out;
     }
 
-    static String exportToJson(Context context) throws JSONException {
+    static String exportToJson(Context context) throws JSONException, IOException {
         SharedPreferences settings = context.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE);
         SharedPreferences features = FeaturePreferences.prefs(context);
         HomeLayout layout = new HomeLayoutStore(context).read();
         JSONObject layoutJson = encodeLayout(layout);
-        return serialize(settings.getAll(), features.getAll(), layoutJson);
+        JSONObject root = new JSONObject(serialize(settings.getAll(), features.getAll(), layoutJson));
+        root.put("library", new JSONObject()
+                .put("added", LibraryApps.encode(LibraryApps.readForBackup(context, false)))
+                .put("removed", LibraryApps.encode(LibraryApps.readForBackup(context, true))));
+        return root.toString(2);
     }
 
     private static JSONObject encodeLayout(HomeLayout layout) throws JSONException {
@@ -223,13 +296,14 @@ final class SettingsBackup {
         restoreFromJson(context, bytes.toString(StandardCharsets.UTF_8.name()));
     }
 
-    static void restoreFromJson(Context context, String json) throws JSONException {
+    static void restoreFromJson(Context context, String json) throws JSONException, IOException {
         Payload payload = parse(json);
+        HomeLayout restored = payload.layout == null ? null : decodeLayout(payload.layout);
+        if (payload.libraryAdded != null) LibraryApps.restore(context, payload.libraryAdded, payload.libraryRemoved);
         applyPrefs(context.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE), payload.settings);
         applyPrefs(FeaturePreferences.prefs(context), payload.features);
         if (payload.layout != null) {
-            HomeLayout restored = decodeLayout(payload.layout);
-            new HomeLayoutStore(context).write(restored);
+            if (!new HomeLayoutStore(context).write(restored)) throw new IOException("Cannot restore layout");
         }
         Config.markSettingsChanged(context);
     }
@@ -265,7 +339,7 @@ final class SettingsBackup {
         return layout;
     }
 
-    private static void applyPrefs(SharedPreferences prefs, Map<String, Object> values) {
+    private static void applyPrefs(SharedPreferences prefs, Map<String, Object> values) throws IOException {
         SharedPreferences.Editor edit = prefs.edit();
         List<String> existingKeys = new ArrayList<>(prefs.getAll().keySet());
         for (String key : existingKeys) {
@@ -280,6 +354,6 @@ final class SettingsBackup {
             else if (v instanceof Float) edit.putFloat(key, (Float) v);
             else if (v instanceof String) edit.putString(key, (String) v);
         }
-        edit.commit();
+        if (!edit.commit()) throw new IOException("Cannot restore preferences");
     }
 }

@@ -35,6 +35,39 @@ final class LibraryApps {
 
     static Set<String> loadRemoved(Context context) { return read(store(context, true)); }
 
+    static Set<String> readForBackup(Context context, boolean removed) throws IOException {
+        return readStrict(store(context, removed));
+    }
+
+    static void restore(Context context, Set<String> additions, Set<String> removed) throws IOException {
+        // Validate both lists before touching either file, including empty lists that clear old choices.
+        byte[] addedBytes = encode(additions).getBytes(StandardCharsets.UTF_8);
+        byte[] removedBytes = encode(removed).getBytes(StandardCharsets.UTF_8);
+        byte[] oldAdded = encode(readStrict(store(context, false))).getBytes(StandardCharsets.UTF_8);
+        writeBytes(store(context, false), addedBytes);
+        try {
+            writeBytes(store(context, true), removedBytes);
+        } catch (IOException failure) {
+            try { writeBytes(store(context, false), oldAdded); }
+            catch (IOException rollback) { failure.addSuppressed(rollback); }
+            throw failure;
+        }
+    }
+
+    private static void writeBytes(AtomicFile file, byte[] bytes) throws IOException {
+        FileOutputStream out = null;
+        try {
+            out = file.startWrite();
+            out.write(bytes);
+            file.finishWrite(out);
+            out = null;
+            if (!java.util.Arrays.equals(bytes, file.readFully())) throw new IOException("Cannot save shortcuts");
+        } catch (IOException failure) {
+            if (out != null) file.failWrite(out);
+            throw failure;
+        }
+    }
+
     private static Set<String> read(AtomicFile file) {
         try { return readStrict(file); }
         catch (IOException | RuntimeException e) {

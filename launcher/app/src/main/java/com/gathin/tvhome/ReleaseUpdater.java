@@ -32,6 +32,7 @@ final class ReleaseUpdater {
     private static final String CACHED_NOTES = "release_available_notes";
     private static final String NOTIFIED_CODE = "release_notified_code";
     private static final String API_ETAG = "release_api_etag";
+    private static final String API_BODY = "release_api_body";
     private static final Object CHECK_LOCK = new Object();
     private static final java.util.List<BiConsumer<Release, Boolean>> pendingCallbacks = new java.util.ArrayList<>();
     private static volatile long retryAfterMs;
@@ -411,27 +412,45 @@ final class ReleaseUpdater {
     /** Fallback to GitHub REST API using ETag conditional requests (304 consumes 0 rate-limit quota). */
     private static Release fetchFromApi(Context context, int installed, int timeoutMs) throws Exception {
         SharedPreferences prefs = FeaturePreferences.prefs(context);
-        String savedEtag = prefs.getString(API_ETAG, "");
         HttpsURLConnection connection = (HttpsURLConnection) new URL(API).openConnection();
         connection.setConnectTimeout(timeoutMs);
         connection.setReadTimeout(timeoutMs);
+        return fetchFromApi(prefs, installed, connection);
+    }
+
+    static Release fetchFromApi(SharedPreferences prefs, int installed, HttpsURLConnection connection) throws Exception {
+        String savedEtag = prefs.getString(API_ETAG, "");
+        String savedBody = prefs.getString(API_BODY, "");
         connection.setRequestProperty("Accept", "application/vnd.github+json");
         connection.setRequestProperty("User-Agent", "TvHome-Updater");
-        if (savedEtag != null && !savedEtag.isEmpty()) {
+        // Legacy ETags without their response cannot safely satisfy a 304.
+        if (savedEtag != null && !savedEtag.isEmpty() && savedBody != null && !savedBody.isEmpty()) {
             connection.setRequestProperty("If-None-Match", savedEtag);
         }
         try {
             int code = connection.getResponseCode();
             if (code == 304) {
-                return cachedUpdate(context);
+                try {
+                    return parse(new JSONObject(savedBody), installed);
+                } catch (Exception invalidCache) {
+                    prefs.edit().remove(API_ETAG).remove(API_BODY).apply();
+                    throw new IOException("Invalid cached release", invalidCache);
+                }
             }
             if (code != 200) throw new IOException("Release unavailable: " + code);
             String etag = connection.getHeaderField("ETag");
-            if (etag != null && !etag.trim().isEmpty()) {
-                prefs.edit().putString(API_ETAG, etag.trim()).apply();
-            }
             String body = readLimitedUtf8(connection.getInputStream());
-            return parse(new JSONObject(body), installed);
+            Release release = parse(new JSONObject(body), installed);
+            // Persist the validator and its own successfully parsed response in one edit.
+            // The general update badge cache can meanwhile be replaced by the CDN result.
+            SharedPreferences.Editor edit = prefs.edit();
+            if (etag != null && !etag.trim().isEmpty()) {
+                edit.putString(API_ETAG, etag.trim()).putString(API_BODY, body);
+            } else {
+                edit.remove(API_ETAG).remove(API_BODY);
+            }
+            edit.apply();
+            return release;
         } finally {
             connection.disconnect();
         }
