@@ -100,15 +100,30 @@ final class CleanYourTvCatalog {
         }
     }
 
+    static final class PackageMeta {
+        final char risk;
+        final String category;
+        final String note;
+
+        PackageMeta(char risk, String category, String note) {
+            this.risk = risk == OptimizationPolicy.RISK_SAFE
+                    || risk == OptimizationPolicy.RISK_OPTIONAL
+                    || risk == OptimizationPolicy.RISK_CAUTION
+                    ? risk : OptimizationPolicy.RISK_CAUTION;
+            this.category = category == null ? "" : category;
+            this.note = note == null ? "" : note;
+        }
+    }
+
     private final List<Profile> profiles;
     private final Map<String, Profile> byId;
     private final Map<String, List<Profile>> byBrand;
     private final List<String> brands;
-    private final Map<String, String> notes;
+    private final Map<String, PackageMeta> metadata;
 
-    private CleanYourTvCatalog(List<Profile> profiles, Map<String, String> notes) {
+    private CleanYourTvCatalog(List<Profile> profiles, Map<String, PackageMeta> metadata) {
         this.profiles = Collections.unmodifiableList(profiles);
-        this.notes = Collections.unmodifiableMap(notes);
+        this.metadata = Collections.unmodifiableMap(metadata);
         Map<String, Profile> idMap = new LinkedHashMap<>();
         Map<String, List<Profile>> brandMap = new HashMap<>();
         for (Profile profile : profiles) {
@@ -156,11 +171,14 @@ final class CleanYourTvCatalog {
 
     static CleanYourTvCatalog parse(BufferedReader reader) throws IOException {
         String header = reader.readLine();
-        if (header == null || !"V1".equals(header.trim())) {
-            throw new IOException("Unsupported CleanYourTV catalog header");
+        if (header == null) throw new IOException("Empty CleanYourTV catalog");
+        String version = header.trim();
+        boolean v2 = "V2".equals(version);
+        if (!v2 && !"V1".equals(version)) {
+            throw new IOException("Unsupported CleanYourTV catalog header: " + version);
         }
         List<String> packageTable = new ArrayList<>();
-        Map<String, String> notes = new HashMap<>();
+        Map<String, PackageMeta> metadata = new LinkedHashMap<>();
         List<Profile> profiles = new ArrayList<>();
         String line;
         while ((line = reader.readLine()) != null) {
@@ -169,9 +187,18 @@ final class CleanYourTvCatalog {
                 String[] parts = line.split("\t", -1);
                 if (parts.length < 2) continue;
                 String pkg = parts[1].trim();
-                String note = parts.length >= 3 ? parts[2].trim() : "";
                 packageTable.add(pkg);
-                if (!pkg.isEmpty() && !note.isEmpty()) notes.put(pkg, note);
+                if (pkg.isEmpty()) continue;
+                if (v2) {
+                    char risk = parts.length >= 3 && !parts[2].isEmpty()
+                            ? parts[2].trim().charAt(0) : OptimizationPolicy.RISK_CAUTION;
+                    String category = parts.length >= 4 ? parts[3].trim() : "";
+                    String note = parts.length >= 5 ? parts[4].trim() : "";
+                    metadata.put(pkg, new PackageMeta(risk, category, note));
+                } else {
+                    String note = parts.length >= 3 ? parts[2].trim() : "";
+                    metadata.put(pkg, new PackageMeta(OptimizationPolicy.RISK_CAUTION, "", note));
+                }
             } else if (line.startsWith("T\t")) {
                 String[] parts = line.split("\t", -1);
                 if (parts.length < 6) continue;
@@ -199,7 +226,7 @@ final class CleanYourTvCatalog {
                 }
             }
         }
-        return new CleanYourTvCatalog(profiles, notes);
+        return new CleanYourTvCatalog(profiles, metadata);
     }
 
     int size() { return profiles.size(); }
@@ -210,6 +237,8 @@ final class CleanYourTvCatalog {
 
     List<String> brands() { return brands; }
 
+    Set<String> allPackages() { return metadata.keySet(); }
+
     List<Profile> byBrand(String brand) {
         List<Profile> list = byBrand.get(brand);
         return list == null ? Collections.emptyList() : list;
@@ -219,10 +248,23 @@ final class CleanYourTvCatalog {
         return id == null ? null : byId.get(id);
     }
 
+    PackageMeta meta(String pkg) {
+        return pkg == null ? null : metadata.get(pkg);
+    }
+
+    char risk(String pkg) {
+        PackageMeta m = meta(pkg);
+        return m != null ? m.risk : OptimizationPolicy.RISK_CAUTION;
+    }
+
+    String category(String pkg) {
+        PackageMeta m = meta(pkg);
+        return m != null ? m.category : "";
+    }
+
     String note(String pkg) {
-        if (pkg == null) return "";
-        String value = notes.get(pkg);
-        return value == null ? "" : value;
+        PackageMeta m = meta(pkg);
+        return m != null ? m.note : "";
     }
 
     boolean containsPackage(String pkg) {

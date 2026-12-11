@@ -12,6 +12,9 @@ import java.util.regex.Pattern;
 final class OptimizationPolicy {
     static final String SETUPWRAITH = "com.google.android.tungsten.setupwraith";
     static final String TV_INPUT_HARDWARE = "android.permission.TV_INPUT_HARDWARE";
+    static final char RISK_SAFE = 'S';
+    static final char RISK_OPTIONAL = 'O';
+    static final char RISK_CAUTION = 'C';
 
     private static final Pattern PACKAGE_RE = Pattern.compile("^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$");
     // Same core blocklist as tools/disable.sh, tools/recovery.py and AGENTS.md (#884, #1578, #1711).
@@ -102,7 +105,52 @@ final class OptimizationPolicy {
         return allowed(pkg);
     }
 
-    static int guidance(String pkg) {
+    static int riskOrder(char risk) {
+        if (risk == RISK_SAFE) return 0;
+        if (risk == RISK_OPTIONAL) return 1;
+        return 2;
+    }
+
+    static int riskLabelRes(char risk) {
+        if (risk == RISK_SAFE) return R.string.optimize_risk_safe;
+        if (risk == RISK_OPTIONAL) return R.string.optimize_risk_optional;
+        return R.string.optimize_risk_caution;
+    }
+
+    static int categoryGuidance(String category) {
+        if (category == null) return R.string.optimize_hint_unknown;
+        switch (category) {
+            case "acr": return R.string.optimize_cat_acr;
+            case "ads": return R.string.optimize_cat_ads;
+            case "telemetry": return R.string.optimize_cat_telemetry;
+            case "feedback": return R.string.optimize_cat_feedback;
+            case "personalization": return R.string.optimize_cat_personalization;
+            case "autoinstall": return R.string.optimize_cat_autoinstall;
+            case "retail": return R.string.optimize_cat_retail;
+            case "hotel": return R.string.optimize_cat_hotel;
+            case "promos": return R.string.optimize_cat_promos;
+            case "phone_leftover": return R.string.optimize_cat_phone_leftover;
+            case "voice": return R.string.optimize_cat_voice;
+            case "cast": return R.string.optimize_cat_cast;
+            case "games": return R.string.optimize_cat_games;
+            case "music": return R.string.optimize_cat_music;
+            case "streaming": return R.string.optimize_cat_streaming;
+            case "keyboard": return R.string.optimize_cat_keyboard;
+            case "guides": return R.string.optimize_cat_guides;
+            case "account_store": return R.string.optimize_cat_account_store;
+            case "utility_app": return R.string.optimize_cat_utility_app;
+            case "bloat_app": return R.string.optimize_cat_bloat_app;
+            case "launcher": return R.string.optimize_cat_launcher;
+            case "setupwraith": return R.string.optimize_cat_setupwraith;
+            case "updater": return R.string.optimize_cat_updater;
+            case "factory": return R.string.optimize_cat_factory;
+            case "partner_setup": return R.string.optimize_cat_partner_setup;
+            case "vendor_service": return R.string.optimize_cat_vendor_service;
+            default: return R.string.optimize_hint_unknown;
+        }
+    }
+
+    static int exactGuidance(String pkg) {
         if (pkg == null) return R.string.optimize_hint_unknown;
         switch (pkg) {
             case "com.tcl.logkit": return R.string.optimize_hint_logs;
@@ -137,16 +185,23 @@ final class OptimizationPolicy {
             case "com.google.android.leanbacklauncher.recommendations":
                 return R.string.optimize_hint_recommendations;
             default:
-                if (launcher(pkg)) return R.string.optimize_hint_stock_launcher;
-                String lower = pkg.toLowerCase(Locale.ROOT);
-                if (lower.contains("samba") || lower.contains("acr")) return R.string.optimize_hint_acr;
-                if (lower.contains("autoinstall")) return R.string.optimize_hint_partner_apps;
-                if (lower.contains("partnercustomizer")) return R.string.optimize_hint_home_rows;
-                if (lower.contains("demo") || lower.contains("retail") || lower.contains("eshop")
-                        || lower.contains("esticker")) return R.string.optimize_hint_retail;
-                if (lower.contains("alexa")) return R.string.optimize_hint_alexa;
                 return R.string.optimize_hint_unknown;
         }
+    }
+
+    static int guidance(String pkg) {
+        if (pkg == null) return R.string.optimize_hint_unknown;
+        int exact = exactGuidance(pkg);
+        if (exact != R.string.optimize_hint_unknown) return exact;
+        if (launcher(pkg)) return R.string.optimize_hint_stock_launcher;
+        String lower = pkg.toLowerCase(Locale.ROOT);
+        if (lower.contains("samba") || lower.contains("acr")) return R.string.optimize_hint_acr;
+        if (lower.contains("autoinstall")) return R.string.optimize_hint_partner_apps;
+        if (lower.contains("partnercustomizer")) return R.string.optimize_hint_home_rows;
+        if (lower.contains("demo") || lower.contains("retail") || lower.contains("eshop")
+                || lower.contains("esticker")) return R.string.optimize_hint_retail;
+        if (lower.contains("alexa")) return R.string.optimize_hint_alexa;
+        return R.string.optimize_hint_unknown;
     }
 
     static boolean tclCandidate(String pkg) {

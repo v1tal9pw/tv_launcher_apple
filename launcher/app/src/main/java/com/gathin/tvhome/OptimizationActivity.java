@@ -325,12 +325,34 @@ public final class OptimizationActivity extends Activity {
         }
     }
 
+    private static final class Candidate {
+        final String pkg;
+        final String appLabel;
+        final int riskOrder;
+
+        Candidate(String pkg, String appLabel, int riskOrder) {
+            this.pkg = pkg;
+            this.appLabel = appLabel;
+            this.riskOrder = riskOrder;
+        }
+    }
+
     private String guidanceText(String pkg) {
-        int res = OptimizationPolicy.guidance(pkg);
-        if (res != R.string.optimize_hint_unknown) return getString(res);
-        String catalogNote = catalog.note(pkg);
-        if (!catalogNote.isEmpty()) return catalogNote;
-        return getString(R.string.optimize_hint_unknown);
+        char risk = catalog.risk(pkg);
+        String badge = getString(OptimizationPolicy.riskLabelRes(risk));
+        int exact = OptimizationPolicy.exactGuidance(pkg);
+        int descRes = exact != R.string.optimize_hint_unknown
+                ? exact
+                : OptimizationPolicy.categoryGuidance(catalog.category(pkg));
+        if (descRes == R.string.optimize_hint_unknown) {
+            descRes = OptimizationPolicy.guidance(pkg);
+        }
+        String desc = getString(descRes);
+        String note = catalog.note(pkg);
+        if (exact == R.string.optimize_hint_unknown && !note.isEmpty()) {
+            return badge + " · " + desc + " (" + note + ")";
+        }
+        return badge + " · " + desc;
     }
 
     private void chooseCleanup() {
@@ -340,8 +362,8 @@ public final class OptimizationActivity extends Activity {
             chooseTvProfile();
             return;
         }
-        List<String> choices = new ArrayList<>();
-        List<String> labels = new ArrayList<>();
+        List<Candidate> candidates = new ArrayList<>();
+        PackageManager pm = getPackageManager();
         for (int i = 0; i < packages.length(); i++) {
             JSONObject item = packages.optJSONObject(i);
             if (item == null) continue;
@@ -350,22 +372,32 @@ public final class OptimizationActivity extends Activity {
             int state = item.optInt("state", -1);
             if (!OptimizationPolicy.allowedInProfile(pkg, current) || (state != 0 && state != 1)
                     || journal.contains(pkg)) continue;
-            choices.add(pkg);
             String label = pkg;
-            try { label = getPackageManager().getApplicationLabel(
-                    getPackageManager().getApplicationInfo(pkg, 0)).toString(); }
+            try { label = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString(); }
             catch (PackageManager.NameNotFoundException ignored) { }
-            labels.add(label + "\n" + pkg + "\n" + guidanceText(pkg));
+            candidates.add(new Candidate(pkg, label, OptimizationPolicy.riskOrder(catalog.risk(pkg))));
         }
-        if (choices.isEmpty()) { message(getString(R.string.optimize_no_candidates)); return; }
-        boolean[] checked = new boolean[choices.size()];
+        if (candidates.isEmpty()) { message(getString(R.string.optimize_no_candidates)); return; }
+        Collections.sort(candidates, (a, b) -> {
+            int cmp = Integer.compare(a.riskOrder, b.riskOrder);
+            if (cmp != 0) return cmp;
+            cmp = a.appLabel.compareToIgnoreCase(b.appLabel);
+            return cmp != 0 ? cmp : a.pkg.compareTo(b.pkg);
+        });
+        String[] labels = new String[candidates.size()];
+        for (int i = 0; i < candidates.size(); i++) {
+            Candidate c = candidates.get(i);
+            String header = c.appLabel.equals(c.pkg) ? c.pkg : c.appLabel + " (" + c.pkg + ")";
+            labels[i] = header + "\n" + guidanceText(c.pkg);
+        }
+        boolean[] checked = new boolean[candidates.size()];
         new AlertDialog.Builder(this).setTitle(current.shortTitle())
-                .setMultiChoiceItems(labels.toArray(new String[0]), checked,
+                .setMultiChoiceItems(labels, checked,
                         (dialog, index, value) -> checked[index] = value)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.optimize_apply_selected, (dialog, which) -> {
                     List<String> selected = new ArrayList<>();
-                    for (int i = 0; i < checked.length; i++) if (checked[i]) selected.add(choices.get(i));
+                    for (int i = 0; i < checked.length; i++) if (checked[i]) selected.add(candidates.get(i).pkg);
                     if (selected.isEmpty()) return;
                     StringBuilder summary = new StringBuilder(getString(R.string.optimize_batch_warning_catalog));
                     for (String pkg : selected) {

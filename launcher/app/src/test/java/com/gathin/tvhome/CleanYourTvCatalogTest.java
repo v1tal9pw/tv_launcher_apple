@@ -131,4 +131,48 @@ public class CleanYourTvCatalogTest {
         assertTrue(OptimizationPolicy.claimsHome("  com.vendor.home/.HomeActivity\n", "com.vendor.home"));
         assertFalse(OptimizationPolicy.claimsHome("  com.gathin.tvhome/.MainActivity\n", "com.vendor.home"));
     }
+
+    @Test public void everyCatalogPackageHasValidRiskAndLocalizedCategory() throws Exception {
+        CleanYourTvCatalog catalog = loadAssetCatalog();
+        Set<String> allPackages = catalog.allPackages();
+        assertTrue("Expected >= 1490 packages, got " + allPackages.size(), allPackages.size() >= 1490);
+
+        int safe = 0;
+        int optional = 0;
+        int caution = 0;
+        for (String pkg : allPackages) {
+            char risk = catalog.risk(pkg);
+            assertTrue("Invalid risk '" + risk + "' for " + pkg,
+                    risk == OptimizationPolicy.RISK_SAFE
+                            || risk == OptimizationPolicy.RISK_OPTIONAL
+                            || risk == OptimizationPolicy.RISK_CAUTION);
+            if (risk == OptimizationPolicy.RISK_SAFE) safe++;
+            else if (risk == OptimizationPolicy.RISK_OPTIONAL) optional++;
+            else caution++;
+
+            String category = catalog.category(pkg);
+            assertFalse("Missing category for " + pkg, category.isEmpty());
+            assertNotEquals("Unmapped category '" + category + "' for " + pkg,
+                    R.string.optimize_hint_unknown, OptimizationPolicy.categoryGuidance(category));
+        }
+        assertTrue("Expected safe packages", safe > 200);
+        assertTrue("Expected optional packages", optional > 500);
+        assertTrue("Expected caution packages", caution > 100);
+
+        assertTrue(OptimizationPolicy.riskOrder(OptimizationPolicy.RISK_SAFE)
+                < OptimizationPolicy.riskOrder(OptimizationPolicy.RISK_OPTIONAL));
+        assertTrue(OptimizationPolicy.riskOrder(OptimizationPolicy.RISK_OPTIONAL)
+                < OptimizationPolicy.riskOrder(OptimizationPolicy.RISK_CAUTION));
+
+        assertEquals(OptimizationPolicy.RISK_SAFE, catalog.risk("com.tcl.logkit"));
+        assertEquals(OptimizationPolicy.RISK_SAFE, catalog.risk("com.android.adservices.api"));
+        assertEquals(OptimizationPolicy.RISK_SAFE, catalog.risk("android.autoinstalls.config.sony.bravia"));
+        assertEquals(OptimizationPolicy.RISK_OPTIONAL, catalog.risk("com.google.android.katniss"));
+        assertEquals(OptimizationPolicy.RISK_OPTIONAL, catalog.risk("com.netflix.ninja"));
+        assertEquals(OptimizationPolicy.RISK_OPTIONAL, catalog.risk("com.google.android.apps.mediashell"));
+        assertEquals(OptimizationPolicy.RISK_CAUTION, catalog.risk("com.google.android.tungsten.setupwraith"));
+        assertEquals(OptimizationPolicy.RISK_CAUTION, catalog.risk("com.google.android.apps.tv.launcherx"));
+        assertEquals(OptimizationPolicy.RISK_CAUTION, catalog.risk("com.tcl.UpdatePeripheral"));
+        assertEquals(OptimizationPolicy.RISK_CAUTION, catalog.risk("com.cvte.tv.fac.menu"));
+    }
 }

@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.79 (v85) for all Android TV / Google TV devices (tested on TCL C6K). Added all 345 CleanYourTV profiles (93 brands) to TV cleanup with auto-detection, brand/model browser, package notes, and universal safety guards for Android core, Wi-Fi (setupwraith), HDMI/AV inputs (TV_INPUT_HARDWARE), Settings, Home and CVTE boards.</string>
+    <string name="installed_changes" formatted="false">Release 3.80 (v86): added safety guidance and localized descriptions for all 1,495 packages across all 345 CleanYourTV profiles. Every component now displays a clear risk badge (🟢 Safe to disable, 🟡 Optional, 🟠 Caution), localized category description, and CleanYourTV note, sorted safely from safe to caution.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>
