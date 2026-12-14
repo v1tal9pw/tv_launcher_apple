@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.80 (v86): added safety guidance and localized descriptions for all 1,495 packages across all 345 CleanYourTV profiles. Every component now displays a clear risk badge (🟢 Safe to disable, 🟡 Optional, 🟠 Caution), localized category description, and CleanYourTV note, sorted safely from safe to caution.</string>
+    <string name="installed_changes" formatted="false">Release 3.81 (v87): replaced Accessibility in Control Center with a live VPN tile (green Liquid Glass glow when connected, smart launch/picker for installed VPN apps, or system VPN settings fallback) and made Control Center slightly more compact so all 5 tile rows and Now Playing fit cleanly without bottom clipping.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>

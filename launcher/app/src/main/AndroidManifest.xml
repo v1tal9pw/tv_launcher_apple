@@ -67,6 +67,9 @@
             <action android:name="android.net.VpnService" />
         </intent>
         <intent>
+            <action android:name="android.settings.VPN_SETTINGS" />
+        </intent>
+        <intent>
             <action android:name="android.settings.DISPLAY_SETTINGS" />
         </intent>
         <intent>

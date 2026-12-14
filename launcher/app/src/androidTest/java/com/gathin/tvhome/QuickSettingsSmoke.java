@@ -93,7 +93,7 @@ public final class QuickSettingsSmoke extends Instrumentation {
                     {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickClearAll},
                     {KeyEvent.KEYCODE_DPAD_LEFT, R.id.quickApps},
                     {KeyEvent.KEYCODE_DPAD_DOWN, R.id.quickSleepTimer},
-                    {KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickAccessibility},
+                    {KeyEvent.KEYCODE_DPAD_RIGHT, R.id.quickVpn},
                     {KeyEvent.KEYCODE_DPAD_UP, R.id.quickClearAll},
                     {KeyEvent.KEYCODE_DPAD_UP, R.id.quickSound}};
             for (int[] move : moves) {
@@ -102,7 +102,7 @@ public final class QuickSettingsSmoke extends Instrumentation {
             }
             for (int id : new int[]{R.id.quickBluetooth, R.id.quickScreensaver, R.id.quickPicture,
                     R.id.quickSound, R.id.quickApps, R.id.quickLauncherSettings,
-                    R.id.quickAllSettings, R.id.quickClose, R.id.quickInputs, R.id.quickNetwork, R.id.quickAccessibility, R.id.quickClearAll}) {
+                    R.id.quickAllSettings, R.id.quickClose, R.id.quickInputs, R.id.quickNetwork, R.id.quickVpn, R.id.quickClearAll}) {
                 focus(id);
                 SystemClock.sleep(180);
                 waitForIdleSync();
@@ -118,7 +118,7 @@ public final class QuickSettingsSmoke extends Instrumentation {
             check(panel().findViewById(R.id.quickAudioOutput) == null,
                     "Audio output tile is removed from the control centre");
             checkRow(R.id.quickScreensaver, R.id.quickNetwork);
-            checkRow(R.id.quickInputs, R.id.quickAccessibility);
+            checkRow(R.id.quickInputs, R.id.quickVpn);
             checkRow(R.id.quickBluetooth, R.id.quickApps);
             checkRow(R.id.quickPicture, R.id.quickSound);
             check(((View) panel().findViewById(R.id.quickBluetooth).getParent()).getTop()

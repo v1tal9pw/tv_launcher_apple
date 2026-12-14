@@ -120,6 +120,18 @@ final class QuickSettingsActions {
         }
     }
 
+    static final class VpnApp {
+        final String packageName;
+        final String label;
+        final Intent launchIntent;
+
+        VpnApp(String packageName, String label, Intent launchIntent) {
+            this.packageName = packageName;
+            this.label = label;
+            this.launchIntent = launchIntent;
+        }
+    }
+
     static boolean nativeCleanerEnabled(int flags, boolean enabled) {
         return enabled && (flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
     }
@@ -280,6 +292,53 @@ final class QuickSettingsActions {
             }
         } catch (RuntimeException ignored) { }
         return vpns;
+    }
+
+    static List<VpnApp> installedVpnApps(Context context) {
+        if (context == null) return Collections.emptyList();
+        PackageManager pm = context.getPackageManager();
+        String self = context.getPackageName();
+        String configured = "";
+        try {
+            configured = Config.load(context).vpnApp;
+            if (configured == null) configured = "";
+        } catch (RuntimeException ignored) { }
+        Set<String> candidates = collectVpnPackages(context);
+        List<VpnApp> discovered = new ArrayList<>();
+        VpnApp primary = null;
+        for (String pkg : candidates) {
+            if (pkg == null || pkg.isEmpty() || pkg.equals(self)) continue;
+            Intent launch = null;
+            try {
+                launch = pm.getLeanbackLaunchIntentForPackage(pkg);
+                if (launch == null) launch = pm.getLaunchIntentForPackage(pkg);
+            } catch (RuntimeException ignored) { }
+            if (launch == null || available(context, launch) == null) continue;
+            String label = pkg;
+            try {
+                CharSequence raw = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0));
+                if (raw != null && raw.length() > 0) label = raw.toString().trim();
+            } catch (PackageManager.NameNotFoundException | RuntimeException ignored) { }
+            VpnApp app = new VpnApp(pkg, label, launch);
+            if (pkg.equals(configured)) primary = app;
+            else discovered.add(app);
+        }
+        Collections.sort(discovered, (a, b) -> {
+            int cmp = a.label.compareToIgnoreCase(b.label);
+            return cmp != 0 ? cmp : a.packageName.compareTo(b.packageName);
+        });
+        if (primary != null) {
+            List<VpnApp> ordered = new ArrayList<>(discovered.size() + 1);
+            ordered.add(primary);
+            ordered.addAll(discovered);
+            return ordered;
+        }
+        return discovered;
+    }
+
+    static Intent systemVpnSettingsIntent(Context context) {
+        if (context == null) return null;
+        return available(context, new Intent(Settings.ACTION_VPN_SETTINGS));
     }
 
     private static Set<String> collectExcludedCleanupPackages(Context context, String activeHostPackage) {
@@ -470,6 +529,11 @@ final class QuickSettingsActions {
     }
 
     static Intent intent(Context context, int control, Map<String, String> routes) {
+        if (control == R.id.quickVpn) {
+            List<VpnApp> vpns = installedVpnApps(context);
+            if (!vpns.isEmpty()) return new Intent(vpns.get(0).launchIntent);
+            return systemIntent(context, Settings.ACTION_VPN_SETTINGS, routes);
+        }
         if (control == R.id.quickAccessibility)
             return systemIntent(context, Settings.ACTION_ACCESSIBILITY_SETTINGS, routes);
         if (control == R.id.quickAudioOutput) {
@@ -541,7 +605,9 @@ final class QuickSettingsActions {
         if (Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS.equals(requested))
             return new String[]{requested, Settings.ACTION_MANAGE_ALL_APPLICATIONS_SETTINGS,
                     Settings.ACTION_APPLICATION_SETTINGS};
-        if (Settings.ACTION_WIFI_SETTINGS.equals(requested) || Settings.ACTION_BLUETOOTH_SETTINGS.equals(requested))
+        if (Settings.ACTION_WIFI_SETTINGS.equals(requested)
+                || Settings.ACTION_BLUETOOTH_SETTINGS.equals(requested)
+                || Settings.ACTION_VPN_SETTINGS.equals(requested))
             return new String[]{requested, Settings.ACTION_WIRELESS_SETTINGS};
         return new String[]{requested};
     }

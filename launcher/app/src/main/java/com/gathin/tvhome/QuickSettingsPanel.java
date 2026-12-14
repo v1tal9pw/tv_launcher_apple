@@ -162,12 +162,12 @@ final class QuickSettingsPanel extends FrameLayout {
         scroll.setFocusable(false);
         FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(panelWidth(),
                 ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT | Gravity.TOP);
-        position.setMargins(0, px(24), px(26), px(20));
+        position.setMargins(0, px(18), px(22), px(16));
         overlay.addView(scroll, position);
         content = column();
         content.setId(R.id.quickPanel);
         content.setBackgroundResource(R.drawable.quick_panel_background);
-        content.setPadding(px(14), px(16), px(14), px(14));
+        content.setPadding(px(12), px(13), px(12), px(12));
         content.setClipChildren(false);
         // Focus scales a capsule into this padding. clipChildren=false alone does not stop
         // ViewGroup from clipping all its drawing to the padded content rectangle.
@@ -531,51 +531,51 @@ final class QuickSettingsPanel extends FrameLayout {
         LinearLayout header = row();
         header.setGravity(Gravity.TOP);
         LinearLayout clock = column();
-        clock.setPadding(px(8), px(2), 0, 0);
-        TextClock date = clock(12, 0xC9FFFFFF);
+        clock.setPadding(px(6), px(2), 0, 0);
+        TextClock date = clock(11.5f, 0xC9FFFFFF);
         date.setId(R.id.quickDate);
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(
                 activity.getResources().getConfiguration().getLocales().get(0), "EEE d MMM");
         date.setFormat12Hour(datePattern);
         date.setFormat24Hour(datePattern);
         clock.addView(date);
-        TextClock time = clock(27, Color.WHITE);
+        TextClock time = clock(24, Color.WHITE);
         time.setId(R.id.quickTime);
         time.setFormat12Hour("h:mm a");
         time.setFormat24Hour("HH:mm");
         LinearLayout.LayoutParams timeParams = new LinearLayout.LayoutParams(-2, -2);
-        timeParams.topMargin = px(8);
+        timeParams.topMargin = px(5);
         clock.addView(time, timeParams);
-        header.addView(clock, new LinearLayout.LayoutParams(0, px(74), 1));
+        header.addView(clock, new LinearLayout.LayoutParams(0, px(64), 1));
         LinearLayout launcherSettings = column();
         launcherSettings.setGravity(Gravity.CENTER_HORIZONTAL);
         launcherSettings.setClipChildren(false);
-        // As far from All settings as All settings is from Close; All settings sits 10 to the right.
-        launcherSettings.setTranslationX(px(12));
+        // As far from All settings as All settings is from Close; All settings sits 8 to the right.
+        launcherSettings.setTranslationX(px(10));
         launcherSettingsButton = circle(R.id.quickLauncherSettings, R.drawable.ic_quick_launcher_settings,
                 R.string.quick_launcher_settings, () -> listener.onAction(R.id.quickLauncherSettings));
         launcherSettings.addView(launcherSettingsButton);
         launcherSettingsButton.setOnLongClickListener(v -> !closing && listener.onLauncherMenu());
         refreshUpdateBadge();
-        launcherSettingsLabel = text(activity.getString(R.string.quick_launcher_settings), 11, 500, 0xDBFFFFFF);
+        launcherSettingsLabel = text(activity.getString(R.string.quick_launcher_settings), 10, 500, 0xDBFFFFFF);
         launcherSettingsLabel.setId(R.id.quickLauncherSettingsLabel);
         launcherSettingsLabel.setGravity(Gravity.CENTER);
         launcherSettingsLabel.setMaxLines(2);
         launcherSettingsLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         launcherSettingsLabel.setVisibility(View.INVISIBLE);
         LinearLayout.LayoutParams launcherLabelParams = new LinearLayout.LayoutParams(
-                px(100), ViewGroup.LayoutParams.WRAP_CONTENT);
+                px(88), ViewGroup.LayoutParams.WRAP_CONTENT);
         launcherLabelParams.gravity = Gravity.CENTER_HORIZONTAL;
-        launcherLabelParams.topMargin = px(6);
+        launcherLabelParams.topMargin = px(4);
         launcherSettings.addView(launcherSettingsLabel, launcherLabelParams);
-        header.addView(launcherSettings, new LinearLayout.LayoutParams(px(38), ViewGroup.LayoutParams.WRAP_CONTENT));
+        header.addView(launcherSettings, new LinearLayout.LayoutParams(px(34), ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout allSettings = column();
         allSettings.setGravity(Gravity.CENTER_HORIZONTAL);
         allSettings.setClipChildren(false);
-        allSettings.setTranslationX(px(10));
+        allSettings.setTranslationX(px(8));
         allSettings.addView(circle(R.id.quickAllSettings, R.drawable.ic_settings,
                 R.string.quick_all_settings, () -> listener.onAction(R.id.quickAllSettings)));
-        allSettingsLabel = text(activity.getString(R.string.quick_all_settings), 11, 500, 0xDBFFFFFF);
+        allSettingsLabel = text(activity.getString(R.string.quick_all_settings), 10, 500, 0xDBFFFFFF);
         allSettingsLabel.setId(R.id.quickAllSettingsLabel);
         allSettingsLabel.setGravity(Gravity.CENTER);
         allSettingsLabel.setMaxLines(2);
@@ -583,31 +583,31 @@ final class QuickSettingsPanel extends FrameLayout {
         // Keep the label's space so moving to a tile cannot shift the controls under focus.
         allSettingsLabel.setVisibility(View.INVISIBLE);
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                px(100), ViewGroup.LayoutParams.WRAP_CONTENT);
+                px(88), ViewGroup.LayoutParams.WRAP_CONTENT);
         labelParams.gravity = Gravity.CENTER_HORIZONTAL;
-        labelParams.topMargin = px(6);
+        labelParams.topMargin = px(4);
         allSettings.addView(allSettingsLabel, labelParams);
-        header.addView(allSettings, new LinearLayout.LayoutParams(px(80), ViewGroup.LayoutParams.WRAP_CONTENT));
+        header.addView(allSettings, new LinearLayout.LayoutParams(px(68), ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout close = column();
         close.setGravity(Gravity.CENTER_HORIZONTAL);
         close.setClipChildren(false);
         close.addView(circle(R.id.quickClose, R.drawable.ic_quick_close, R.string.quick_close, this::dismiss));
-        closeLabel = text(activity.getString(R.string.quick_close_label), 11, 500, 0xDBFFFFFF);
+        closeLabel = text(activity.getString(R.string.quick_close_label), 10, 500, 0xDBFFFFFF);
         closeLabel.setId(R.id.quickCloseLabel);
         closeLabel.setGravity(Gravity.CENTER);
         closeLabel.setMaxLines(2);
         closeLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         closeLabel.setVisibility(View.INVISIBLE);
-        LinearLayout.LayoutParams closeLabelParams = new LinearLayout.LayoutParams(px(52),
+        LinearLayout.LayoutParams closeLabelParams = new LinearLayout.LayoutParams(px(48),
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         closeLabelParams.gravity = Gravity.CENTER_HORIZONTAL;
-        closeLabelParams.topMargin = px(6);
+        closeLabelParams.topMargin = px(4);
         close.addView(closeLabel, closeLabelParams);
-        LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(px(38), ViewGroup.LayoutParams.WRAP_CONTENT);
-        closeParams.leftMargin = px(8);
+        LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(px(34), ViewGroup.LayoutParams.WRAP_CONTENT);
+        closeParams.leftMargin = px(6);
         header.addView(close, closeParams);
         add(header, 0);
-        add(buildMediaCard(), 8);
+        add(buildMediaCard(), 6);
 
         int[][][] groups = {
                 {
@@ -624,7 +624,7 @@ final class QuickSettingsPanel extends FrameLayout {
                         {R.id.quickApps, R.drawable.ic_cc_apps, R.string.quick_apps, 0xFF5E5CE6},
                         {R.id.quickClearAll, R.drawable.ic_cc_clean, R.string.quick_clear_background, 0xFFFF453A},
                         {R.id.quickSleepTimer, R.drawable.ic_cc_sleep, R.string.quick_sleep_timer, 0xFF7B61FF},
-                        {R.id.quickAccessibility, R.drawable.ic_quick_accessibility, R.string.quick_accessibility, 0xFF0A84FF}
+                        {R.id.quickVpn, R.drawable.ic_cc_vpn, R.string.vpn, 0xFF30D158}
                 }
         };
         ArrayList<int[]> flatTiles = new ArrayList<>(10);
@@ -639,14 +639,15 @@ final class QuickSettingsPanel extends FrameLayout {
                     flatTiles.add(tile);
                     String subtitle = tile[0] == R.id.quickScreensaver ? activity.getString(R.string.quick_start_now)
                             : tile[0] == R.id.quickBluetooth ? activity.getString(R.string.quick_accessories)
-                            : tile[0] == R.id.quickSleepTimer ? activity.getString(R.string.quick_off) : null;
+                            : tile[0] == R.id.quickSleepTimer || tile[0] == R.id.quickVpn
+                            ? activity.getString(R.string.quick_off) : null;
                     LinearLayout.LayoutParams lp = single
                             ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.WRAP_CONTENT)
                             : (column == 0 ? half() : halfRight());
                     line.addView(pill(tile[0], tile[1], tile[2], subtitle, tile[3]), lp);
                 }
-                int topGap = (g == 0 && i == 0) ? 8 : (i == 0 ? 15 : 8);
+                int topGap = (g == 0 && i == 0) ? 6 : (i == 0 ? 11 : 6);
                 add(line, topGap);
             }
         }
@@ -668,8 +669,8 @@ final class QuickSettingsPanel extends FrameLayout {
     private View buildMediaCard() {
         mediaCard = row();
         mediaCard.setId(R.id.quickMediaCard);
-        mediaCard.setMinimumHeight(px(60));
-        mediaCard.setPadding(px(12), px(9), px(10), px(9));
+        mediaCard.setMinimumHeight(px(52));
+        mediaCard.setPadding(px(10), px(7), px(9), px(7));
         mediaCard.setVisibility(View.GONE);
         glass(mediaCard);
 
@@ -678,18 +679,18 @@ final class QuickSettingsPanel extends FrameLayout {
         mediaArt.setBackgroundColor(0x33FFFFFF);
         mediaArt.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), px(9));
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), px(8));
             }
         });
         mediaArt.setClipToOutline(true);
-        mediaCard.addView(mediaArt, new LinearLayout.LayoutParams(px(40), px(40)));
+        mediaCard.addView(mediaArt, new LinearLayout.LayoutParams(px(36), px(36)));
 
         LinearLayout info = column();
-        mediaTitle = text("", 13, 600, Color.WHITE);
+        mediaTitle = text("", 12.5f, 600, Color.WHITE);
         mediaTitle.setSingleLine(true);
         mediaTitle.setEllipsize(TextUtils.TruncateAt.END);
         info.addView(mediaTitle);
-        mediaArtist = text("", 11, 500, 0xCCFFFFFF);
+        mediaArtist = text("", 10.5f, 500, 0xCCFFFFFF);
         mediaArtist.setSingleLine(true);
         mediaArtist.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams artistLp = new LinearLayout.LayoutParams(
@@ -697,8 +698,8 @@ final class QuickSettingsPanel extends FrameLayout {
         artistLp.topMargin = px(2);
         info.addView(mediaArtist, artistLp);
         LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        infoLp.leftMargin = px(10);
-        infoLp.rightMargin = px(6);
+        infoLp.leftMargin = px(9);
+        infoLp.rightMargin = px(5);
         mediaCard.addView(info, infoLp);
 
         ImageView prev = mediaButton(R.id.quickMediaPrev, R.drawable.ic_media_prev, R.string.quick_media_prev, () -> {
@@ -711,11 +712,11 @@ final class QuickSettingsPanel extends FrameLayout {
             if (NowPlayingController.skipNext(currentMedia)) postDelayed(this::refreshNowPlaying, 300);
         });
         mediaCard.addView(prev);
-        LinearLayout.LayoutParams playLp = new LinearLayout.LayoutParams(px(32), px(32));
-        playLp.leftMargin = px(5);
+        LinearLayout.LayoutParams playLp = new LinearLayout.LayoutParams(px(28), px(28));
+        playLp.leftMargin = px(4);
         mediaCard.addView(mediaPlayButton, playLp);
-        LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(px(32), px(32));
-        nextLp.leftMargin = px(5);
+        LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(px(28), px(28));
+        nextLp.leftMargin = px(4);
         mediaCard.addView(next, nextLp);
         return mediaCard;
     }
@@ -726,8 +727,8 @@ final class QuickSettingsPanel extends FrameLayout {
         btn.setImageResource(iconRes);
         btn.setColorFilter(Color.WHITE);
         btn.setContentDescription(activity.getString(descRes));
-        btn.setPadding(px(7), px(7), px(7), px(7));
-        btn.setLayoutParams(new LinearLayout.LayoutParams(px(32), px(32)));
+        btn.setPadding(px(6), px(6), px(6), px(6));
+        btn.setLayoutParams(new LinearLayout.LayoutParams(px(28), px(28)));
         glass(btn);
         makeButton(btn, action);
         return btn;
@@ -819,6 +820,14 @@ final class QuickSettingsPanel extends FrameLayout {
                 ? activity.getString(R.string.quick_sleep_in, sleepMins)
                 : activity.getString(R.string.quick_off));
         setTileGlassStyle(R.id.quickSleepTimer, sleepMins > 0
+                ? LiquidGlassIconDrawable.Style.ACTIVE_GLASS
+                : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
+
+        boolean vpnConnected = QuickSettingsActions.isVpnConnected(activity);
+        setTileSubtitle(R.id.quickVpn, vpnConnected
+                ? activity.getString(R.string.quick_wifi_connected)
+                : activity.getString(R.string.quick_off));
+        setTileGlassStyle(R.id.quickVpn, vpnConnected
                 ? LiquidGlassIconDrawable.Style.ACTIVE_GLASS
                 : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
     }
@@ -953,7 +962,7 @@ final class QuickSettingsPanel extends FrameLayout {
         }
     }
 
-    private TextClock clock(int size, int color) {
+    private TextClock clock(float size, int color) {
         TextClock clock = new TextClock(activity);
         clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * unit * fontScale);
         clock.setTextColor(color);
@@ -968,8 +977,8 @@ final class QuickSettingsPanel extends FrameLayout {
     private View pill(int id, int icon, int label, String summary, int tintColor) {
         LinearLayout button = row();
         button.setId(id);
-        button.setMinimumHeight(px(66));
-        button.setPadding(px(12), px(10), px(12), px(10));
+        button.setMinimumHeight(px(56));
+        button.setPadding(px(10), px(8), px(10), px(8));
         glass(button);
         FrameLayout symbol = new FrameLayout(activity);
         symbol.setDuplicateParentStateEnabled(true);
@@ -981,27 +990,27 @@ final class QuickSettingsPanel extends FrameLayout {
         ImageView image = new ImageView(activity);
         image.setImageResource(icon);
         image.setColorFilter(Color.WHITE);
-        int size = px(22);
+        int size = px(20);
         symbol.addView(image, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        button.addView(symbol, new LinearLayout.LayoutParams(px(40), px(40)));
+        button.addView(symbol, new LinearLayout.LayoutParams(px(36), px(36)));
         LinearLayout copy = column();
         String titleText = activity.getString(label);
-        TextView title = text(titleText, 14, 600, Color.WHITE);
+        TextView title = text(titleText, 13, 600, Color.WHITE);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         copy.addView(title);
-        TextView subtitle = text(summary != null ? summary : "", 11, 500, 0xDBFFFFFF);
+        TextView subtitle = text(summary != null ? summary : "", 10.5f, 500, 0xDBFFFFFF);
         subtitle.setMaxLines(1);
         subtitle.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        subtitleParams.topMargin = px(3);
+        subtitleParams.topMargin = px(2);
         subtitle.setVisibility(summary != null && !summary.isEmpty() ? View.VISIBLE : View.GONE);
         copy.addView(subtitle, subtitleParams);
         tileSubtitles.put(id, subtitle);
         tileTitles.put(id, titleText);
         LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        copyParams.leftMargin = px(9);
+        copyParams.leftMargin = px(8);
         button.addView(copy, copyParams);
         button.setContentDescription(titleText + (summary != null ? ", " + summary : ""));
         makeButton(button, () -> listener.onAction(id));
@@ -1023,12 +1032,12 @@ final class QuickSettingsPanel extends FrameLayout {
             @Override protected void onDraw(android.graphics.Canvas canvas) {
                 super.onDraw(canvas);
                 if (!updateBadgeVisible) return;
-                float r = 4.6f * unit;
-                float cx = getWidth() - 4.2f * unit;
-                float cy = 4.2f * unit;
+                float r = 4.2f * unit;
+                float cx = getWidth() - 3.8f * unit;
+                float cy = 3.8f * unit;
                 badgePaint.setStyle(android.graphics.Paint.Style.FILL);
                 badgePaint.setColor(0xFF20242C);
-                canvas.drawCircle(cx, cy, r + 1.4f * unit, badgePaint);
+                canvas.drawCircle(cx, cy, r + 1.3f * unit, badgePaint);
                 badgePaint.setColor(0xFFFF3B30);
                 canvas.drawCircle(cx, cy, r, badgePaint);
             }
@@ -1037,8 +1046,8 @@ final class QuickSettingsPanel extends FrameLayout {
         view.setImageResource(icon);
         view.setColorFilter(Color.WHITE);
         view.setContentDescription(activity.getString(description));
-        view.setPadding(px(10), px(10), px(10), px(10));
-        view.setLayoutParams(new LinearLayout.LayoutParams(px(38), px(38)));
+        view.setPadding(px(8), px(8), px(8), px(8));
+        view.setLayoutParams(new LinearLayout.LayoutParams(px(34), px(34)));
         glass(view);
         makeButton(view, action);
         return view;
@@ -1144,23 +1153,27 @@ final class QuickSettingsPanel extends FrameLayout {
                 && locale.equals(cachedWidthLocale)) {
             return cachedPanelWidth;
         }
-        // Measure translated labels at the actual font scale using a single Paint instead of
+        // Measure translated labels at their actual font sizes using a single Paint instead of
         // allocating a dozen throwaway TextViews on every panel open.
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setTextSize(14 * unit * fontScale);
+        paint.setTextSize(13 * unit * fontScale);
         paint.setTypeface(TYPEFACE_MEDIUM);
         float widest = 0;
         for (int label : new int[]{R.string.quick_bluetooth,
                 R.string.quick_picture, R.string.quick_sound, R.string.quick_screensaver,
-                R.string.quick_apps, R.string.inputs, R.string.wifi, R.string.quick_accessibility, R.string.quick_accessories,
-                R.string.quick_clear_background, R.string.quick_sleep_timer,
-                R.string.settings, R.string.quick_start_now}) {
+                R.string.quick_apps, R.string.inputs, R.string.wifi, R.string.vpn,
+                R.string.quick_clear_background, R.string.quick_sleep_timer}) {
             widest = Math.max(widest, paint.measureText(activity.getString(label)));
         }
-        // Each tile: icon 40 + padding 24 + gap 9. Panel: padding 28 + column gap 10.
-        int desired = 2 * ((int) Math.ceil(widest) + px(40) + 2 * px(12) + px(9) + px(2))
-                + 2 * px(14) + px(10);
-        int result = Math.min(Math.max(px(336), desired), Math.max(1, homeW - px(52)));
+        paint.setTextSize(10.5f * unit * fontScale);
+        for (int label : new int[]{R.string.quick_accessories, R.string.quick_start_now,
+                R.string.quick_wifi_connected}) {
+            widest = Math.max(widest, paint.measureText(activity.getString(label)));
+        }
+        // Each tile: icon 36 + padding 20 + gap 8. Panel: padding 24 + column gap 8.
+        int desired = 2 * ((int) Math.ceil(widest) + px(36) + 2 * px(10) + px(8) + px(2))
+                + 2 * px(12) + px(8);
+        int result = Math.min(Math.max(px(308), desired), Math.max(1, homeW - px(52)));
         cachedPanelWidth = result;
         cachedWidthHome = homeW;
         cachedWidthUnit = unit;
@@ -1170,10 +1183,10 @@ final class QuickSettingsPanel extends FrameLayout {
     }
 
     private LinearLayout.LayoutParams half() { return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1); }
-    private LinearLayout.LayoutParams halfRight() { LinearLayout.LayoutParams p = half(); p.leftMargin = px(10); return p; }
+    private LinearLayout.LayoutParams halfRight() { LinearLayout.LayoutParams p = half(); p.leftMargin = px(8); return p; }
     private LinearLayout column() { LinearLayout v = new LinearLayout(activity); v.setOrientation(LinearLayout.VERTICAL); return v; }
     private LinearLayout row() { LinearLayout v = new LinearLayout(activity); v.setOrientation(LinearLayout.HORIZONTAL); v.setGravity(Gravity.CENTER_VERTICAL); v.setClipChildren(false); return v; }
-    private TextView text(String value, int size, int weight, int color) {
+    private TextView text(String value, float size, int weight, int color) {
         TextView text = new TextView(activity);
         text.setText(value); text.setTextColor(color);
         text.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * unit * fontScale);

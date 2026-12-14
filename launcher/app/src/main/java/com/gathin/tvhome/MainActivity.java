@@ -353,12 +353,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private final ConnectivityManager.NetworkCallback vpnCallback = new ConnectivityManager.NetworkCallback() {
         @Override
         public void onAvailable(@NonNull Network network) {
-            handler.post(()->{updateWifiLabel();if(integration!=null)integration.refreshHeader();});
+            handler.post(() -> {
+                updateWifiLabel();
+                if (integration != null) integration.refreshHeader();
+                if (quickSettings != null && quickSettings.isShowing()) quickSettings.refreshLiveStatus();
+            });
         }
 
         @Override
         public void onLost(@NonNull Network network) {
-            handler.post(()->{updateWifiLabel();if(integration!=null)integration.refreshHeader();});
+            handler.post(() -> {
+                updateWifiLabel();
+                if (integration != null) integration.refreshHeader();
+                if (quickSettings != null && quickSettings.isShowing()) quickSettings.refreshLiveStatus();
+            });
         }
     };
     private final Runnable minuteTick = new Runnable() {
@@ -3639,6 +3647,35 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             });
             return;
         }
+        if (control == R.id.quickVpn) {
+            quickSettingsFocus = control;
+            List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(this);
+            boolean hasConfigured = !vpnApp.isEmpty() && !vpns.isEmpty()
+                    && vpnApp.equals(vpns.get(0).packageName);
+            if (hasConfigured || vpns.size() == 1) {
+                Intent vpnLaunch = new Intent(vpns.get(0).launchIntent)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                resumeQuickSettings = true;
+                Runnable launch = () -> launchQuickIntent(control, vpnLaunch, false);
+                if (quickSettings != null) quickSettings.closeForAction(launch);
+                else launch.run();
+                return;
+            }
+            if (vpns.size() > 1) {
+                Runnable openChooser = () -> showVpnChooser(vpns);
+                if (quickSettings != null) quickSettings.closeForAction(openChooser);
+                else openChooser.run();
+                return;
+            }
+            Intent vpnSettings = QuickSettingsActions.systemIntent(
+                    this, Settings.ACTION_VPN_SETTINGS, Config.load(this).settingsRoutes)
+                    .addFlags(externalSettingsFlags);
+            resumeQuickSettings = true;
+            Runnable launch = () -> launchQuickIntent(control, vpnSettings, false);
+            if (quickSettings != null) quickSettings.closeForAction(launch);
+            else launch.run();
+            return;
+        }
         // Keep LauncherSettingsActivity in Home's task (startActivityForResult), but isolate
         // external TV settings in their own task so OEM overlays (e.g. TCL Display & Sound)
         // dismissing MainSettings never push MainActivity behind the last opened app.
@@ -3652,6 +3689,32 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         Runnable launch = () -> launchQuickIntent(control, intent, launcherSettings);
         if (quickSettings != null) quickSettings.closeForAction(launch);
         else launch.run();
+    }
+
+    private void showVpnChooser(List<QuickSettingsActions.VpnApp> vpns) {
+        if (isFinishing() || isDestroyed()) return;
+        Intent sysVpn = QuickSettingsActions.systemVpnSettingsIntent(this);
+        int extra = sysVpn != null ? 1 : 0;
+        String[] labels = new String[vpns.size() + extra];
+        for (int i = 0; i < vpns.size(); i++) labels[i] = vpns.get(i).label;
+        if (sysVpn != null) labels[vpns.size()] = getString(R.string.quick_vpn_settings);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.quick_vpn_choose)
+                .setItems(labels, (dialog, which) -> {
+                    if (which >= 0 && which < vpns.size()) {
+                        Intent launch = new Intent(vpns.get(which).launchIntent)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        launchQuickIntent(R.id.quickVpn, launch, false);
+                    } else if (sysVpn != null) {
+                        Intent launch = new Intent(sysVpn).addFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK
+                                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                        | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        launchQuickIntent(R.id.quickVpn, launch, false);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void launchQuickIntent(int control, Intent intent, boolean launcherSettings) {

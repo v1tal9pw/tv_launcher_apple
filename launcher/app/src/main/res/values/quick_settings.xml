@@ -40,4 +40,6 @@
     <string name="quick_media_prev">Previous track</string>
     <string name="quick_media_play">Play or pause</string>
     <string name="quick_media_next">Next track</string>
+    <string name="quick_vpn_choose">Choose VPN</string>
+    <string name="quick_vpn_settings">System VPN settings</string>
 </resources>

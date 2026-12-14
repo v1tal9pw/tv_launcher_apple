@@ -23,6 +23,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.List;
+
 /** A control panel over the current app, hosted by the enabled accessibility service. */
 final class RemoteControlOverlay {
     private static final long BACK_WINDOW_MS = 3_000L;
@@ -334,6 +336,19 @@ final class RemoteControlOverlay {
                                                     show(service, control, false);
                                                 }
                                             });
+                                            return;
+                                        }
+                                        if (control == R.id.quickVpn) {
+                                            List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(service);
+                                            armPendingReturn(control, host);
+                                            close();
+                                            Intent action = !vpns.isEmpty()
+                                                    ? new Intent(vpns.get(0).launchIntent)
+                                                    : QuickSettingsActions.intent(service, control).addFlags(externalFlags);
+                                            if (!open(service, action)) {
+                                                clearPendingReturn();
+                                                show(service, control, false);
+                                            }
                                             return;
                                         }
                                         if (control == R.id.quickAllSettings) clearPendingReturn();

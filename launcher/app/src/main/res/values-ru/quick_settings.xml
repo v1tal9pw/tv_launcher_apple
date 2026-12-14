@@ -38,4 +38,6 @@
     <string name="quick_media_prev">Предыдущий трек</string>
     <string name="quick_media_play">Воспроизвести или пауза</string>
     <string name="quick_media_next">Следующий трек</string>
+    <string name="quick_vpn_choose">Выберите VPN</string>
+    <string name="quick_vpn_settings">Системные настройки VPN</string>
 </resources>
