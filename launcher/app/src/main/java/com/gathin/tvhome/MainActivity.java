@@ -728,6 +728,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onResume();
         remotePanelForeground = true;
         foregroundInstance = this;
+        VpnAutomation.onForegroundApp(this, getPackageName());
         UpdateInstallReceiver.clearPendingRelaunch(this);
         RemoteControlOverlay.closeIfShowing();
         quickSettingsWasOpenOnPause = false;
@@ -3532,6 +3533,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 reducedMotion, animations, navigationSounds,
                 new QuickSettingsPanel.Listener() {
                     @Override public void onAction(int control) { openQuickControl(control); }
+                    @Override public boolean onLongAction(int control) {
+                        if (control == R.id.quickVpn) {
+                            openVpnAppUi();
+                            return true;
+                        }
+                        return false;
+                    }
                     @Override public void onOpened() {
                         if (openInputsAfterPanel) {
                             openInputsAfterPanel = false;
@@ -3649,31 +3657,31 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (control == R.id.quickVpn) {
             quickSettingsFocus = control;
-            List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(this);
-            boolean hasConfigured = !vpnApp.isEmpty() && !vpns.isEmpty()
-                    && vpnApp.equals(vpns.get(0).packageName);
-            if (hasConfigured || vpns.size() == 1) {
-                Intent vpnLaunch = new Intent(vpns.get(0).launchIntent)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                resumeQuickSettings = true;
-                Runnable launch = () -> launchQuickIntent(control, vpnLaunch, false);
-                if (quickSettings != null) quickSettings.closeForAction(launch);
-                else launch.run();
-                return;
-            }
-            if (vpns.size() > 1) {
-                Runnable openChooser = () -> showVpnChooser(vpns);
-                if (quickSettings != null) quickSettings.closeForAction(openChooser);
-                else openChooser.run();
-                return;
-            }
-            Intent vpnSettings = QuickSettingsActions.systemIntent(
-                    this, Settings.ACTION_VPN_SETTINGS, Config.load(this).settingsRoutes)
-                    .addFlags(externalSettingsFlags);
-            resumeQuickSettings = true;
-            Runnable launch = () -> launchQuickIntent(control, vpnSettings, false);
-            if (quickSettings != null) quickSettings.closeForAction(launch);
-            else launch.run();
+            boolean handled = VpnAutomation.toggleManual(this, new VpnAutomation.ToggleCallback() {
+                @Override public void onPending(boolean connecting, String clientName) {
+                    if (quickSettings != null) quickSettings.setVpnPendingSubtitle(connecting);
+                }
+
+                @Override public void onFinished(boolean wantedConnect, boolean connected,
+                                                 boolean succeeded, String clientName, boolean adbAvailable) {
+                    if (isFinishing() || isDestroyed()) return;
+                    updateWifiLabel();
+                    if (integration != null) integration.refreshHeader();
+                    if (quickSettings != null) quickSettings.refreshLiveStatus();
+                    if (succeeded) {
+                        Toast.makeText(MainActivity.this,
+                                getString(connected ? R.string.quick_vpn_connected_toast
+                                        : R.string.quick_vpn_disconnected_toast, clientName),
+                                Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(MainActivity.this,
+                                getString(adbAvailable ? R.string.quick_vpn_bg_failed
+                                        : R.string.quick_vpn_bg_failed_adb, clientName),
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+            if (!handled) openVpnAppUi();
             return;
         }
         // Keep LauncherSettingsActivity in Home's task (startActivityForResult), but isolate
@@ -3687,6 +3695,45 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         quickSettingsFocus = control;
         resumeQuickSettings = true;
         Runnable launch = () -> launchQuickIntent(control, intent, launcherSettings);
+        if (quickSettings != null) quickSettings.closeForAction(launch);
+        else launch.run();
+    }
+
+    private void openVpnAppUi() {
+        int externalSettingsFlags = Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP;
+        quickSettingsFocus = R.id.quickVpn;
+        List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(this);
+        String preferred = VpnAutomation.savedClientPackage(this);
+        if (preferred.isEmpty()) preferred = vpnApp;
+        QuickSettingsActions.VpnApp matched = null;
+        if (!preferred.isEmpty()) {
+            for (QuickSettingsActions.VpnApp app : vpns) {
+                if (preferred.equals(app.packageName)) { matched = app; break; }
+            }
+        }
+        if (matched != null || vpns.size() == 1) {
+            QuickSettingsActions.VpnApp target = matched != null ? matched : vpns.get(0);
+            Intent vpnLaunch = new Intent(target.launchIntent)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            resumeQuickSettings = true;
+            Runnable launch = () -> launchQuickIntent(R.id.quickVpn, vpnLaunch, false);
+            if (quickSettings != null) quickSettings.closeForAction(launch);
+            else launch.run();
+            return;
+        }
+        if (vpns.size() > 1) {
+            Runnable openChooser = () -> showVpnChooser(vpns);
+            if (quickSettings != null) quickSettings.closeForAction(openChooser);
+            else openChooser.run();
+            return;
+        }
+        Intent vpnSettings = QuickSettingsActions.systemIntent(
+                this, Settings.ACTION_VPN_SETTINGS, Config.load(this).settingsRoutes)
+                .addFlags(externalSettingsFlags);
+        resumeQuickSettings = true;
+        Runnable launch = () -> launchQuickIntent(R.id.quickVpn, vpnSettings, false);
         if (quickSettings != null) quickSettings.closeForAction(launch);
         else launch.run();
     }

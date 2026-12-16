@@ -51,6 +51,7 @@ import java.util.Set;
 final class QuickSettingsPanel extends FrameLayout {
     interface Listener {
         void onAction(int control);
+        default boolean onLongAction(int control) { return false; }
         void onClosed(boolean restoreFocus);
         default void onOpened() { }
         default boolean onLauncherMenu() { return false; }
@@ -832,6 +833,11 @@ final class QuickSettingsPanel extends FrameLayout {
                 : LiquidGlassIconDrawable.Style.NEUTRAL_GLASS);
     }
 
+    void setVpnPendingSubtitle(boolean connecting) {
+        setTileSubtitle(R.id.quickVpn, activity.getString(
+                connecting ? R.string.quick_vpn_connecting : R.string.quick_vpn_disconnecting));
+    }
+
     private void setTileGlassStyle(int id, LiquidGlassIconDrawable.Style style) {
         LiquidGlassIconDrawable icon = tileIcons.get(id);
         if (icon != null) icon.setStyle(style);
@@ -1014,6 +1020,9 @@ final class QuickSettingsPanel extends FrameLayout {
         button.addView(copy, copyParams);
         button.setContentDescription(titleText + (summary != null ? ", " + summary : ""));
         makeButton(button, () -> listener.onAction(id));
+        if (id == R.id.quickVpn) {
+            button.setOnLongClickListener(v -> !closing && listener.onLongAction(id));
+        }
         return button;
     }
 

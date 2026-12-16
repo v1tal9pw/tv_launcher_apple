@@ -42,7 +42,8 @@ public final class FeatureSettingsActivity extends Activity {
     }
 
     static final String PAGE = "feature_page";
-    static final String WALLPAPER = "wallpaper", GLOW = "glow", WEATHER = "weather", APPS = "apps", REMOTE = "remote", CLOCK = "clock";
+    static final String WALLPAPER = "wallpaper", GLOW = "glow", WEATHER = "weather",
+            APPS = "apps", REMOTE = "remote", CLOCK = "clock", VPN_AUTOMATION = "vpn_automation";
     private SharedPreferences features, choices;
     private LinearLayout rows, group;
     private TextView title, summary;
@@ -131,6 +132,7 @@ public final class FeatureSettingsActivity extends Activity {
             case APPS: apps(); break;
             case REMOTE: remote(); break;
             case CLOCK: clock(); break;
+            case VPN_AUTOMATION: vpnAutomation(); break;
             default: wallpapers();
         }
         updatePreview();
@@ -722,6 +724,155 @@ public final class FeatureSettingsActivity extends Activity {
         }
 
         message(R.string.not_available);
+    }
+
+    private void vpnAutomation() {
+        heading(R.string.feature_vpn_auto, R.string.feature_vpn_auto_help);
+        section(R.string.feature_vpn_section_main);
+        boolean enabled = VpnAutomation.isEnabled(this);
+        row("vpn_enabled", R.string.feature_vpn_enabled,
+                getString(enabled ? R.string.on : R.string.off),
+                R.drawable.ic_cc_vpn, 0xFF30D158, () -> {
+                    VpnAutomation.setEnabled(this, !enabled);
+                    markChanged();
+                    render();
+                });
+
+        String savedClient = VpnAutomation.savedClientPackage(this);
+        VpnAutomation.ClientProfile resolved = VpnAutomation.resolveClient(this);
+        String clientSummary;
+        if (savedClient.isEmpty()) {
+            clientSummary = resolved != null
+                    ? getString(R.string.feature_vpn_client_auto, resolved.displayName)
+                    : getString(R.string.feature_vpn_client_auto_none);
+        } else {
+            String name = resolved != null ? resolved.displayName : appName(savedClient);
+            String mode = getString(resolved != null && resolved.supportsBackground()
+                    ? R.string.feature_vpn_mode_bg : R.string.feature_vpn_mode_manual);
+            clientSummary = name + " · " + mode;
+        }
+        row("vpn_client", R.string.feature_vpn_client, clientSummary,
+                R.drawable.ic_cc_vpn, 0xFF0A84FF, this::chooseVpnClient);
+
+        boolean disconnectOnExit = VpnAutomation.disconnectOnExit(this);
+        row("vpn_disconnect", R.string.feature_vpn_disconnect_exit,
+                getString(disconnectOnExit ? R.string.on : R.string.off),
+                R.drawable.ic_settings_motion, 0xFF5E5CE6, () -> {
+                    VpnAutomation.setDisconnectOnExit(this, !disconnectOnExit);
+                    markChanged();
+                    render();
+                });
+
+        section(R.string.feature_vpn_section_apps);
+        java.util.Set<String> selectedApps = VpnAutomation.triggerApps(this);
+        String appsSummary = selectedApps.isEmpty()
+                ? getString(R.string.feature_vpn_apps_none)
+                : getString(R.string.feature_vpn_apps_count, selectedApps.size());
+        row("vpn_apps", R.string.feature_vpn_apps, appsSummary,
+                R.drawable.ic_apps, 0xFFBF5AF2, this::chooseVpnTriggerApps);
+
+        boolean connectedNow = QuickSettingsActions.isVpnConnected(this);
+        row("vpn_test", R.string.feature_vpn_test,
+                getString(connectedNow ? R.string.quick_wifi_connected : R.string.quick_off),
+                R.drawable.ic_cc_vpn, connectedNow ? 0xFF30D158 : 0xFF737989, () -> {
+                    boolean started = VpnAutomation.toggleManual(this, new VpnAutomation.ToggleCallback() {
+                        @Override public void onPending(boolean connecting, String clientName) {
+                            Toast.makeText(FeatureSettingsActivity.this,
+                                    getString(connecting ? R.string.quick_vpn_connecting : R.string.quick_vpn_disconnecting),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override public void onFinished(boolean wantedConnect, boolean connected,
+                                                         boolean succeeded, String clientName, boolean adbAvailable) {
+                            if (isFinishing() || isDestroyed()) return;
+                            Toast.makeText(FeatureSettingsActivity.this,
+                                    succeeded
+                                            ? getString(connected ? R.string.quick_vpn_connected_toast
+                                                    : R.string.quick_vpn_disconnected_toast, clientName)
+                                            : getString(adbAvailable ? R.string.quick_vpn_bg_failed
+                                                    : R.string.quick_vpn_bg_failed_adb, clientName),
+                                    succeeded ? Toast.LENGTH_SHORT : Toast.LENGTH_LONG).show();
+                            render();
+                        }
+                    });
+                    if (!started) message(R.string.feature_vpn_test_unavailable);
+                });
+
+        section(R.string.feature_vpn_section_monitor);
+        boolean monitorActive = InputKeyService.connected || remoteAccessibilityEnabled();
+        row("vpn_monitor", R.string.feature_remote_access,
+                getString(monitorActive ? R.string.feature_vpn_monitor_active : R.string.feature_vpn_monitor_home_only),
+                R.drawable.ic_settings, monitorActive ? 0xFF30D158 : 0xFFFF9F0A,
+                this::openOrEnableAccessibility);
+    }
+
+    private void chooseVpnClient() {
+        List<VpnAutomation.ClientProfile> clients = VpnAutomation.discoverInstalledClients(this);
+        String saved = VpnAutomation.savedClientPackage(this);
+        VpnAutomation.ClientProfile autoResolved = clients.isEmpty() ? null : clients.get(0);
+        String[] labels = new String[clients.size() + 1];
+        labels[0] = autoResolved != null
+                ? getString(R.string.feature_vpn_client_auto, autoResolved.displayName)
+                : getString(R.string.feature_vpn_client_auto_none);
+        int checked = saved.isEmpty() ? 0 : -1;
+        for (int i = 0; i < clients.size(); i++) {
+            VpnAutomation.ClientProfile c = clients.get(i);
+            String mode = getString(c.supportsBackground()
+                    ? R.string.feature_vpn_mode_bg : R.string.feature_vpn_mode_manual);
+            labels[i + 1] = c.displayName + " (" + mode + ")";
+            if (c.packageName.equals(saved)) checked = i + 1;
+        }
+        choose(getString(R.string.feature_vpn_client), labels, checked, which -> {
+            VpnAutomation.setClientPackage(this, which == 0 ? "" : clients.get(which - 1).packageName);
+            markChanged();
+            render();
+        });
+    }
+
+    private void chooseVpnTriggerApps() {
+        List<ResolveInfo> all = catalog();
+        if (all.isEmpty()) { message(R.string.feature_no_apps); return; }
+        VpnAutomation.ClientProfile vpnClient = VpnAutomation.resolveClient(this);
+        String vpnPkg = vpnClient != null ? vpnClient.packageName : "";
+        java.util.Set<String> current = VpnAutomation.triggerApps(this);
+        List<ResolveInfo> apps = new ArrayList<>();
+        for (ResolveInfo info : all) {
+            String pkg = info.activityInfo.packageName;
+            if (pkg.equals(getPackageName()) || pkg.equals(vpnPkg)) continue;
+            apps.add(info);
+        }
+        if (apps.isEmpty()) { message(R.string.feature_no_apps); return; }
+        Collator collator = Collator.getInstance();
+        apps.sort((a, b) -> {
+            boolean aSel = current.contains(a.activityInfo.packageName);
+            boolean bSel = current.contains(b.activityInfo.packageName);
+            if (aSel != bSel) return aSel ? -1 : 1;
+            return collator.compare(label(a), label(b));
+        });
+        String[] labels = new String[apps.size()];
+        boolean[] checked = new boolean[apps.size()];
+        for (int i = 0; i < apps.size(); i++) {
+            labels[i] = label(apps.get(i));
+            checked[i] = current.contains(apps.get(i).activityInfo.packageName);
+        }
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.feature_vpn_apps)
+                .setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.feature_save, (d, which) -> {
+                    List<String> chosen = new ArrayList<>();
+                    for (int i = 0; i < checked.length; i++) {
+                        if (checked[i]) chosen.add(apps.get(i).activityInfo.packageName);
+                    }
+                    VpnAutomation.setTriggerApps(this, chosen);
+                    if (!chosen.isEmpty() && !VpnAutomation.isEnabled(this)) {
+                        VpnAutomation.setEnabled(this, true);
+                    }
+                    markChanged();
+                    render();
+                })
+                .show();
+        glass(dialog);
     }
 
     private void remote() {

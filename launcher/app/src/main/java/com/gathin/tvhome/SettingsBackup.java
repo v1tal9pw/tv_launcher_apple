@@ -90,6 +90,7 @@ final class SettingsBackup {
             case "clock_glow": case "races_enabled": case "continue_watching":
             case "weather_enabled": case "weather_city": case "weather_details": case "tile_glow":
             case "remote_home_fix": case "remote_long_home_panel": case "remote_play_pause_panel":
+            case VpnAutomation.KEY_ENABLED: case VpnAutomation.KEY_DISCONNECT:
                 return value instanceof Boolean;
             case "wallpaper_rotation_minutes": case "home_idle_clock_minutes":
                 return integerIn(value, 0, 1440);
@@ -113,6 +114,7 @@ final class SettingsBackup {
                         .contains(((String) value).trim().toLowerCase(java.util.Locale.ROOT));
             case "city": case "launch_actions": case "app_labels": case "app_banners":
             case "remote_mappings": case "remote_taps": case "deleted_scenes":
+            case VpnAutomation.KEY_CLIENT: case VpnAutomation.KEY_APPS:
                 return value instanceof String;
             default: return false;
         }

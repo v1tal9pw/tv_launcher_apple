@@ -63,6 +63,7 @@ public final class LauncherSettingsActivity extends Activity {
     private SettingsRowView followThemeChoice;
     private SettingsRowView checkUpdatesChoice;
     private SettingsRowView backupChoice;
+    private SettingsRowView vpnAutomationChoice;
     private SettingsRowView glowChoice;
     private boolean checkingUpdate;
     private int columns;
@@ -226,6 +227,8 @@ public final class LauncherSettingsActivity extends Activity {
         defaultHome.setIcon(R.drawable.ic_home_settings, 0xFF30B85A);
         defaultHome.setValue("", true);
         SettingsRowView tvSettings = findViewById(R.id.tvSettingsChoice);
+        vpnAutomationChoice = featureRow(R.id.vpnAutomationChoice,
+                FeatureSettingsActivity.VPN_AUTOMATION, R.drawable.ic_cc_vpn, 0xFF30D158);
         SettingsRowView optimization = findViewById(R.id.optimizationChoice);
         optimization.setIcon(R.drawable.ic_settings_stats, 0xFF30D158);
         optimization.setValue("", true);
@@ -270,7 +273,7 @@ public final class LauncherSettingsActivity extends Activity {
                 R.id.continueWatchingChoice,
                 R.id.wallpaperChoice, R.id.rowsChoice, R.id.glowChoice, R.id.weatherChoice, R.id.idleClockChoice,
                 R.id.appCustomizationChoice, R.id.remoteButtonsChoice, R.id.followThemeChoice,
-                R.id.defaultHomeChoice, R.id.tvSettingsChoice,
+                R.id.defaultHomeChoice, R.id.tvSettingsChoice, R.id.vpnAutomationChoice,
                 R.id.checkUpdatesChoice, R.id.githubChoice, R.id.optimizationChoice, R.id.backupChoice}) {
             findViewById(id).setOnFocusChangeListener((v, focused) -> {
                 v.animate().translationZ(focused ? 6 * getResources().getDisplayMetrics().density : 0)
@@ -492,6 +495,13 @@ public final class LauncherSettingsActivity extends Activity {
                 : (idleClockMinutes > 0 ? clockSummary : ""), true);
         categorySoundRemote.setValue(navigationSounds ? navigationSoundVolume + "%" : getString(R.string.off), true);
         categorySystem.setValue("", true);
+        if (vpnAutomationChoice != null) {
+            int vpnAppCount = VpnAutomation.triggerApps(this).size();
+            String vpnSummary = VpnAutomation.isEnabled(this)
+                    ? (vpnAppCount > 0 ? getString(R.string.feature_vpn_summary_on, vpnAppCount) : getString(R.string.on))
+                    : getString(R.string.off);
+            vpnAutomationChoice.setValue(vpnSummary, true);
+        }
         if (backupChoice != null) {
             backupChoice.setValue(SettingsBackup.hasLocalBackup(this)
                     ? getString(R.string.settings_backup_saved_badge) : "", true);
@@ -546,6 +556,8 @@ public final class LauncherSettingsActivity extends Activity {
             title = R.string.settings_cat_system; hint = R.string.settings_cat_system_hint;
         } else if (id == R.id.categoryAbout) {
             title = R.string.settings_cat_about; hint = R.string.settings_cat_about_hint;
+        } else if (id == R.id.vpnAutomationChoice) {
+            title = R.string.feature_vpn_auto; hint = R.string.feature_vpn_auto_help;
         } else if (id == R.id.optimizationChoice) {
             title = R.string.optimize_title; hint = R.string.optimize_help;
         } else if (id == R.id.backupChoice) {

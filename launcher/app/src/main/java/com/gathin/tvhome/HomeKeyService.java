@@ -410,13 +410,16 @@ public class HomeKeyService extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         RemoteControlOverlay.onWindowChanged(this, event.getPackageName(), event.getClassName());
-        // app_keys "front:" entries: only activities count, so a toast or the volume bar doesn't change the app in front.
-        if ((!frontAppKeys.isEmpty() || !frontAppScancodes.isEmpty())
-                && event.getPackageName() != null && event.getClassName() != null) {
+        // Track real foreground activities for app_keys "front:" entries and VPN app automation:
+        // toasts, volume bars and overlays are not activities and do not change the app in front.
+        boolean trackFront = !frontAppKeys.isEmpty() || !frontAppScancodes.isEmpty()
+                || VpnAutomation.isEnabled(this);
+        if (trackFront && event.getPackageName() != null && event.getClassName() != null) {
             try {
                 ComponentName window = new ComponentName(event.getPackageName().toString(), event.getClassName().toString());
                 getPackageManager().getActivityInfo(window, 0);
                 RemoteKeys.frontPackage = window.getPackageName();
+                VpnAutomation.onForegroundApp(this, window.getPackageName());
             } catch (PackageManager.NameNotFoundException notAnActivity) {
                 // a dialog, panel or overlay: the app under it is still in front
             }

@@ -252,7 +252,10 @@ public final class ContinueWatchingView extends LinearLayout {
         if (!presented || !item.pkg.equals(focusedPackage) || items.stream().noneMatch(i -> i.key.equals(item.key))) return;
         android.content.Intent intent = ContinueWatchingRepository.resumeIntent(getContext(), item.pkg, item.intent.toUri(android.content.Intent.URI_INTENT_SCHEME));
         if (intent == null) { Toast.makeText(getContext(), R.string.continue_unavailable, Toast.LENGTH_SHORT).show(); load(); return; }
-        try { ((Activity) getContext()).startActivity(intent); }
+        try {
+            VpnAutomation.onForegroundApp(getContext(), item.pkg);
+            ((Activity) getContext()).startActivity(intent);
+        }
         catch (ActivityNotFoundException | SecurityException e) { Toast.makeText(getContext(), R.string.continue_unavailable, Toast.LENGTH_SHORT).show(); }
     }
 

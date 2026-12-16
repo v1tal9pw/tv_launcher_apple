@@ -497,7 +497,10 @@ final class AppLibraryDialog {
         if(input!=null && activity instanceof MainActivity){((MainActivity)activity).openInput(input);return;}
         if(action!=null){Intent custom=LaunchActions.intent(pkg,action);
             if(custom.resolveActivity(activity.getPackageManager())!=null) intent=custom.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);}
-        try { activity.startActivity(intent); }
+        try {
+            VpnAutomation.onForegroundApp(activity, pkg);
+            activity.startActivity(intent);
+        }
         catch (ActivityNotFoundException | SecurityException e) {
             Toast.makeText(activity, activity.getString(R.string.cant_open, label(app)), Toast.LENGTH_SHORT).show();
         }

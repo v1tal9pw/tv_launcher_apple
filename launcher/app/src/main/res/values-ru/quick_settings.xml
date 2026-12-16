@@ -40,4 +40,10 @@
     <string name="quick_media_next">Следующий трек</string>
     <string name="quick_vpn_choose">Выберите VPN</string>
     <string name="quick_vpn_settings">Системные настройки VPN</string>
+    <string name="quick_vpn_connecting">Подключение…</string>
+    <string name="quick_vpn_disconnecting">Отключение…</string>
+    <string name="quick_vpn_connected_toast">VPN (%1$s) подключён</string>
+    <string name="quick_vpn_disconnected_toast">VPN (%1$s) отключён</string>
+    <string name="quick_vpn_bg_failed">Не удалось переключить %1$s в фоне. Откройте %1$s один раз (удержание OK на плитке) и подтвердите разрешение VPN.</string>
+    <string name="quick_vpn_bg_failed_adb">Не удалось переключить %1$s в фоне. Подтвердите разрешение VPN в %1$s или включите локальный ADB (порт 5555) для обхода ограничений Android 14.</string>
 </resources>

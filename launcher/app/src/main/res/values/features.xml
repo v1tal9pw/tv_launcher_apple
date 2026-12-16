@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.81 (v87): replaced Accessibility in Control Center with a live VPN tile (green Liquid Glass glow when connected, smart launch/picker for installed VPN apps, or system VPN settings fallback) and made Control Center slightly more compact so all 5 tile rows and Now Playing fit cleanly without bottom clipping.</string>
+    <string name="installed_changes" formatted="false">Release 3.82 (v88): added iPhone-style background VPN automation (Settings → System → VPN automation) that silently connects VPN without opening the VPN app when launching YouTube or other chosen apps and disconnects on exit, plus silent background VPN toggle right from the Control Center VPN tile (hold OK to open the VPN app). Supports INCY, v2RayTun, v2rayNG, Happ, NekoBox, Clash Meta, FlClash, V2Box, Exclave, and husi.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>
@@ -127,4 +127,24 @@
     <string name="continue_permission_help">Allow TV listings access to show Continue Watching from your apps.</string>
     <string name="continue_unavailable">This item is no longer available. Open its app to continue watching.</string>
     <string name="continue_remaining">%1$d minutes left</string>
+    <string name="feature_vpn_auto">VPN automation</string>
+    <string name="feature_vpn_auto_help">Silently turns VPN on in the background (without opening the VPN app UI) when launching YouTube or other chosen apps, and turns it off on exit. The Control Center VPN tile also toggles VPN directly in the background (hold OK to open the app).</string>
+    <string name="feature_vpn_section_main">VPN control</string>
+    <string name="feature_vpn_section_apps">Apps</string>
+    <string name="feature_vpn_section_monitor">App detection</string>
+    <string name="feature_vpn_enabled">Enable VPN automatically</string>
+    <string name="feature_vpn_client">VPN client</string>
+    <string name="feature_vpn_client_auto">Auto (%1$s)</string>
+    <string name="feature_vpn_client_auto_none">Auto (no VPN app found)</string>
+    <string name="feature_vpn_mode_bg">background toggle</string>
+    <string name="feature_vpn_mode_manual">open app only</string>
+    <string name="feature_vpn_disconnect_exit">Disconnect on exit</string>
+    <string name="feature_vpn_apps">Apps with automatic VPN</string>
+    <string name="feature_vpn_apps_count">Selected: %1$d</string>
+    <string name="feature_vpn_apps_none">None</string>
+    <string name="feature_vpn_test">Test background toggle</string>
+    <string name="feature_vpn_test_unavailable">Choose a VPN client that supports background toggle (INCY, v2RayTun, v2rayNG, Happ, NekoBox, etc.)</string>
+    <string name="feature_vpn_monitor_active">Active · works with remote buttons too</string>
+    <string name="feature_vpn_monitor_home_only">Home launches only (click to enable)</string>
+    <string name="feature_vpn_summary_on">Apps: %1$d</string>
 </resources>

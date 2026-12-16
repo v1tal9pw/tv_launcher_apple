@@ -339,16 +339,31 @@ final class RemoteControlOverlay {
                                             return;
                                         }
                                         if (control == R.id.quickVpn) {
-                                            List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(service);
-                                            armPendingReturn(control, host);
-                                            close();
-                                            Intent action = !vpns.isEmpty()
-                                                    ? new Intent(vpns.get(0).launchIntent)
-                                                    : QuickSettingsActions.intent(service, control).addFlags(externalFlags);
-                                            if (!open(service, action)) {
-                                                clearPendingReturn();
-                                                show(service, control, false);
-                                            }
+                                            boolean handled = VpnAutomation.toggleManual(service, new VpnAutomation.ToggleCallback() {
+                                                @Override public void onPending(boolean connecting, String clientName) {
+                                                    if (root == panelRoot && activePanel != null) {
+                                                        activePanel.setVpnPendingSubtitle(connecting);
+                                                    }
+                                                }
+
+                                                @Override public void onFinished(boolean wantedConnect, boolean connected,
+                                                                                 boolean succeeded, String clientName, boolean adbAvailable) {
+                                                    Context localized = LauncherLocale.wrap(service);
+                                                    if (root == panelRoot && activePanel != null) {
+                                                        activePanel.refreshLiveStatus();
+                                                    }
+                                                    String msg = succeeded
+                                                            ? localized.getString(connected
+                                                                    ? R.string.quick_vpn_connected_toast
+                                                                    : R.string.quick_vpn_disconnected_toast, clientName)
+                                                            : localized.getString(adbAvailable
+                                                                    ? R.string.quick_vpn_bg_failed
+                                                                    : R.string.quick_vpn_bg_failed_adb, clientName);
+                                                    showStatusBanner(service, msg, succeeded ? 2400L : 4200L);
+                                                }
+                                            });
+                                            if (handled) return;
+                                            openVpnFromOverlay(service, host, externalFlags);
                                             return;
                                         }
                                         if (control == R.id.quickAllSettings) clearPendingReturn();
@@ -361,6 +376,28 @@ final class RemoteControlOverlay {
                                         if (!open(service, action)) {
                                             clearPendingReturn();
                                             show(service, control, false);
+                                        }
+                                    }
+
+                                    @Override public boolean onLongAction(int control) {
+                                        if (control == R.id.quickVpn) {
+                                            openVpnFromOverlay(service, host,
+                                                    Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                                            return true;
+                                        }
+                                        return false;
+                                    }
+
+                                    private void openVpnFromOverlay(AccessibilityService svc, String hostPkg, int flags) {
+                                        List<QuickSettingsActions.VpnApp> vpns = QuickSettingsActions.installedVpnApps(svc);
+                                        armPendingReturn(R.id.quickVpn, hostPkg);
+                                        close();
+                                        Intent action = !vpns.isEmpty()
+                                                ? new Intent(vpns.get(0).launchIntent)
+                                                : QuickSettingsActions.intent(svc, R.id.quickVpn).addFlags(flags);
+                                        if (!open(svc, action)) {
+                                            clearPendingReturn();
+                                            show(svc, R.id.quickVpn, false);
                                         }
                                     }
 

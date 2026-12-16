@@ -275,6 +275,8 @@
                     <View style="@style/SettingsDivider" />
                     <com.gathin.tvhome.SettingsRowView android:id="@+id/tvSettingsChoice" style="@style/SettingsRow" android:text="@string/tv_settings" />
                     <View style="@style/SettingsDivider" />
+                    <com.gathin.tvhome.SettingsRowView android:id="@+id/vpnAutomationChoice" style="@style/SettingsRow" android:text="@string/feature_vpn_auto" />
+                    <View style="@style/SettingsDivider" />
                     <com.gathin.tvhome.SettingsRowView android:id="@+id/optimizationChoice" style="@style/SettingsRow" android:text="@string/optimize_title" />
                     <View style="@style/SettingsDivider" />
                     <com.gathin.tvhome.SettingsRowView android:id="@+id/backupChoice" style="@style/SettingsRow" android:text="@string/settings_backup_title" />
