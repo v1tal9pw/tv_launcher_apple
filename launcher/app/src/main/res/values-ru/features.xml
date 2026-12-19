@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Свечение вокруг плитки</string>
     <string name="feature_glow_tile_short">Плитка · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Интенсивность цветного ореола вокруг выбранной плитки приложения (◀ / ▶ с шагом 5%, OK — сброс к 100%). Настраивается независимо от фонового свечения.</string>
-    <string name="installed_changes" formatted="false">• Версия 3.82 (v88) — фоновая автоматизация VPN и фоновое переключение с панели управления.\n• В «Настройки → Система → Автоматизация VPN» можно выбрать YouTube и другие приложения: VPN включается тихо в фоне при открытии и отключается при выходе (поддержка INCY, v2RayTun, v2rayNG, Happ, NekoBox, Clash Meta, FlClash и др.).\n• Плитка VPN в панели управления теперь включает/выключает VPN прямо в фоне без перехода в приложение (удержание OK открывает клиент).</string>
+    <string name="installed_changes" formatted="false">• Версия 3.83 (v89) — улучшен экран «Автоматизация VPN».\n• Каждая строка теперь показывает своё точное описание слева без обрезки, нижний пункт переименован в «Отслеживание в фоне» со статусом без сокращения, добавлены нативные тумблеры tvOS.</string>
     <string name="update_check_button">Проверить обновления</string>
     <string name="weather_show_city">Показывать название города</string>
     <string name="weather_show_details">Показывать ощущаемую температуру и ветер</string>
@@ -128,23 +128,30 @@
     <string name="continue_unavailable">Этот материал больше недоступен. Откройте его приложение, чтобы продолжить просмотр.</string>
     <string name="continue_remaining">Осталось минут: %1$d</string>
     <string name="feature_vpn_auto">Автоматизация VPN</string>
-    <string name="feature_vpn_auto_help">Автоматически включает VPN в фоне (без открытия окна клиента) при запуске YouTube и других выбранных приложений, и отключает при выходе. В панели управления кнопка VPN также переключает его напрямую в фоне (удержание OK открывает само приложение).</string>
+    <string name="feature_vpn_auto_help">Автоматически включает VPN в фоне при запуске выбранных приложений и выключает при выходе. В панели управления кнопка VPN также переключает его в фоне.</string>
     <string name="feature_vpn_section_main">Управление VPN</string>
     <string name="feature_vpn_section_apps">Приложения</string>
     <string name="feature_vpn_section_monitor">Отслеживание приложений</string>
     <string name="feature_vpn_enabled">Включать VPN автоматически</string>
+    <string name="feature_vpn_enabled_help">Включает VPN в фоне при открытии выбранных приложений (например, YouTube) без запуска окна VPN-клиента.</string>
     <string name="feature_vpn_client">VPN-клиент</string>
+    <string name="feature_vpn_client_help">Выберите установленный VPN-клиент. Поддерживается фоновый режим для INCY, v2RayTun, v2rayNG, Happ, NekoBox, Clash Meta, FlClash и др.</string>
     <string name="feature_vpn_client_auto">Автовыбор (%1$s)</string>
-    <string name="feature_vpn_client_auto_none">Автовыбор (клиент не найден)</string>
+    <string name="feature_vpn_client_auto_none">Автовыбор (не найден)</string>
     <string name="feature_vpn_mode_bg">фоновый режим</string>
     <string name="feature_vpn_mode_manual">только открытие</string>
     <string name="feature_vpn_disconnect_exit">Выключать при выходе</string>
+    <string name="feature_vpn_disconnect_help">Отключает VPN через 2,5 секунды после выхода из выбранных приложений. VPN, включённый вручную, не отключается.</string>
     <string name="feature_vpn_apps">Приложения с автоматическим VPN</string>
+    <string name="feature_vpn_apps_help">Отметьте приложения, для которых нужно автоматически включать VPN в фоне при запуске.</string>
     <string name="feature_vpn_apps_count">Выбрано: %1$d</string>
     <string name="feature_vpn_apps_none">Не выбраны</string>
     <string name="feature_vpn_test">Проверить фоновое переключение</string>
+    <string name="feature_vpn_test_help">Включает или выключает выбранный VPN прямо сейчас в фоне. В панели управления кнопка VPN работает так же (удержание OK открывает клиент).</string>
     <string name="feature_vpn_test_unavailable">Выберите клиент с фоновым режимом (INCY, v2RayTun, v2rayNG, Happ, NekoBox и др.)</string>
-    <string name="feature_vpn_monitor_active">Активно · срабатывает и с кнопок пульта</string>
-    <string name="feature_vpn_monitor_home_only">Только с главного экрана (нажмите, чтобы включить)</string>
+    <string name="feature_vpn_monitor_title">Отслеживание в фоне</string>
+    <string name="feature_vpn_monitor_help">Использует спецвозможности («Помощник кнопок пульта»), чтобы автоматизация срабатывала и при нажатии физических кнопок пульта (например, YouTube) или переключении между приложениями. Нажмите, чтобы открыть системные настройки.</string>
+    <string name="feature_vpn_monitor_active">Активно</string>
+    <string name="feature_vpn_monitor_home_only">Только с Home</string>
     <string name="feature_vpn_summary_on">Приложений: %1$d</string>
 </resources>

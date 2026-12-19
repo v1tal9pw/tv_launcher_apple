@@ -65,7 +65,7 @@
     <string name="feature_glow_tile">Focused tile halo</string>
     <string name="feature_glow_tile_short">Tile · %1$d%%</string>
     <string name="feature_glow_tile_help" formatted="false">Intensity of the colored halo around the focused app tile (◀ / ▶ in 5% steps, OK to reset to 100%). Adjusted independently of background glow.</string>
-    <string name="installed_changes" formatted="false">Release 3.82 (v88): added iPhone-style background VPN automation (Settings → System → VPN automation) that silently connects VPN without opening the VPN app when launching YouTube or other chosen apps and disconnects on exit, plus silent background VPN toggle right from the Control Center VPN tile (hold OK to open the VPN app). Supports INCY, v2RayTun, v2rayNG, Happ, NekoBox, Clash Meta, FlClash, V2Box, Exclave, and husi.</string>
+    <string name="installed_changes" formatted="false">Release 3.83 (v89): polished the VPN automation settings screen with per-row focus descriptions that never clip, concise status labels for Background app detection, and native tvOS toggle switches.</string>
     <string name="update_check_button">Check for updates</string>
     <string name="weather_show_city">Show city name</string>
     <string name="weather_show_details">Show feels-like temperature and wind</string>
@@ -128,23 +128,30 @@
     <string name="continue_unavailable">This item is no longer available. Open its app to continue watching.</string>
     <string name="continue_remaining">%1$d minutes left</string>
     <string name="feature_vpn_auto">VPN automation</string>
-    <string name="feature_vpn_auto_help">Silently turns VPN on in the background (without opening the VPN app UI) when launching YouTube or other chosen apps, and turns it off on exit. The Control Center VPN tile also toggles VPN directly in the background (hold OK to open the app).</string>
+    <string name="feature_vpn_auto_help">Silently turns VPN on in the background when launching chosen apps and off on exit. The Control Center VPN tile also toggles VPN in the background.</string>
     <string name="feature_vpn_section_main">VPN control</string>
     <string name="feature_vpn_section_apps">Apps</string>
     <string name="feature_vpn_section_monitor">App detection</string>
     <string name="feature_vpn_enabled">Enable VPN automatically</string>
+    <string name="feature_vpn_enabled_help">Automatically turns VPN on in the background when opening selected apps (such as YouTube) without opening the VPN app window.</string>
     <string name="feature_vpn_client">VPN client</string>
+    <string name="feature_vpn_client_help">Choose the installed VPN app. Background toggle is supported for INCY, v2RayTun, v2rayNG, Happ, NekoBox, Clash Meta, FlClash, and more.</string>
     <string name="feature_vpn_client_auto">Auto (%1$s)</string>
-    <string name="feature_vpn_client_auto_none">Auto (no VPN app found)</string>
+    <string name="feature_vpn_client_auto_none">Auto (not found)</string>
     <string name="feature_vpn_mode_bg">background toggle</string>
     <string name="feature_vpn_mode_manual">open app only</string>
     <string name="feature_vpn_disconnect_exit">Disconnect on exit</string>
+    <string name="feature_vpn_disconnect_help">Turns VPN off 2.5 seconds after leaving selected apps. A VPN turned on manually stays connected.</string>
     <string name="feature_vpn_apps">Apps with automatic VPN</string>
+    <string name="feature_vpn_apps_help">Select the apps that should automatically turn VPN on in the background when launched.</string>
     <string name="feature_vpn_apps_count">Selected: %1$d</string>
     <string name="feature_vpn_apps_none">None</string>
     <string name="feature_vpn_test">Test background toggle</string>
+    <string name="feature_vpn_test_help">Connects or disconnects the selected VPN in the background right now. The Control Center VPN tile works the same way (hold OK to open the app).</string>
     <string name="feature_vpn_test_unavailable">Choose a VPN client that supports background toggle (INCY, v2RayTun, v2rayNG, Happ, NekoBox, etc.)</string>
-    <string name="feature_vpn_monitor_active">Active · works with remote buttons too</string>
-    <string name="feature_vpn_monitor_home_only">Home launches only (click to enable)</string>
+    <string name="feature_vpn_monitor_title">Background app detection</string>
+    <string name="feature_vpn_monitor_help">Uses Accessibility (Remote button helper) so automation also triggers when pressing physical remote buttons (like YouTube) or switching between apps. Click to open system Accessibility settings.</string>
+    <string name="feature_vpn_monitor_active">Active</string>
+    <string name="feature_vpn_monitor_home_only">Home only</string>
     <string name="feature_vpn_summary_on">Apps: %1$d</string>
 </resources>

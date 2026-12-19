@@ -726,17 +726,27 @@ public final class FeatureSettingsActivity extends Activity {
         message(R.string.not_available);
     }
 
+    private void withHelp(SettingsRowView row, String key, int helpRes) {
+        row.setOnFocusChangeListener((v, focused) -> {
+            if (focused) {
+                selectedKey = key;
+                if (!busy) summary.setText(helpRes);
+            }
+        });
+    }
+
     private void vpnAutomation() {
         heading(R.string.feature_vpn_auto, R.string.feature_vpn_auto_help);
         section(R.string.feature_vpn_section_main);
         boolean enabled = VpnAutomation.isEnabled(this);
-        row("vpn_enabled", R.string.feature_vpn_enabled,
-                getString(enabled ? R.string.on : R.string.off),
+        SettingsRowView enabledRow = row("vpn_enabled", R.string.feature_vpn_enabled, "",
                 R.drawable.ic_cc_vpn, 0xFF30D158, () -> {
                     VpnAutomation.setEnabled(this, !enabled);
                     markChanged();
                     render();
                 });
+        enabledRow.setToggle(enabled);
+        withHelp(enabledRow, "vpn_enabled", R.string.feature_vpn_enabled_help);
 
         String savedClient = VpnAutomation.savedClientPackage(this);
         VpnAutomation.ClientProfile resolved = VpnAutomation.resolveClient(this);
@@ -751,28 +761,31 @@ public final class FeatureSettingsActivity extends Activity {
                     ? R.string.feature_vpn_mode_bg : R.string.feature_vpn_mode_manual);
             clientSummary = name + " · " + mode;
         }
-        row("vpn_client", R.string.feature_vpn_client, clientSummary,
-                R.drawable.ic_cc_vpn, 0xFF0A84FF, this::chooseVpnClient);
+        withHelp(row("vpn_client", R.string.feature_vpn_client, clientSummary,
+                R.drawable.ic_cc_vpn, 0xFF0A84FF, this::chooseVpnClient),
+                "vpn_client", R.string.feature_vpn_client_help);
 
         boolean disconnectOnExit = VpnAutomation.disconnectOnExit(this);
-        row("vpn_disconnect", R.string.feature_vpn_disconnect_exit,
-                getString(disconnectOnExit ? R.string.on : R.string.off),
+        SettingsRowView disconnectRow = row("vpn_disconnect", R.string.feature_vpn_disconnect_exit, "",
                 R.drawable.ic_settings_motion, 0xFF5E5CE6, () -> {
                     VpnAutomation.setDisconnectOnExit(this, !disconnectOnExit);
                     markChanged();
                     render();
                 });
+        disconnectRow.setToggle(disconnectOnExit);
+        withHelp(disconnectRow, "vpn_disconnect", R.string.feature_vpn_disconnect_help);
 
         section(R.string.feature_vpn_section_apps);
         java.util.Set<String> selectedApps = VpnAutomation.triggerApps(this);
         String appsSummary = selectedApps.isEmpty()
                 ? getString(R.string.feature_vpn_apps_none)
                 : getString(R.string.feature_vpn_apps_count, selectedApps.size());
-        row("vpn_apps", R.string.feature_vpn_apps, appsSummary,
-                R.drawable.ic_apps, 0xFFBF5AF2, this::chooseVpnTriggerApps);
+        withHelp(row("vpn_apps", R.string.feature_vpn_apps, appsSummary,
+                R.drawable.ic_apps, 0xFFBF5AF2, this::chooseVpnTriggerApps),
+                "vpn_apps", R.string.feature_vpn_apps_help);
 
         boolean connectedNow = QuickSettingsActions.isVpnConnected(this);
-        row("vpn_test", R.string.feature_vpn_test,
+        withHelp(row("vpn_test", R.string.feature_vpn_test,
                 getString(connectedNow ? R.string.quick_wifi_connected : R.string.quick_off),
                 R.drawable.ic_cc_vpn, connectedNow ? 0xFF30D158 : 0xFF737989, () -> {
                     boolean started = VpnAutomation.toggleManual(this, new VpnAutomation.ToggleCallback() {
@@ -796,14 +809,15 @@ public final class FeatureSettingsActivity extends Activity {
                         }
                     });
                     if (!started) message(R.string.feature_vpn_test_unavailable);
-                });
+                }), "vpn_test", R.string.feature_vpn_test_help);
 
         section(R.string.feature_vpn_section_monitor);
         boolean monitorActive = InputKeyService.connected || remoteAccessibilityEnabled();
-        row("vpn_monitor", R.string.feature_remote_access,
+        withHelp(row("vpn_monitor", R.string.feature_vpn_monitor_title,
                 getString(monitorActive ? R.string.feature_vpn_monitor_active : R.string.feature_vpn_monitor_home_only),
                 R.drawable.ic_settings, monitorActive ? 0xFF30D158 : 0xFFFF9F0A,
-                this::openOrEnableAccessibility);
+                this::openOrEnableAccessibility),
+                "vpn_monitor", R.string.feature_vpn_monitor_help);
     }
 
     private void chooseVpnClient() {
